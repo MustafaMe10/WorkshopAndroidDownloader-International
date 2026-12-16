@@ -1,5 +1,8 @@
 package top.apricityx.workshop
 
+import androidx.compose.runtime.Composable
+import top.apricityx.workshop.ui.i18n.appText
+
 import java.text.DecimalFormat
 import kotlinx.serialization.Serializable
 import top.apricityx.workshop.workshop.DownloadState
@@ -239,4 +242,93 @@ private fun DownloadCenterTaskUiState.displayOrderTimestamp(): Long =
         DownloadCenterTaskStatus.Success,
         DownloadCenterTaskStatus.Failed,
         -> updatedAtMillis
+    }
+
+
+@Composable
+fun DownloadCenterTaskUiState.localizedResumeActionLabel(): String =
+    when (status) {
+        DownloadCenterTaskStatus.Failed -> appText("Retry download", "重试下载", "إعادة التنزيل")
+        else -> appText("Resume download", "继续下载", "استئناف التنزيل")
+    }
+
+@Composable
+fun DownloadCenterTaskUiState.localizedRemoveActionLabel(): String =
+    when (status) {
+        DownloadCenterTaskStatus.Queued,
+        DownloadCenterTaskStatus.Running,
+        DownloadCenterTaskStatus.Paused,
+        -> appText("Cancel task", "取消任务", "إلغاء المهمة")
+        DownloadCenterTaskStatus.Success,
+        DownloadCenterTaskStatus.Failed,
+        -> appText("Delete task", "删除任务", "حذف المهمة")
+    }
+
+@Composable
+fun DownloadCenterTaskUiState.localizedSummaryText(): String =
+    when (status) {
+        DownloadCenterTaskStatus.Queued ->
+            appText("Queued, waiting to start · Account $boundAccountName", "排队中，等待开始下载 · 账号 $boundAccountName", "في قائمة الانتظار، بانتظار البدء · الحساب $boundAccountName")
+        DownloadCenterTaskStatus.Running -> listOfNotNull(
+            phase.localizedDisplayName(),
+            progress.percentText(),
+            progress.bytesText(),
+            appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
+        ).joinToString(" · ").ifBlank {
+            appText("Downloading", "正在下载", "جارٍ التنزيل")
+        }
+        DownloadCenterTaskStatus.Paused -> listOfNotNull(
+            appText("Paused", "已暂停", "متوقف مؤقتاً"),
+            progress.percentText(),
+            progress.bytesText(),
+            appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
+        ).joinToString(" · ").ifBlank {
+            appText("Paused · can be resumed", "已暂停，可继续下载", "متوقف مؤقتاً · يمكن استئنافه")
+        }
+        DownloadCenterTaskStatus.Success ->
+            appText("Completed · View files in the mod library · Account $boundAccountName", "已完成，可到模组库查看文件 · 账号 $boundAccountName", "مكتمل · اعرض الملفات في مكتبة المودات · الحساب $boundAccountName")
+        DownloadCenterTaskStatus.Failed -> listOfNotNull(
+            errorMessage ?: appText("Download failed; you can retry", "下载失败，可重试下载", "فشل التنزيل؛ يمكنك إعادة المحاولة"),
+            appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
+        ).joinToString(" · ")
+    }
+
+@Composable
+fun DownloadCenterTaskUiState.localizedStatusLabel(): String =
+    status.localizedDisplayName()
+
+@Composable
+fun DownloadCenterTaskUiState.localizedPhaseLabel(): String =
+    phase.localizedDisplayName()
+
+@Composable
+fun DownloadCenterTaskUiState.localizedProgressDetails(): List<String> =
+    buildList {
+        progress.percentText()?.let { add(appText("Overall progress $it", "总进度 $it", "التقدم الكلي $it")) }
+        progress.bytesText()?.let { add(appText("Data $it", "数据 $it", "البيانات $it")) }
+        progress.chunkText()?.let { add(appText("Chunks $it", "分块 $it", "الأجزاء $it")) }
+        progress.fileText()?.let { add(appText("Files $it", "文件 $it", "الملفات $it")) }
+        progress.speedText()?.let { add(appText("Speed $it", "速度 $it", "السرعة $it")) }
+    }
+
+@Composable
+private fun DownloadState.localizedDisplayName(): String =
+    when (this) {
+        DownloadState.Idle -> appText("Waiting", "等待中", "قيد الانتظار")
+        DownloadState.Resolving -> appText("Resolving metadata", "解析元数据", "تحليل البيانات الوصفية")
+        DownloadState.Connecting -> appText("Connecting to content server", "连接内容服务器", "الاتصال بخادم المحتوى")
+        DownloadState.Downloading -> appText("Downloading", "下载中", "جارٍ التنزيل")
+        DownloadState.Paused -> appText("Paused", "已暂停", "متوقف مؤقتاً")
+        DownloadState.Success -> appText("Completed", "已完成", "مكتمل")
+        DownloadState.Failed -> appText("Failed", "失败", "فشل")
+    }
+
+@Composable
+private fun DownloadCenterTaskStatus.localizedDisplayName(): String =
+    when (this) {
+        DownloadCenterTaskStatus.Queued -> appText("Queued", "排队中", "في قائمة الانتظار")
+        DownloadCenterTaskStatus.Running -> appText("Downloading", "下载中", "جارٍ التنزيل")
+        DownloadCenterTaskStatus.Paused -> appText("Paused", "已暂停", "متوقف مؤقتاً")
+        DownloadCenterTaskStatus.Success -> appText("Completed", "已完成", "مكتمل")
+        DownloadCenterTaskStatus.Failed -> appText("Failed", "失败", "فشل")
     }
