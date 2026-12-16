@@ -715,6 +715,7 @@ private fun ModLibrarySelectionChip(
     }
 }
 
+@Composable
 private fun currentModLibraryUpdateFeedback(
     state: ModLibraryUiState,
 ): ModLibraryUpdateFeedback? =
@@ -1235,6 +1236,7 @@ private fun overviewBadgeContentColor(result: ModUpdateCheckResult?): Color =
         -> MaterialTheme.colorScheme.onSurface
     }
 
+@Composable
 private fun overviewStatusLabel(result: ModUpdateCheckResult?): String? =
     when (result?.status) {
         ModUpdateCheckStatus.UpdateAvailable -> appText("Update", "更新", "تحديث")
@@ -1275,7 +1277,7 @@ private fun CompactListModLibraryCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = localizedText("${group.gameTitle} · ${group.versionCount()} versions · ${group.totalFileCount()} files", "${group.gameTitle} · ${group.versionCount()} 个版本 · ${group.totalFileCount()} 个文件", "${group.gameTitle} · ${group.versionCount()} إصدارات · ${group.totalFileCount()} ملفات"),
+                        text = appText("${group.gameTitle} · ${group.versionCount()} versions · ${group.totalFileCount()} files", "${group.gameTitle} · ${group.versionCount()} 个版本 · ${group.totalFileCount()} 个文件", "${group.gameTitle} · ${group.versionCount()} إصدارات · ${group.totalFileCount()} ملفات"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -1318,6 +1320,7 @@ private fun CompactListModLibraryCard(
     }
 }
 
+@Composable
 private fun buildModGroupMetrics(group: DownloadedModGroup): List<String> {
     val latestVersion = group.latestVersionOrNull()
     val updateReferenceEntry = group.updateReferenceEntry()
