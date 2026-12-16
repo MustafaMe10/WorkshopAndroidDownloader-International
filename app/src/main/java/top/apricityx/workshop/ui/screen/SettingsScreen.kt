@@ -293,7 +293,7 @@ fun SettingsScreen(
             SettingsChoiceDropdown(
                 selectedOption = state.selectedFrontendMode,
                 options = AppFrontendMode.entries,
-                optionLabel = AppFrontendMode::displayName,
+                optionLabel = { it.displayName(state.selectedAppLanguage) },
                 onOptionSelected = onFrontendModeSelected,
             )
 
@@ -302,7 +302,7 @@ fun SettingsScreen(
             SettingsChoiceDropdown(
                 selectedOption = state.selectedThemeMode,
                 options = AppThemeMode.entries,
-                optionLabel = AppThemeMode::displayName,
+                optionLabel = { it.displayName(state.selectedAppLanguage) },
                 onOptionSelected = onThemeModeSelected,
             )
 
@@ -327,7 +327,7 @@ fun SettingsScreen(
             SettingsChoiceDropdown(
                 selectedOption = state.selectedSteamLanguagePreference,
                 options = SteamLanguagePreference.entries,
-                optionLabel = SteamLanguagePreference::displayName,
+                optionLabel = { it.displayName(state.selectedAppLanguage) },
                 onOptionSelected = onSteamLanguagePreferenceSelected,
             )
             }
