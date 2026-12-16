@@ -15,6 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import top.apricityx.workshop.data.SteamGame
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun GameShowcaseCard(
@@ -45,7 +46,7 @@ fun GameShowcaseCard(
             )
             MetricFlow(metrics = listOf("AppID ${game.appId}"))
             Text(
-                text = game.shortDescription.ifBlank { "这个游戏支持 Steam 创意工坊。" },
+                text = game.shortDescription.ifBlank { appText("This game supports Steam Workshop.", "这个游戏支持 Steam 创意工坊。", "هذه اللعبة تدعم Steam Workshop.") },
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyMedium,
