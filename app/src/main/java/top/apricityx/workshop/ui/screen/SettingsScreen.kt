@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import top.apricityx.workshop.AppFrontendMode
+import top.apricityx.workshop.AppLanguage
 import top.apricityx.workshop.AppThemeMode
 import top.apricityx.workshop.DownloadSettingsRepository
 import top.apricityx.workshop.SettingsUiState
@@ -89,6 +90,7 @@ fun SettingsScreen(
     onRemoveSteamAccount: (String) -> Unit,
     onFrontendModeSelected: (AppFrontendMode) -> Unit,
     onThemeModeSelected: (AppThemeMode) -> Unit,
+    onAppLanguageSelected: (AppLanguage) -> Unit,
     onSteamLanguagePreferenceSelected: (SteamLanguagePreference) -> Unit,
     onOpenBaiduTranslationApiKeyScreen: () -> Unit,
     onAutoCheckUpdatesChanged: (Boolean) -> Unit,
@@ -301,6 +303,15 @@ fun SettingsScreen(
                 options = AppThemeMode.entries,
                 optionLabel = AppThemeMode::displayName,
                 onOptionSelected = onThemeModeSelected,
+            )
+
+            Text("App language", style = MaterialTheme.typography.titleMedium)
+
+            SettingsChoiceDropdown(
+                selectedOption = state.selectedAppLanguage,
+                options = AppLanguage.entries,
+                optionLabel = AppLanguage::displayName,
+                onOptionSelected = onAppLanguageSelected,
             )
             }
 
