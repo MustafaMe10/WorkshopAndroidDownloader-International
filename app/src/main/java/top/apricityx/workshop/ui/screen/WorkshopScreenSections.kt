@@ -580,6 +580,7 @@ private fun WorkshopScreenScene(
                 WorkshopScreenDestination.GameWorkshop -> state.gameWorkshopState?.let { workshopState ->
                     GameWorkshopScreen(
                         state = workshopState,
+                        appLanguage = state.appLanguage,
                         modStatusResolver = modStatusResolver,
                         isBrowsingUnauthenticated = state.settingsState.steamAuthState.isBrowsingUnauthenticated,
                         onSearchQueryChange = actions.onUpdateWorkshopSearchQuery,
