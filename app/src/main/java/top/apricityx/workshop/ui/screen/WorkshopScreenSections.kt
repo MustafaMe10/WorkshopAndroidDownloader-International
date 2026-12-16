@@ -392,7 +392,7 @@ private fun WorkshopDialogs(
                     value = state.renameModTitleInput,
                     onValueChange = actions.onUpdateRenameModTitleInput,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(appText("Mod name", "模组名称", "اسم المود")), },
+                    label = { Text(appText("Mod name", "模组名称", "اسم المود")) },
                     singleLine = true,
                 )
             }
