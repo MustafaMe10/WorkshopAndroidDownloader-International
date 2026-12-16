@@ -2,6 +2,7 @@ package top.apricityx.workshop
 
 import kotlin.math.roundToInt
 import top.apricityx.workshop.ui.i18n.localizedAppText
+import top.apricityx.workshop.workshop.DownloadState
 
 data class DownloadForegroundNotificationSnapshot(
     val isActive: Boolean,
