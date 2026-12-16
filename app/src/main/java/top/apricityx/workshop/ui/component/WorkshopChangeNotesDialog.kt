@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun WorkshopChangeNotesDialog(
@@ -31,7 +32,7 @@ fun WorkshopChangeNotesDialog(
         title = { Text(title) },
         buttons = {
             WorkshopOutlinedButton(onClick = onDismissRequest) {
-                Text("关闭")
+                Text(appText("Close", "关闭", "إغلاق"))
             }
             onOpenExternalUrl?.let { openExternalUrl ->
                 WorkshopButton(
@@ -40,7 +41,7 @@ fun WorkshopChangeNotesDialog(
                         openExternalUrl()
                     },
                 ) {
-                    Text("在 Steam 中打开")
+                    Text(appText("Open in Steam", "在 Steam 中打开", "فتح في Steam"))
                 }
             }
         },
@@ -66,7 +67,7 @@ fun WorkshopChangeNotesDialog(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 2.5.dp)
                             Text(
-                                text = "正在加载更新日志…",
+                                text = appText("Loading changelog…", "正在加载更新日志…", "جارٍ تحميل سجل التغييرات…"),
                                 textAlign = TextAlign.Center,
                             )
                         }
@@ -75,7 +76,7 @@ fun WorkshopChangeNotesDialog(
 
                 markdown.isNotBlank() -> {
                     SimpleMarkdownCard(
-                        title = "更新日志",
+                        title = appText("Changelog", "更新日志", "سجل التغييرات"),
                         markdown = markdown,
                     )
                 }
@@ -88,7 +89,7 @@ fun WorkshopChangeNotesDialog(
                         )
                     }
                     Text(
-                        text = "暂无更新日志。",
+                        text = appText("No changelog available.", "暂无更新日志。", "لا يتوفر سجل تغييرات."),
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center,
                     )
@@ -98,7 +99,7 @@ fun WorkshopChangeNotesDialog(
                             onClick = onRetry,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("重试")
+                            Text(appText("Retry", "重试", "إعادة المحاولة"))
                         }
                     }
                     }
