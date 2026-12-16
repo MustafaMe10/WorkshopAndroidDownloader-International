@@ -167,9 +167,7 @@ fun ModLibraryScreen(
             updateResults = updateResults,
         )
     }
-    val updateFeedback = remember(state.updateCheckState, state.items.size) {
-        currentModLibraryUpdateFeedback(state)
-    }
+    val updateFeedback = currentModLibraryUpdateFeedback(state)
 
     when {
         state.isLoading && state.items.isEmpty() -> WorkshopLoadingBlock(
