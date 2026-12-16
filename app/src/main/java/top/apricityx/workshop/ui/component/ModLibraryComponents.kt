@@ -12,6 +12,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import top.apricityx.workshop.DownloadedModEntry
+import top.apricityx.workshop.LEGACY_MOD_VERSION_ID
 import top.apricityx.workshop.ModUpdateCheckResult
 import top.apricityx.workshop.ModUpdateCheckStatus
 import top.apricityx.workshop.ui.i18n.appText
