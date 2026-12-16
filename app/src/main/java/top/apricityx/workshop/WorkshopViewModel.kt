@@ -255,6 +255,7 @@ class WorkshopViewModel(
         val currentModUpdateConcurrentChecks = settingsRepository.getModUpdateConcurrentCheckCount()
         val currentThemeMode = settingsRepository.getThemeMode()
         val currentFrontendMode = settingsRepository.getFrontendMode()
+        val currentAppLanguage = settingsRepository.getAppLanguage()
         val currentSteamLanguagePreference = settingsRepository.getSteamLanguagePreference()
         val allowSteamAuthenticatedCleartextHttp = settingsRepository.isSteamAuthenticatedCleartextHttpAllowed()
         val experimentalWorkshopDirectAccessEnabled =
@@ -268,6 +269,7 @@ class WorkshopViewModel(
             state.copy(
                 themeMode = currentThemeMode,
                 frontendMode = currentFrontendMode,
+                appLanguage = currentAppLanguage,
                 settingsState = state.settingsState.copy(
                     downloadThreadCountInput = currentThreads.toString(),
                     savedDownloadThreadCount = currentThreads,
@@ -277,6 +279,7 @@ class WorkshopViewModel(
                     savedModUpdateConcurrentCheckCount = currentModUpdateConcurrentChecks,
                     selectedThemeMode = currentThemeMode,
                     selectedFrontendMode = currentFrontendMode,
+                    selectedAppLanguage = currentAppLanguage,
                     selectedSteamLanguagePreference = currentSteamLanguagePreference,
                     allowSteamAuthenticatedCleartextHttp = allowSteamAuthenticatedCleartextHttp,
                     experimentalWorkshopDirectAccessEnabled = experimentalWorkshopDirectAccessEnabled,
