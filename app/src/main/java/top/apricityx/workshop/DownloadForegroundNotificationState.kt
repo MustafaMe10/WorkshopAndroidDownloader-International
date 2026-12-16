@@ -77,36 +77,33 @@ private const val MAX_EXPANDED_LINES = 4
 private fun DownloadCenterTaskUiState.localizedNotificationSummary(language: AppLanguage): String {
     val localizedAccountName = if (boundAccountName == "匿名") localizedAppText(language, "Anonymous", "匿名", "مجهول") else boundAccountName
     val account = localizedAppText(language, "Account $localizedAccountName", "账号 $localizedAccountName", "الحساب $localizedAccountName")
-    val details = progressDetails().map { detail ->
-        when {
-            detail.startsWith("总进度 ") -> localizedAppText(language, "Progress ${detail.removePrefix("总进度 ")}", detail, "التقدم ${detail.removePrefix("总进度 ")}")
-            detail.startsWith("数据 ") -> localizedAppText(language, "Data ${detail.removePrefix("数据 ")}", detail, "البيانات ${detail.removePrefix("数据 ")}")
-            detail.startsWith("分块 ") -> localizedAppText(language, "Chunks ${detail.removePrefix("分块 ")}", detail, "الأجزاء ${detail.removePrefix("分块 ")}")
-            detail.startsWith("文件 ") -> localizedAppText(language, "Files ${detail.removePrefix("文件 ")}", detail, "الملفات ${detail.removePrefix("文件 ")}")
-            detail.startsWith("速度 ") -> localizedAppText(language, "Speed ${detail.removePrefix("速度 ")}", detail, "السرعة ${detail.removePrefix("速度 ")}")
-            else -> detail
-        }
-    }
+    val details = progressDetails()
+    val percent = details.firstOrNull {
+        it.startsWith("总进度 ") || it.startsWith("Progress ") || it.startsWith("التقدم ")
+    }?.removePrefix("总进度 ")?.removePrefix("Progress ")?.removePrefix("التقدم ")
+    val bytes = details.firstOrNull {
+        it.startsWith("数据 ") || it.startsWith("Data ") || it.startsWith("البيانات ")
+    }?.removePrefix("数据 ")?.removePrefix("Data ")?.removePrefix("البيانات ")
     return when (status) {
         DownloadCenterTaskStatus.Queued -> localizedAppText(language, "Queued, waiting to start · $account", "排队中，等待开始下载 · $account", "في قائمة الانتظار، بانتظار البدء · $account")
         DownloadCenterTaskStatus.Running -> listOfNotNull(
             when (phase) {
                 DownloadState.Idle -> localizedAppText(language, "Waiting", "等待中", "قيد الانتظار")
                 DownloadState.Resolving -> localizedAppText(language, "Resolving metadata", "解析元数据", "تحليل البيانات الوصفية")
-                DownloadState.Connecting -> localizedAppText(language, "Connecting", "连接内容服务器", "جارٍ الاتصال")
+                DownloadState.Connecting -> localizedAppText(language, "Connecting to content server", "连接内容服务器", "الاتصال بخادم المحتوى")
                 DownloadState.Downloading -> localizedAppText(language, "Downloading", "下载中", "جارٍ التنزيل")
                 DownloadState.Paused -> localizedAppText(language, "Paused", "已暂停", "متوقف مؤقتاً")
                 DownloadState.Success -> localizedAppText(language, "Completed", "已完成", "مكتمل")
                 DownloadState.Failed -> localizedAppText(language, "Failed", "失败", "فشل")
             },
-            details.firstOrNull { it.startsWith("Progress ") || it.startsWith("总进度 ") || it.startsWith("التقدم ") },
-            details.firstOrNull { it.startsWith("Data ") || it.startsWith("数据 ") || it.startsWith("البيانات ") },
+            percent,
+            bytes,
             account,
         ).joinToString(" · ")
         DownloadCenterTaskStatus.Paused -> listOfNotNull(
             localizedAppText(language, "Paused", "已暂停", "متوقف مؤقتاً"),
-            details.firstOrNull { it.startsWith("Progress ") || it.startsWith("总进度 ") || it.startsWith("التقدم ") },
-            details.firstOrNull { it.startsWith("Data ") || it.startsWith("数据 ") || it.startsWith("البيانات ") },
+            percent,
+            bytes,
             account,
         ).joinToString(" · ")
         DownloadCenterTaskStatus.Success -> localizedAppText(language, "Completed · View files in the mod library · $account", "已完成，可到模组库查看文件 · $account", "مكتمل · اعرض الملفات في مكتبة المودات · $account")
