@@ -39,6 +39,23 @@ fun WorkshopScreenDestination.showsSettingsShortcut(): Boolean =
 fun WorkshopScreenDestination.showsGameWorkshopMoreShortcut(): Boolean =
     this == WorkshopScreenDestination.GameWorkshop
 
+enum class AppLanguage(val storageValue: String) {
+    English("en"),
+    SimplifiedChinese("zh"),
+    Arabic("ar");
+
+    companion object {
+        fun fromStorageValue(value: String): AppLanguage =
+            entries.firstOrNull { it.storageValue == value } ?: English
+    }
+
+    fun displayName(): String = when (this) {
+        English -> "English"
+        SimplifiedChinese -> "简体中文"
+        Arabic -> "العربية"
+    }
+}
+
 enum class AppThemeMode(
     val storageValue: String,
 ) {
@@ -198,6 +215,7 @@ data class WorkshopUiState(
     val previousScreen: WorkshopScreenDestination = WorkshopScreenDestination.GameLibrary,
     val themeMode: AppThemeMode = DownloadSettingsRepository.DEFAULT_THEME_MODE,
     val frontendMode: AppFrontendMode = DownloadSettingsRepository.DEFAULT_FRONTEND_MODE,
+    val appLanguage: AppLanguage = DownloadSettingsRepository.DEFAULT_APP_LANGUAGE,
     val libraryGames: List<SteamGame> = emptyList(),
     val isLibraryLoading: Boolean = true,
     val libraryMessage: String? = null,
@@ -233,6 +251,7 @@ data class SettingsUiState(
     val savedModUpdateConcurrentCheckCount: Int = DownloadSettingsRepository.DEFAULT_MOD_UPDATE_CONCURRENT_CHECKS,
     val selectedThemeMode: AppThemeMode = DownloadSettingsRepository.DEFAULT_THEME_MODE,
     val selectedFrontendMode: AppFrontendMode = DownloadSettingsRepository.DEFAULT_FRONTEND_MODE,
+    val selectedAppLanguage: AppLanguage = DownloadSettingsRepository.DEFAULT_APP_LANGUAGE,
     val selectedSteamLanguagePreference: SteamLanguagePreference =
         DownloadSettingsRepository.DEFAULT_STEAM_LANGUAGE_PREFERENCE,
     val allowSteamAuthenticatedCleartextHttp: Boolean =
