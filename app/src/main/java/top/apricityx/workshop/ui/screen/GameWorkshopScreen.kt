@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import top.apricityx.workshop.AppLanguage
 import top.apricityx.workshop.GameWorkshopUiState
 import top.apricityx.workshop.WorkshopModStatus
 import top.apricityx.workshop.WorkshopModStatusResolver
@@ -73,6 +74,7 @@ import top.apricityx.workshop.ui.theme.workshopListContentPadding
 @Composable
 fun GameWorkshopScreen(
     state: GameWorkshopUiState,
+    appLanguage: AppLanguage = AppLanguage.English,
     modStatusResolver: WorkshopModStatusResolver,
     isBrowsingUnauthenticated: Boolean,
     onSearchQueryChange: (String) -> Unit,
@@ -138,9 +140,9 @@ fun GameWorkshopScreen(
                 metrics = buildList {
                     add("AppID ${state.game.appId}")
                     add(appText("Loaded ${state.items.size} mods", "已加载 ${state.items.size} 个模组", "تم تحميل ${state.items.size} مود"))
-                    add(appText("Sort: ${state.selectedSortOption.displayName()}", "排序 ${state.selectedSortOption.displayName()}", "الترتيب: ${state.selectedSortOption.displayName()}"))
+                    add(appText("Sort: ${state.selectedSortOption.displayName(appLanguage)}", "排序 ${state.selectedSortOption.displayName()}", "الترتيب: ${state.selectedSortOption.displayName()}"))
                     if (state.selectedSortOption.supportsTimeWindow) {
-                        add(appText("Range: ${state.selectedTimeWindow.displayName()}", "范围 ${state.selectedTimeWindow.displayName()}", "النطاق: ${state.selectedTimeWindow.displayName()}"))
+                        add(appText("Range: ${state.selectedTimeWindow.displayName(appLanguage)}", "范围 ${state.selectedTimeWindow.displayName()}", "النطاق: ${state.selectedTimeWindow.displayName()}"))
                     }
                     if (state.searchQuery.isNotBlank()) {
                         add(appText("Searching", "搜索中", "جارٍ البحث"))
@@ -390,7 +392,7 @@ private fun WorkshopBrowseSortControls(
         ) {
             WorkshopBrowseSortOption.entries.forEach { option ->
                 WorkshopBrowseSelectionChip(
-                    label = option.displayName(),
+                    label = option.displayName(appLanguage),
                     selected = option == state.selectedSortOption,
                     onClick = { onSortOptionSelected(option) },
                 )
