@@ -28,12 +28,12 @@ import top.apricityx.workshop.DownloadCenterTaskStatus
 import top.apricityx.workshop.DownloadCenterTaskUiState
 import top.apricityx.workshop.DownloadCenterUiState
 import top.apricityx.workshop.hasDeterminateProgress
-import top.apricityx.workshop.progressDetails
+import top.apricityx.workshop.localizedProgressDetails
 import top.apricityx.workshop.progressFraction
-import top.apricityx.workshop.removeActionLabel
+import top.apricityx.workshop.localizedRemoveActionLabel
 import top.apricityx.workshop.shouldAnimateProgress
-import top.apricityx.workshop.statusLabel
-import top.apricityx.workshop.summaryText
+import top.apricityx.workshop.localizedStatusLabel
+import top.apricityx.workshop.localizedSummaryText
 import top.apricityx.workshop.ui.component.MetricFlow
 import top.apricityx.workshop.ui.component.ScreenSummaryCard
 import top.apricityx.workshop.ui.component.SectionHeading
@@ -156,7 +156,7 @@ private fun DownloadTaskCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = task.summaryText(),
+                        text = task.localizedSummaryText(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = if (task.status == DownloadCenterTaskStatus.Failed) 3 else 2,
@@ -166,7 +166,7 @@ private fun DownloadTaskCard(
             }
 
             MetricFlow(
-                metrics = listOf(task.statusLabel()) + task.progressDetails().take(2),
+                metrics = listOf(task.localizedStatusLabel()) + task.localizedProgressDetails().take(2),
             )
 
             if (task.hasDeterminateProgress()) {
@@ -191,7 +191,7 @@ private fun DownloadTaskCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 WorkshopTextButton(onClick = onRemoveTask) {
-                    Text(task.removeActionLabel())
+                    Text(task.localizedRemoveActionLabel())
                 }
             }
         }
