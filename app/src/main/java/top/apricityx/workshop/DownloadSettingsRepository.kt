@@ -58,6 +58,15 @@ class DownloadSettingsRepository(context: Context) {
         prefs.edit().putString(KEY_FRONTEND_MODE, value.storageValue).apply()
     }
 
+    fun getAppLanguage(): AppLanguage =
+        prefs.getString(KEY_APP_LANGUAGE, null)
+            ?.let(AppLanguage::fromStorageValue)
+            ?: DEFAULT_APP_LANGUAGE
+
+    fun setAppLanguage(value: AppLanguage) {
+        prefs.edit().putString(KEY_APP_LANGUAGE, value.storageValue).apply()
+    }
+
     fun getSteamLanguagePreference(): SteamLanguagePreference =
         prefs.getString(KEY_STEAM_LANGUAGE_PREFERENCE, null)
             ?.let(SteamLanguagePreference::fromStorageValue)
@@ -164,6 +173,7 @@ class DownloadSettingsRepository(context: Context) {
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_FRONTEND_MODE = "frontend_mode"
         private const val KEY_STEAM_LANGUAGE_PREFERENCE = "steam_language_preference"
+        private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_MOD_LIBRARY_DISPLAY_MODE = "mod_library_display_mode"
         private const val KEY_AUTO_RENAME_MOD_FILES_TO_MOD_NAME = "auto_rename_mod_files_to_mod_name"
         private const val KEY_AUTO_CHECK_UPDATES_ENABLED = "auto_check_updates_enabled"
@@ -191,6 +201,7 @@ class DownloadSettingsRepository(context: Context) {
         const val DEFAULT_ALLOW_STEAM_AUTHENTICATED_CLEARTEXT_HTTP = false
         const val DEFAULT_EXPERIMENTAL_WORKSHOP_DIRECT_ACCESS_ENABLED = true
         val DEFAULT_THEME_MODE: AppThemeMode = AppThemeMode.FollowSystem
+        val DEFAULT_APP_LANGUAGE: AppLanguage = AppLanguage.English
         val DEFAULT_FRONTEND_MODE: AppFrontendMode = AppFrontendMode.LiquidGlass
         val DEFAULT_STEAM_LANGUAGE_PREFERENCE: SteamLanguagePreference = SteamLanguagePreference.SimplifiedChinese
         val DEFAULT_MOD_LIBRARY_DISPLAY_MODE: ModLibraryDisplayMode = ModLibraryDisplayMode.CompactList
