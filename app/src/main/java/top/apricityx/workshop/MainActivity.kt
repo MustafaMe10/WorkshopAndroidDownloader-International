@@ -429,6 +429,7 @@ class MainActivity : ComponentActivity() {
             onRemoveSteamAccount = workshopViewModel::removeSteamAccount,
             onUpdateThemeMode = workshopViewModel::updateThemeMode,
             onUpdateFrontendMode = workshopViewModel::updateFrontendMode,
+            onUpdateAppLanguage = workshopViewModel::updateAppLanguage,
             onUpdateSteamLanguagePreference = workshopViewModel::updateSteamLanguagePreference,
             onOpenBaiduTranslationApiKeyScreen = workshopViewModel::openBaiduTranslationApiKeyScreen,
             onUpdateBaiduTranslationAppIdInput = workshopViewModel::updateBaiduTranslationAppIdInput,
