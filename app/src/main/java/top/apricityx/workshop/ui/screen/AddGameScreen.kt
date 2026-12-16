@@ -28,6 +28,7 @@ import top.apricityx.workshop.ui.component.WorkshopPanelCard
 import top.apricityx.workshop.ui.component.WorkshopButton
 import top.apricityx.workshop.ui.component.WorkshopOutlinedTextField
 import top.apricityx.workshop.ui.theme.workshopListContentPadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun AddGameScreen(
@@ -48,8 +49,8 @@ fun AddGameScreen(
     ) {
         item {
             ScreenSummaryCard(
-                title = "添加游戏",
-                subtitle = "你可以搜索游戏名、直接输入 GameID，或者从热门创意工坊游戏里快速加入。",
+                title = appText("Add game", "添加游戏", "إضافة لعبة"),
+                subtitle = appText("Search by game name, enter a GameID directly, or quickly add a popular Workshop game.", "你可以搜索游戏名、直接输入 GameID，或者从热门创意工坊游戏里快速加入。", "يمكنك البحث باسم اللعبة، أو إدخال GameID مباشرةً، أو إضافة لعبة شائعة من Workshop."),
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -57,7 +58,7 @@ fun AddGameScreen(
         item {
             WorkshopPanelCard {
                 Text(
-                    text = "搜索游戏",
+                    text = appText("Search games", "搜索游戏", "البحث عن الألعاب"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -68,12 +69,12 @@ fun AddGameScreen(
                     WorkshopOutlinedTextField(
                         value = state.searchQuery,
                         onValueChange = onSearchQueryChange,
-                        label = { Text("搜索游戏") },
+                        label = { Text(appText("Search games", "搜索游戏", "البحث عن الألعاب")) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
                     WorkshopButton(onClick = onSearch, modifier = Modifier.padding(top = 8.dp)) {
-                        Text("搜索")
+                        Text(appText("Search", "搜索", "بحث"))
                     }
                 }
             }
@@ -82,7 +83,7 @@ fun AddGameScreen(
         item {
             WorkshopPanelCard {
                 Text(
-                    text = "直接填写 GameID",
+                    text = appText("Enter GameID directly", "直接填写 GameID", "أدخل GameID مباشرةً"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -93,13 +94,13 @@ fun AddGameScreen(
                     WorkshopOutlinedTextField(
                         value = state.directAppIdText,
                         onValueChange = onDirectAppIdChange,
-                        label = { Text("直接填写 GameID") },
+                        label = { Text(appText("Enter GameID directly", "直接填写 GameID", "أدخل GameID مباشرةً")) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
                     WorkshopButton(onClick = onAddById, modifier = Modifier.padding(top = 8.dp)) {
-                        Text("添加")
+                        Text(appText("Add", "添加", "إضافة"))
                     }
                 }
             }
@@ -116,52 +117,52 @@ fun AddGameScreen(
 
         if (state.isSearching) {
             item {
-                WorkshopLoadingBlock(label = "正在搜索支持创意工坊的游戏。")
+                WorkshopLoadingBlock(label = appText("Searching for games that support Workshop…", "正在搜索支持创意工坊的游戏。", "جارٍ البحث عن الألعاب التي تدعم Workshop…"))
             }
         }
 
         if (state.searchResults.isNotEmpty()) {
             item {
                 SectionHeading(
-                    title = "搜索结果",
-                    subtitle = "找到后可以直接加入游戏库，或者马上打开它的创意工坊。",
+                    title = appText("Search results", "搜索结果", "نتائج البحث"),
+                    subtitle = appText("Add a result to your library or open its Workshop right away.", "找到后可以直接加入游戏库，或者马上打开它的创意工坊。", "يمكنك إضافة اللعبة إلى مكتبتك أو فتح Workshop الخاص بها مباشرةً."),
                 )
             }
 
             items(state.searchResults, key = { "search-${it.appId}" }) { game ->
                 GameShowcaseCard(
                     game = game,
-                    primaryActionLabel = "加入游戏库",
+                    primaryActionLabel = appText("Add to library", "加入游戏库", "إضافة إلى المكتبة"),
                     onPrimaryAction = { onAddGame(game) },
-                    secondaryActionLabel = "直接打开",
+                    secondaryActionLabel = appText("Open directly", "直接打开", "فتح مباشرةً"),
                     onSecondaryAction = { onOpenGame(game) },
                 )
             }
         } else if (state.searchQuery.isNotBlank() && !state.isSearching && !state.searchRequestFailed) {
             item {
                 WorkshopCenteredState(
-                    title = "没有找到结果",
-                    message = "试试更短的关键字，或者直接填写游戏的 AppID。",
+                    title = appText("No results found", "没有找到结果", "لم يتم العثور على نتائج"),
+                    message = appText("Try a shorter keyword or enter the game's AppID directly.", "试试更短的关键字，或者直接填写游戏的 AppID。", "جرّب كلمة بحث أقصر أو أدخل AppID اللعبة مباشرةً."),
                 )
             }
         }
 
         item {
             SectionHeading(
-                title = "热门创意工坊游戏",
+                title = appText("Popular Workshop games", "热门创意工坊游戏", "ألعاب Workshop الشائعة"),
             )
         }
 
         if (state.isLoadingFeatured) {
             item {
-                WorkshopLoadingBlock(label = "正在加载热门创意工坊游戏。")
+                WorkshopLoadingBlock(label = appText("Loading popular Workshop games…", "正在加载热门创意工坊游戏。", "جارٍ تحميل ألعاب Workshop الشائعة…"))
             }
         } else if (state.featuredGames.isEmpty() && !state.featuredErrorMessage.isNullOrBlank()) {
             item {
                 WorkshopCenteredState(
-                    title = "加载失败",
+                    title = appText("Loading failed", "加载失败", "فشل التحميل"),
                     message = state.featuredErrorMessage,
-                    actionLabel = "重试",
+                    actionLabel = appText("Retry", "重试", "إعادة المحاولة"),
                     onAction = onRetryFeaturedLoad,
                 )
             }
@@ -169,16 +170,16 @@ fun AddGameScreen(
             item {
                 WorkshopCenteredState(
                     title = "暂时没有热门推荐",
-                    message = "稍后重试，或者直接使用搜索 / GameID 添加。",
+                    message = appText("Try again later, or add a game using search or GameID.", "稍后重试，或者直接使用搜索 / GameID 添加。", "أعد المحاولة لاحقاً، أو أضف لعبة باستخدام البحث أو GameID."),
                 )
             }
         } else {
             items(state.featuredGames, key = { "featured-${it.appId}" }) { game ->
                 GameShowcaseCard(
                     game = game,
-                    primaryActionLabel = "加入游戏库",
+                    primaryActionLabel = appText("Add to library", "加入游戏库", "إضافة إلى المكتبة"),
                     onPrimaryAction = { onAddGame(game) },
-                    secondaryActionLabel = "直接打开",
+                    secondaryActionLabel = appText("Open directly", "直接打开", "فتح مباشرةً"),
                     onSecondaryAction = { onOpenGame(game) },
                 )
             }
