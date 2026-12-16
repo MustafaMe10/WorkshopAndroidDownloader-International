@@ -42,6 +42,7 @@ import top.apricityx.workshop.ui.component.WorkshopOutlinedButton
 import top.apricityx.workshop.ui.component.WorkshopPanelCard
 import top.apricityx.workshop.ui.theme.isLiquidGlassFrontendEnabled
 import top.apricityx.workshop.ui.theme.workshopChromePadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun DownloadTaskDetailScreen(
@@ -62,7 +63,7 @@ fun DownloadTaskDetailScreen(
         ScreenSummaryCard(
             title = task.itemTitle,
             subtitle = task.gameTitle,
-            metrics = listOf(task.statusLabel(), "阶段 ${task.phaseLabel()}", "账号 ${task.boundAccountName}"),
+            metrics = listOf(task.statusLabel(), appText("Stage ${task.phaseLabel()}", "阶段 ${task.phaseLabel()}", "المرحلة ${task.phaseLabel()}"), appText("Account ${task.boundAccountName}", "账号 ${task.boundAccountName}", "الحساب ${task.boundAccountName}")),
         ) {
             Text(
                 text = task.summaryText(),
@@ -97,7 +98,7 @@ fun DownloadTaskDetailScreen(
                             imageVector = Icons.Default.Pause,
                             contentDescription = null,
                         )
-                        Text(" 暂停")
+                        Text(appText(" Pause", " 暂停", " إيقاف مؤقت"))
                     }
                 }
                 if (task.canResume()) {
@@ -121,7 +122,7 @@ fun DownloadTaskDetailScreen(
             )
         }
 
-        SectionCard(title = "下载进度") {
+        SectionCard(title = appText("Download progress", "下载进度", "تقدم التنزيل")) {
             task.progressDetails().forEach { line ->
                 Text(
                     text = line,
@@ -130,38 +131,38 @@ fun DownloadTaskDetailScreen(
                 )
             }
             if (task.progressDetails().isEmpty()) {
-                Text("当前还没有可展示的详细进度。", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(appText("There is no detailed progress to display yet.", "当前还没有可展示的详细进度。", "لا يوجد تقدم تفصيلي لعرضه حالياً."), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         if (task.status == DownloadCenterTaskStatus.Success) {
-            SectionCard(title = "文件管理") {
+            SectionCard(title = appText("File management", "文件管理", "إدارة الملفات")) {
                 Text(
                     text = if (task.files.isEmpty()) {
-                        "任务已经完成，导出结果会同步到模组库统一管理。"
+                        appText("The task is complete. Exported files are synced to the mod library for management.", "任务已经完成，导出结果会同步到模组库统一管理。", "اكتملت المهمة. تتم مزامنة الملفات المُصدّرة إلى مكتبة المودات لإدارتها.")
                     } else {
-                        "任务已经导出 ${task.files.size} 个文件。打开、分享或删除请前往模组库。"
+                        appText("${task.files.size} files were exported. Go to the mod library to open, share, or delete them.", "任务已经导出 ${task.files.size} 个文件。打开、分享或删除请前往模组库。", "تم تصدير ${task.files.size} ملفات. انتقل إلى مكتبة المودات لفتحها أو مشاركتها أو حذفها.")
                     },
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
 
-        SectionCard(title = "日志") {
+        SectionCard(title = appText("Logs", "日志", "السجلات")) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "系统层面上的诊断日志。",
+                    text = appText("System-level diagnostic logs.", "系统层面上的诊断日志。", "سجلات تشخيص على مستوى النظام."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 WorkshopOutlinedButton(onClick = onShareDebugLog) {
-                    Text("分享调试日志")
+                    Text(appText("Share debug log", "分享调试日志", "مشاركة سجل التصحيح"))
                 }
                 WorkshopOutlinedButton(onClick = onShareRuntimeLog) {
-                    Text("分享运行日志")
+                    Text(appText("Share runtime log", "分享运行日志", "مشاركة سجل التشغيل"))
                 }
                 if (task.logs.isEmpty()) {
-                    Text("暂无日志。", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(appText("No logs yet.", "暂无日志。", "لا توجد سجلات بعد."), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         task.logs.forEach { line ->
@@ -228,7 +229,7 @@ private fun DownloadTaskFailureCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "下载失败",
+                text = appText("Download failed", "下载失败", "فشل التنزيل"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = contentColor,
