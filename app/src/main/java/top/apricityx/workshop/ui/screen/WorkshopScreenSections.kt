@@ -288,7 +288,7 @@ private fun WorkshopDialogs(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        text = "直链下载将从 GitHub Release 进行下载，不一定会有稳定的速度。如果想要支持开发，可以使用夸克下载。开发者会从每一次转存获得收益😋",
+                        text = appText("Direct downloads use GitHub Releases and may not have stable speeds. You can support development by using Quark downloads; the developer receives a small benefit from each transfer 😋", "直链下载将从 GitHub Release 进行下载，不一定会有稳定的速度。如果想要支持开发，可以使用夸克下载。开发者会从每一次转存获得收益😋", "التنزيل المباشر يستخدم GitHub Releases وقد لا تكون سرعته مستقرة. يمكنك دعم التطوير باستخدام تنزيل Quark؛ إذ يحصل المطوّر على عائد بسيط من كل عملية نقل 😋"),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
@@ -356,12 +356,12 @@ private fun WorkshopDialogs(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("当前版本：${updatePrompt.currentVersion}")
-                Text("最新版本：${updatePrompt.latestVersion}")
-                Text("发布日期：${updatePrompt.publishedAtText}")
-                Text("下载来源：${updatePrompt.downloadSourceDisplayName}")
+                Text(appText("Current version: ${updatePrompt.currentVersion}", "当前版本：${updatePrompt.currentVersion}", "الإصدار الحالي: ${updatePrompt.currentVersion}"))
+                Text(appText("Latest version: ${updatePrompt.latestVersion}", "最新版本：${updatePrompt.latestVersion}", "أحدث إصدار: ${updatePrompt.latestVersion}"))
+                Text(appText("Release date: ${updatePrompt.publishedAtText}", "发布日期：${updatePrompt.publishedAtText}", "تاريخ الإصدار: ${updatePrompt.publishedAtText}"))
+                Text(appText("Download source: ${updatePrompt.downloadSourceDisplayName}", "下载来源：${updatePrompt.downloadSourceDisplayName}", "مصدر التنزيل: ${updatePrompt.downloadSourceDisplayName}"))
                 SimpleMarkdownCard(
-                    title = "更新说明",
+                    title = appText("Release notes", "更新说明", "ملاحظات الإصدار"),
                     markdown = updatePrompt.notesText,
                 )
             }
@@ -412,7 +412,7 @@ private fun WorkshopDialogs(
                 }
             },
         ) {
-            Text("确定要移除「${pendingRemoveGame.name}」吗？")
+            Text(appText("Remove “${pendingRemoveGame.name}” from your library?", "确定要移除「${pendingRemoveGame.name}」吗？", "هل تريد إزالة «${pendingRemoveGame.name}» من مكتبتك؟"))
         }
     }
 
@@ -422,9 +422,9 @@ private fun WorkshopDialogs(
             title = {
                 Text(
                     if (pendingRemoveMod.isTrackingOnly) {
-                        "从模组库移除"
+                        appText("Remove from mod library", "从模组库移除", "إزالة من مكتبة المودات")
                     } else {
-                        "删除本地模组"
+                        appText("Delete local mod", "删除本地模组", "حذف المود المحلي")
                     },
                 )
             },
@@ -439,9 +439,9 @@ private fun WorkshopDialogs(
         ) {
             Text(
                 if (pendingRemoveMod.isTrackingOnly) {
-                    "确定要从模组库移除「${pendingRemoveMod.itemTitle}」吗？移除后将不再继续为它检查更新。"
+                    appText("Remove “${pendingRemoveMod.itemTitle}” from the mod library? Update checks will stop for this item.", "确定要从模组库移除「${pendingRemoveMod.itemTitle}」吗？移除后将不再继续为它检查更新。", "هل تريد إزالة «${pendingRemoveMod.itemTitle}» من مكتبة المودات؟ سيتوقف التحقق من تحديثاته.")
                 } else {
-                    "确定要删除「${pendingRemoveMod.itemTitle}」的 ${pendingRemoveMod.versionLabel()} 本地文件吗？下载历史会保留。"
+                    appText("Delete the local files for “${pendingRemoveMod.itemTitle}” (${pendingRemoveMod.versionLabel()})? Download history will be kept.", "确定要删除「${pendingRemoveMod.itemTitle}」的 ${pendingRemoveMod.versionLabel()} 本地文件吗？下载历史会保留。", "هل تريد حذف الملفات المحلية لـ «${pendingRemoveMod.itemTitle}» (${pendingRemoveMod.versionLabel()})؟ سيبقى سجل التنزيلات محفوظاً.")
                 },
             )
         }
