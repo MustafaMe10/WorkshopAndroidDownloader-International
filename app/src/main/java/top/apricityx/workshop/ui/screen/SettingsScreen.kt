@@ -207,7 +207,7 @@ fun SettingsScreen(
             }
 
             SettingsSectionCard {
-            Text("日志", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Logs", "日志", "السجلات"), style = MaterialTheme.typography.titleLarge)
             Text(
                 "如果下载器工作时出现问题，建议导出日志包并发送到邮箱：Apricityx@qq.com",
                 style = MaterialTheme.typography.bodyMedium,
@@ -246,22 +246,22 @@ fun SettingsScreen(
                 onClick = onExportRuntimeLogBundle,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("导出日志包")
+                Text(appText("Export log bundle", "导出日志包", "تصدير حزمة السجلات"))
             }
             }
 
             SettingsSectionCard {
-            Text("翻译设置", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Translation settings", "翻译设置", "إعدادات الترجمة"), style = MaterialTheme.typography.titleLarge)
             Text(
-                "描述翻译现在只走百度大模型文本翻译；需要配置 AppID 和 API Key。",
+                appText("Description translation uses Baidu AI text translation. Configure an App ID and API key to use it.", "描述翻译现在只走百度大模型文本翻译；需要配置 AppID 和 API Key。", "تعتمد ترجمة الأوصاف على خدمة Baidu AI. أضف App ID ومفتاح API لاستخدامها。"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = if (state.baiduTranslationApiKeyConfigured) {
-                    "当前已配置 AppID 和 API Key，描述翻译会直接调用百度大模型文本翻译。"
+                    appText("An App ID and API key are configured. Description translation is ready to use.", "当前已配置 AppID 和 API Key，描述翻译会直接调用百度大模型文本翻译。", "تم إعداد App ID ومفتاح API. ترجمة الأوصاف جاهزة للاستخدام。")
                 } else {
-                    "当前尚未配置 AppID 和 API Key。如有需要，请按照教程配置。"
+                    appText("No App ID or API key is configured yet. Follow the setup guide if you want to enable translation.", "当前尚未配置 AppID 和 API Key。如有需要，请按照教程配置。", "لم تتم إضافة App ID أو مفتاح API بعد. اتبع دليل الإعداد إذا أردت تفعيل الترجمة。")
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -272,9 +272,9 @@ fun SettingsScreen(
             ) {
                 Text(
                     if (state.baiduTranslationApiKeyConfigured) {
-                        "配置百度大模型文本翻译凭据"
+                        appText("Configure Baidu AI translation", "配置百度大模型文本翻译凭据", "إعداد خدمة ترجمة Baidu AI")
                     } else {
-                        "添加百度大模型文本翻译凭据"
+                        appText("Add Baidu AI translation credentials", "添加百度大模型文本翻译凭据", "إضافة بيانات اعتماد ترجمة Baidu AI")
                     },
                 )
             }
@@ -333,7 +333,7 @@ fun SettingsScreen(
             }
 
             SettingsSectionCard {
-            Text("应用更新", style = MaterialTheme.typography.titleLarge)
+            Text(appText("App updates", "应用更新", "تحديثات التطبيق"), style = MaterialTheme.typography.titleLarge)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -344,9 +344,9 @@ fun SettingsScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text("启动时自动检查更新", style = MaterialTheme.typography.bodyLarge)
+                    Text(appText("Check for updates on startup", "启动时自动检查更新", "التحقق من التحديثات عند بدء التشغيل"), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "冷启动时后台检查最新 Release；如果没有更新则保持静默。",
+                        appText("Check for the latest release in the background on startup. Stay quiet when no update is available.", "冷启动时后台检查最新 Release；如果没有更新则保持静默。", "يتحقق من أحدث إصدار في الخلفية عند بدء التشغيل، دون إظهار إشعار إذا لم يتوفر تحديث。"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -357,7 +357,7 @@ fun SettingsScreen(
                 )
             }
 
-            Text("首选更新源", style = MaterialTheme.typography.titleMedium)
+            Text(appText("Preferred update source", "首选更新源", "مصدر التحديث المفضل"), style = MaterialTheme.typography.titleMedium)
             Text(
                 "下载 APK 时优先使用所选源；元数据检查会自动回退到其他镜像，最后使用官方 GitHub 直链。",
                 style = MaterialTheme.typography.bodySmall,
@@ -390,7 +390,7 @@ fun SettingsScreen(
                         text = if (state.updateCheckInProgress) {
                             "正在检查更新…"
                         } else {
-                            "立即检查更新"
+                            appText("Check now", "立即检查更新", "تحقق الآن")
                         },
                     )
                 }
@@ -398,16 +398,16 @@ fun SettingsScreen(
 
             Text("当前版本：${state.currentVersionText}", style = MaterialTheme.typography.bodyMedium)
 
-            Text("最近检查结果", style = MaterialTheme.typography.titleMedium)
+            Text(appText("Latest check result", "最近检查结果", "نتيجة آخر تحقق"), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = state.updateStatusSummary.ifBlank { "尚未执行过更新检查。" },
+                text = state.updateStatusSummary.ifBlank { appText("No update check has been performed yet.", "尚未执行过更新检查。", "لم يتم التحقق من التحديثات بعد。") },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             }
 
             SettingsSectionCard {
-            Text("下载与检查设置", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Download and check settings", "下载与检查设置", "إعدادات التنزيل والتحقق"), style = MaterialTheme.typography.titleLarge)
             Text(
                 "线程数越大，下载速度越快，但对手机性能影响越大。",
                 style = MaterialTheme.typography.bodyMedium,
