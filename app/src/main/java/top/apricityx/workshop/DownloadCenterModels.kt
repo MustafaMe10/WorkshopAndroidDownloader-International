@@ -265,15 +265,17 @@ fun DownloadCenterTaskUiState.localizedRemoveActionLabel(): String =
     }
 
 @Composable
-fun DownloadCenterTaskUiState.localizedSummaryText(): String =
-    when (status) {
+fun DownloadCenterTaskUiState.localizedSummaryText(): String {
+    val localizedAccountName = if (boundAccountName == "匿名") appText("Anonymous", "匿名", "مجهول") else boundAccountName
+    val accountLabel = appText("Account $localizedAccountName", "账号 $localizedAccountName", "الحساب $localizedAccountName")
+    return when (status) {
         DownloadCenterTaskStatus.Queued ->
-            appText("Queued, waiting to start · Account $boundAccountName", "排队中，等待开始下载 · 账号 $boundAccountName", "في قائمة الانتظار، بانتظار البدء · الحساب $boundAccountName")
+            appText("Queued, waiting to start · Account $localizedAccountName", "排队中，等待开始下载 · 账号 $localizedAccountName", "في قائمة الانتظار، بانتظار البدء · الحساب $localizedAccountName")
         DownloadCenterTaskStatus.Running -> listOfNotNull(
             phase.localizedDisplayName(),
             progress.percentText(),
             progress.bytesText(),
-            appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
+            accountLabel,
         ).joinToString(" · ").ifBlank {
             appText("Downloading", "正在下载", "جارٍ التنزيل")
         }
@@ -286,12 +288,13 @@ fun DownloadCenterTaskUiState.localizedSummaryText(): String =
             appText("Paused · can be resumed", "已暂停，可继续下载", "متوقف مؤقتاً · يمكن استئنافه")
         }
         DownloadCenterTaskStatus.Success ->
-            appText("Completed · View files in the mod library · Account $boundAccountName", "已完成，可到模组库查看文件 · 账号 $boundAccountName", "مكتمل · اعرض الملفات في مكتبة المودات · الحساب $boundAccountName")
+            appText("Completed · View files in the mod library · Account $localizedAccountName", "已完成，可到模组库查看文件 · 账号 $localizedAccountName", "مكتمل · اعرض الملفات في مكتبة المودات · الحساب $localizedAccountName")
         DownloadCenterTaskStatus.Failed -> listOfNotNull(
             errorMessage ?: appText("Download failed; you can retry", "下载失败，可重试下载", "فشل التنزيل؛ يمكنك إعادة المحاولة"),
             appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
         ).joinToString(" · ")
     }
+}
 
 @Composable
 fun DownloadCenterTaskUiState.localizedStatusLabel(): String =
