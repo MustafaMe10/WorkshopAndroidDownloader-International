@@ -104,6 +104,7 @@ import top.apricityx.workshop.ui.theme.workshopChromePadding
 import top.apricityx.workshop.ui.theme.workshopListContentPadding
 import top.apricityx.workshop.versionCount
 import top.apricityx.workshop.versionLabel
+import top.apricityx.workshop.ui.i18n.appText
 
 private val OverviewCheckingBorderColor = Color(0xFFF59E0B)
 private val OverviewUpdateAvailableBorderColor = Color(0xFF22C55E)
@@ -171,21 +172,21 @@ fun ModLibraryScreen(
 
     when {
         state.isLoading && state.items.isEmpty() -> WorkshopLoadingBlock(
-            label = "正在同步本地模组库。",
+            label = appText("Syncing local mod library…", "正在同步本地模组库。", "جارٍ مزامنة مكتبة المودات المحلية…"),
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
 
         state.errorMessage != null && state.items.isEmpty() -> WorkshopCenteredState(
-            title = "模组库同步失败",
+            title = appText("Mod library sync failed", "模组库同步失败", "فشلت مزامنة مكتبة المودات"),
             message = state.errorMessage,
-            actionLabel = "重试",
+            actionLabel = appText("Retry", "重试", "إعادة المحاولة"),
             onAction = onRetry,
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
 
         state.items.isEmpty() -> WorkshopCenteredState(
-            title = "模组库还是空的",
-            message = state.message ?: "下载一个模组后，会自动同步到这里。",
+            title = appText("Your mod library is empty", "模组库还是空的", "مكتبة المودات فارغة"),
+            message = state.message ?: appText("Download a mod and it will be synced here automatically.", "下载一个模组后，会自动同步到这里。", "نزّل موداً وستتم مزامنته هنا تلقائياً."),
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
 
@@ -383,7 +384,7 @@ private fun LazyListScope.modLibraryHeaderItems(
 
     if (state.isLoading) {
         item {
-            WorkshopMessageBanner(message = "正在刷新本地模组库", tone = MessageTone.Info)
+            WorkshopMessageBanner(message = appText("Refreshing local mod library", "正在刷新本地模组库", "جارٍ تحديث مكتبة المودات المحلية"), tone = MessageTone.Info)
         }
     }
 
@@ -439,7 +440,7 @@ private fun LazyGridScope.modLibraryHeaderItems(
 
     if (state.isLoading) {
         fullSpanItem {
-            WorkshopMessageBanner(message = "正在刷新本地模组库", tone = MessageTone.Info)
+            WorkshopMessageBanner(message = appText("Refreshing local mod library", "正在刷新本地模组库", "جارٍ تحديث مكتبة المودات المحلية"), tone = MessageTone.Info)
         }
     }
 
@@ -481,13 +482,13 @@ private fun ModLibrarySummaryCard(
     onClearFilters: () -> Unit,
 ) {
     ScreenSummaryCard(
-        title = "模组库",
+        title = appText("Mod library", "模组库", "مكتبة المودات"),
         subtitle = state.displayMode.screenSubtitle(),
         metrics = listOf(
-            "模组 ${filteredMetricText(summaryData.visibleMods, summaryData.totalMods)}",
-            "版本 ${filteredMetricText(summaryData.visibleVersions, summaryData.totalVersions)}",
-            "文件 ${filteredMetricText(summaryData.visibleFiles, summaryData.totalFiles)}",
-            "可更新 ${filteredMetricText(summaryData.visibleUpdateAvailable, summaryData.totalUpdateAvailable)}",
+            appText("Mods ${filteredMetricText(summaryData.visibleMods, summaryData.totalMods)}", "模组 ${filteredMetricText(summaryData.visibleMods, summaryData.totalMods)}", "المودات ${filteredMetricText(summaryData.visibleMods, summaryData.totalMods)}"),
+            appText("Versions ${filteredMetricText(summaryData.visibleVersions, summaryData.totalVersions)}", "版本 ${filteredMetricText(summaryData.visibleVersions, summaryData.totalVersions)}", "الإصدارات ${filteredMetricText(summaryData.visibleVersions, summaryData.totalVersions)}"),
+            appText("Files ${filteredMetricText(summaryData.visibleFiles, summaryData.totalFiles)}", "文件 ${filteredMetricText(summaryData.visibleFiles, summaryData.totalFiles)}", "الملفات ${filteredMetricText(summaryData.visibleFiles, summaryData.totalFiles)}"),
+            appText("Updates available ${filteredMetricText(summaryData.visibleUpdateAvailable, summaryData.totalUpdateAvailable)}", "可更新 ${filteredMetricText(summaryData.visibleUpdateAvailable, summaryData.totalUpdateAvailable)}", "تحديثات متاحة ${filteredMetricText(summaryData.visibleUpdateAvailable, summaryData.totalUpdateAvailable)}"),
         ),
     ) {
         WorkshopOutlinedButton(
@@ -497,10 +498,10 @@ private fun ModLibrarySummaryCard(
         ) {
             Icon(
                 imageVector = Icons.Default.Refresh,
-                contentDescription = "检查模组更新",
+                contentDescription = appText("Check mod updates", "检查模组更新", "التحقق من تحديثات المودات"),
             )
             Text(
-                text = if (state.updateCheckState.isChecking) "正在检查更新" else "检查模组更新",
+                text = if (state.updateCheckState.isChecking) appText("Checking for updates", "正在检查更新", "جارٍ التحقق من التحديثات") else appText("Check mod updates", "检查模组更新", "التحقق من تحديثات المودات"),
             )
         }
 
@@ -519,19 +520,19 @@ private fun ModLibrarySummaryCard(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
-                        text = "筛选与排序",
+                        text = appText("Filter & sort", "筛选与排序", "التصفية والترتيب"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "搜索、排序和游戏筛选",
+                        text = appText("Search, sort, and filter by game", "搜索、排序和游戏筛选", "البحث والترتيب والتصفية حسب اللعبة"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = if (state.filterPanelExpanded) "收起筛选与排序" else "展开筛选与排序",
+                    contentDescription = if (state.filterPanelExpanded) appText("Collapse filters and sorting", "收起筛选与排序", "طيّ خيارات التصفية والترتيب") else appText("Expand filters and sorting", "展开筛选与排序", "توسيع خيارات التصفية والترتيب"),
                     modifier = Modifier.graphicsLayer {
                         rotationZ = if (state.filterPanelExpanded) 90f else 0f
                     },
@@ -545,14 +546,14 @@ private fun ModLibrarySummaryCard(
                     WorkshopOutlinedTextField(
                         value = state.filterState.searchQuery,
                         onValueChange = onSearchQueryChange,
-                        label = { Text("搜索模组 / 游戏 / ID") },
+                        label = { Text(appText("Search mods / games / ID", "搜索模组 / 游戏 / ID", "البحث عن مودات / ألعاب / معرّف")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         modifier = Modifier.fillMaxWidth(),
                     )
 
                     Text(
-                        text = "排序方式",
+                        text = appText("Sort by", "排序方式", "الترتيب حسب"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -571,7 +572,7 @@ private fun ModLibrarySummaryCard(
                     }
 
                     Text(
-                        text = "按游戏筛选",
+                        text = appText("Filter by game", "按游戏筛选", "التصفية حسب اللعبة"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -581,7 +582,7 @@ private fun ModLibrarySummaryCard(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         ModLibrarySelectionChip(
-                            label = "全部游戏",
+                            label = appText("All games", "全部游戏", "كل الألعاب"),
                             selected = state.filterState.selectedGameTitle == null,
                             onClick = { onGameFilterSelected(null) },
                         )
@@ -604,12 +605,12 @@ private fun ModLibrarySummaryCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "当前筛选后显示 ${summaryData.visibleMods} 个模组。",
+                    text = appText("Showing ${summaryData.visibleMods} mods with current filters.", "当前筛选后显示 ${summaryData.visibleMods} 个模组。", "يعرض ${summaryData.visibleMods} موداً حسب عوامل التصفية الحالية."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 WorkshopTextButton(onClick = onClearFilters) {
-                    Text("清空筛选")
+                    Text(appText("Clear filters", "清空筛选", "مسح عوامل التصفية"))
                 }
             }
         }
@@ -621,7 +622,7 @@ private fun ModLibrarySectionHeading(
     displayMode: ModLibraryDisplayMode,
 ) {
     SectionHeading(
-        title = "已下载模组",
+        title = appText("Downloaded mods", "已下载模组", "المودات التي تم تنزيلها"),
         subtitle = displayMode.sectionSubtitle(),
     )
 }
@@ -631,9 +632,9 @@ private fun FilteredModLibraryEmptyState(
     onClearFilters: () -> Unit,
 ) {
     WorkshopCenteredState(
-        title = "没有符合条件的模组",
-        message = "调整关键词或游戏筛选后再试。",
-        actionLabel = "清空筛选",
+        title = appText("No matching mods", "没有符合条件的模组", "لا توجد مودات مطابقة"),
+        message = appText("Try changing the keyword or game filter.", "调整关键词或游戏筛选后再试。", "جرّب تغيير كلمة البحث أو عامل تصفية اللعبة."),
+        actionLabel = appText("Clear filters", "清空筛选", "مسح عوامل التصفية"),
         onAction = onClearFilters,
     )
 }
@@ -718,7 +719,7 @@ private fun currentModLibraryUpdateFeedback(
 ): ModLibraryUpdateFeedback? =
     when {
         state.updateCheckState.isChecking -> ModLibraryUpdateFeedback(
-            message = "正在检查 ${state.items.size} 个模组的创意工坊更新。",
+            message = appText("Checking Workshop updates for ${state.items.size} mods.", "正在检查 ${state.items.size} 个模组的创意工坊更新。", "جارٍ التحقق من تحديثات Workshop لـ ${state.items.size} مود."),
             tone = ModLibraryUpdateCardTone.Checking,
         )
 
@@ -805,9 +806,9 @@ private fun ModLibraryUpdateStatusCard(
         }
     }
     val title = when (tone) {
-        ModLibraryUpdateCardTone.Normal -> "检查结果"
-        ModLibraryUpdateCardTone.Checking -> "正在检查"
-        ModLibraryUpdateCardTone.Failed -> "检查失败"
+        ModLibraryUpdateCardTone.Normal -> appText("Check results", "检查结果", "نتائج التحقق")
+        ModLibraryUpdateCardTone.Checking -> appText("Checking", "正在检查", "جارٍ التحقق")
+        ModLibraryUpdateCardTone.Failed -> appText("Check failed", "检查失败", "فشل التحقق")
     }
     val contentColor = when (tone) {
         ModLibraryUpdateCardTone.Normal -> if (isDark) {
@@ -910,7 +911,7 @@ private fun LargePreviewModLibraryCard(
             ModUpdateStatusText(result = updateResult)
             primaryFile?.let { file ->
                 Text(
-                    text = "最新主文件：${file.userVisiblePath}",
+                    text = appText("Latest main file: ${file.userVisiblePath}", "最新主文件：${file.userVisiblePath}", "أحدث ملف رئيسي: ${file.userVisiblePath}"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -919,13 +920,13 @@ private fun LargePreviewModLibraryCard(
             }
             if (group.versionCount() > 1) {
                 Text(
-                    text = "当前已保存 ${group.versionCount()} 个版本，最新版本为 ${latestVersion?.versionLabel().orEmpty()}。",
+                    text = appText("${group.versionCount()} versions are saved. Latest: ${latestVersion?.versionLabel().orEmpty()}.", "当前已保存 ${group.versionCount()} 个版本，最新版本为 ${latestVersion?.versionLabel().orEmpty()}。", "تم حفظ ${group.versionCount()} إصدارات. الأحدث: ${latestVersion?.versionLabel().orEmpty()}."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else if (group.versionCount() == 0) {
                 Text(
-                    text = "当前已加入模组库，尚未下载任何版本。",
+                    text = appText("Added to the mod library; no versions downloaded yet.", "当前已加入模组库，尚未下载任何版本。", "أُضيف إلى مكتبة المودات؛ لم يتم تنزيل أي إصدار بعد."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -941,13 +942,13 @@ private fun LargePreviewModLibraryCard(
                 onClick = onOpenDetail,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("查看详情")
+                Text(appText("View details", "查看详情", "عرض التفاصيل"))
             }
             WorkshopOutlinedButton(
                 onClick = onViewChangeNotes,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("查看更新日志")
+                Text(appText("View changelog", "查看更新日志", "عرض سجل التغييرات"))
             }
         }
 
@@ -961,13 +962,13 @@ private fun LargePreviewModLibraryCard(
                     onClick = { onOpenPrimaryFile(file) },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("打开最新")
+                    Text(appText("Open latest", "打开最新", "فتح الأحدث"))
                 }
                 WorkshopOutlinedButton(
                     onClick = { onSharePrimaryFile(file) },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("分享最新")
+                    Text(appText("Share latest", "分享最新", "مشاركة الأحدث"))
                 }
             }
         }
@@ -1090,7 +1091,7 @@ private fun OverviewModLibraryTile(
 
             if (group.versionCount() > 1) {
                 OverviewTileBadge(
-                    text = "${group.versionCount()} 个版本",
+                    text = appText("${group.versionCount()} versions", "${group.versionCount()} 个版本", "${group.versionCount()} إصدارات"),
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(8.dp),
@@ -1140,7 +1141,7 @@ private fun BoxScope.OverviewModLibraryContextMenu(
         modifier = Modifier.widthIn(min = 220.dp, max = 280.dp),
     ) {
         WorkshopPopupMenuItem(
-            text = { Text("查看详情") },
+            text = { Text(appText("View details", "查看详情", "عرض التفاصيل")) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Info,
@@ -1150,7 +1151,7 @@ private fun BoxScope.OverviewModLibraryContextMenu(
             onClick = onOpenDetail,
         )
         WorkshopPopupMenuItem(
-            text = { Text("查看更新日志") },
+            text = { Text(appText("View changelog", "查看更新日志", "عرض سجل التغييرات")) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Description,
@@ -1161,7 +1162,7 @@ private fun BoxScope.OverviewModLibraryContextMenu(
         )
         onOpenPrimaryFile?.let { action ->
             WorkshopPopupMenuItem(
-                text = { Text("打开最新主文件") },
+                text = { Text(appText("Open latest main file", "打开最新主文件", "فتح أحدث ملف رئيسي")) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.FolderOpen,
@@ -1173,7 +1174,7 @@ private fun BoxScope.OverviewModLibraryContextMenu(
         }
         onSharePrimaryFile?.let { action ->
             WorkshopPopupMenuItem(
-                text = { Text("分享最新主文件") },
+                text = { Text(appText("Share latest main file", "分享最新主文件", "مشاركة أحدث ملف رئيسي")) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Share,
@@ -1235,9 +1236,9 @@ private fun overviewBadgeContentColor(result: ModUpdateCheckResult?): Color =
 
 private fun overviewStatusLabel(result: ModUpdateCheckResult?): String? =
     when (result?.status) {
-        ModUpdateCheckStatus.UpdateAvailable -> "更新"
-        ModUpdateCheckStatus.Failed -> "失败"
-        ModUpdateCheckStatus.Checking -> "检查中"
+        ModUpdateCheckStatus.UpdateAvailable -> appText("Update", "更新", "تحديث")
+        ModUpdateCheckStatus.Failed -> appText("Failed", "失败", "فشل")
+        ModUpdateCheckStatus.Checking -> appText("Checking", "检查中", "جارٍ التحقق")
         ModUpdateCheckStatus.UpToDate,
         ModUpdateCheckStatus.Unknown,
         null,
@@ -1281,7 +1282,7 @@ private fun CompactListModLibraryCard(
                     )
                     if (latestVersion != null) {
                         Text(
-                            text = "最新版本：${latestVersion.versionLabel()}",
+                            text = appText("Latest version: ${latestVersion.versionLabel()}", "最新版本：${latestVersion.versionLabel()}", "أحدث إصدار: ${latestVersion.versionLabel()}"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -1289,7 +1290,7 @@ private fun CompactListModLibraryCard(
                         )
                     } else {
                         Text(
-                            text = "当前仅加入模组库，尚未下载版本",
+                            text = appText("In mod library only; no version downloaded yet", "当前仅加入模组库，尚未下载版本", "موجود في مكتبة المودات فقط؛ لم يتم تنزيل إصدار بعد"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -1310,7 +1311,7 @@ private fun CompactListModLibraryCard(
                 onClick = onViewChangeNotes,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("查看更新日志")
+                Text(appText("View changelog", "查看更新日志", "عرض سجل التغييرات"))
             }
         }
     }
@@ -1320,9 +1321,9 @@ private fun buildModGroupMetrics(group: DownloadedModGroup): List<String> {
     val latestVersion = group.latestVersionOrNull()
     val updateReferenceEntry = group.updateReferenceEntry()
     return listOf(
-        "版本 ${group.versionCount()}",
-        "文件 ${group.totalFileCount()}",
-        "同步 ${formatModLibraryTimestamp((latestVersion ?: updateReferenceEntry).storedAtMillis)}",
+        appText("${group.versionCount()} versions", "版本 ${group.versionCount()}", "${group.versionCount()} إصدارات"),
+        appText("${group.totalFileCount()} files", "文件 ${group.totalFileCount()}", "${group.totalFileCount()} ملفات"),
+        appText("Synced ${formatModLibraryTimestamp((latestVersion ?: updateReferenceEntry).storedAtMillis)}", "同步 ${formatModLibraryTimestamp((latestVersion ?: updateReferenceEntry).storedAtMillis)}", "تمت المزامنة ${formatModLibraryTimestamp((latestVersion ?: updateReferenceEntry).storedAtMillis)}"),
     )
 }
 
