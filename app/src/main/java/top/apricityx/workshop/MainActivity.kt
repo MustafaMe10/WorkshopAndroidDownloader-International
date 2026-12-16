@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
             if (!granted) {
                 Toast.makeText(
                     this,
-                    "未授予存储权限，下载完成后将导出到应用专用目录。",
+                    localizedText("Storage permission was not granted. Completed downloads will be exported to the app-specific folder.", "未授予存储权限，下载完成后将导出到应用专用目录。", "لم يتم منح إذن التخزين. سيتم تصدير التنزيلات المكتملة إلى مجلد التطبيق الخاص."),
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
             if (!granted) {
                 Toast.makeText(
                     this,
-                    "未授予通知权限，后台下载通知可能不会显示。",
+                    localizedText("Notification permission was not granted. Background download notifications may not appear.", "未授予通知权限，后台下载通知可能不会显示。", "لم يتم منح إذن الإشعارات. قد لا تظهر إشعارات التنزيل في الخلفية."),
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -210,6 +210,14 @@ class MainActivity : ComponentActivity() {
         markDownloadPending(listOf(item))
     }
 
+
+    private fun localizedText(english: String, chinese: String, arabic: String): String =
+        when (workshopViewModel.uiState.value.appLanguage) {
+            AppLanguage.English -> english
+            AppLanguage.SimplifiedChinese -> chinese
+            AppLanguage.Arabic -> arabic
+        }
+
     private fun markDownloadPending(items: List<WorkshopBrowseItem>) {
         pendingDownloadItemKeys += items.map(WorkshopBrowseItem::workshopModKey)
     }
@@ -221,88 +229,88 @@ class MainActivity : ComponentActivity() {
     private fun openExportedFile(file: ExportedDownloadFile) {
         val intent = WorkshopFileOpenManager.createOpenFileIntent(file)
         if (intent == null) {
-            Toast.makeText(this, "暂无可打开文件", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("No file available to open", "暂无可打开文件", "لا يوجد ملف متاح لفتحه"), Toast.LENGTH_SHORT).show()
             return
         }
 
         launchIntent(
             intent = intent,
-            notFoundMessage = "没有找到可打开这个文件的应用",
-            failureMessage = "打开文件失败",
+            notFoundMessage = localizedText("No app was found to open this file", "没有找到可打开这个文件的应用", "لم يتم العثور على تطبيق لفتح هذا الملف"),
+            failureMessage = localizedText("Failed to open file", "打开文件失败", "فشل فتح الملف"),
         )
     }
 
     private fun shareExportedFile(file: ExportedDownloadFile) {
         val intent = WorkshopFileShareManager.createShareFileIntent(file)
         if (intent == null) {
-            Toast.makeText(this, "暂无可分享文件", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("No file available to share", "暂无可分享文件", "لا يوجد ملف متاح للمشاركة"), Toast.LENGTH_SHORT).show()
             return
         }
 
         launchIntent(
             intent = intent,
-            notFoundMessage = "没有找到可分享这个文件的应用",
-            failureMessage = "分享文件失败",
+            notFoundMessage = localizedText("No app was found to share this file", "没有找到可分享这个文件的应用", "لم يتم العثور على تطبيق لمشاركة هذا الملف"),
+            failureMessage = localizedText("Failed to share file", "分享文件失败", "فشلت مشاركة الملف"),
         )
     }
 
     private fun shareDownloadTaskDebugLog(task: DownloadCenterTaskUiState) {
         val file = downloadDebugLogManager.shareableFile(task)
         if (file == null) {
-            Toast.makeText(this, "调试日志还没有生成", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("The debug log has not been generated yet", "调试日志还没有生成", "لم يتم إنشاء سجل التصحيح بعد"), Toast.LENGTH_SHORT).show()
             return
         }
 
         val intent = WorkshopFileShareManager.createShareFileIntent(file)
         if (intent == null) {
-            Toast.makeText(this, "暂无可分享调试日志", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("No debug log available to share", "暂无可分享调试日志", "لا يوجد سجل تصحيح متاح للمشاركة"), Toast.LENGTH_SHORT).show()
             return
         }
 
         launchIntent(
             intent = intent,
-            notFoundMessage = "没有找到可分享调试日志的应用",
-            failureMessage = "分享调试日志失败",
+            notFoundMessage = localizedText("No app was found to share the debug log", "没有找到可分享调试日志的应用", "لم يتم العثور على تطبيق لمشاركة سجل التصحيح"),
+            failureMessage = localizedText("Failed to share debug log", "分享调试日志失败", "فشلت مشاركة سجل التصحيح"),
         )
     }
 
     private fun shareRuntimeAppLog() {
         val file = AppRuntimeLogManager.shareableLatestLogFile(application)
         if (file == null) {
-            Toast.makeText(this, "运行日志还没有生成", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("The runtime log has not been generated yet", "运行日志还没有生成", "لم يتم إنشاء سجل التشغيل بعد"), Toast.LENGTH_SHORT).show()
             return
         }
 
         val intent = WorkshopFileShareManager.createShareFileIntent(file)
         if (intent == null) {
-            Toast.makeText(this, "暂无可分享运行日志", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("No runtime log available to share", "暂无可分享运行日志", "لا يوجد سجل تشغيل متاح للمشاركة"), Toast.LENGTH_SHORT).show()
             return
         }
 
         launchIntent(
             intent = intent,
-            notFoundMessage = "没有找到可分享运行日志的应用",
-            failureMessage = "分享运行日志失败",
+            notFoundMessage = localizedText("No app was found to share the runtime log", "没有找到可分享运行日志的应用", "لم يتم العثور على تطبيق لمشاركة سجل التشغيل"),
+            failureMessage = localizedText("Failed to share runtime log", "分享运行日志失败", "فشلت مشاركة سجل التشغيل"),
         )
     }
 
     private fun openRuntimeAppLog() {
         val file = AppRuntimeLogManager.shareableLatestLogFile(application)
         if (file == null) {
-            Toast.makeText(this, "运行日志还没有生成", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("The runtime log has not been generated yet", "运行日志还没有生成", "لم يتم إنشاء سجل التشغيل بعد"), Toast.LENGTH_SHORT).show()
             return
         }
 
         val intent = WorkshopFileOpenManager.createOpenFileIntent(file)
         if (intent == null) {
-            Toast.makeText(this, "暂无可打开运行日志", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localizedText("No runtime log available to open", "暂无可打开运行日志", "لا يوجد سجل تشغيل متاح لفتحه"), Toast.LENGTH_SHORT).show()
             return
         }
 
         launchIntent(
             intent = intent,
-            notFoundMessage = "没有找到可打开运行日志的应用",
-            failureMessage = "打开运行日志失败",
+            notFoundMessage = localizedText("No app was found to open the runtime log", "没有找到可打开运行日志的应用", "لم يتم العثور على تطبيق لفتح سجل التشغيل"),
+            failureMessage = localizedText("Failed to open runtime log", "打开运行日志失败", "فشل فتح سجل التشغيل"),
         )
     }
 
@@ -310,18 +318,18 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             val file = AppRuntimeLogManager.shareableLogBundle(application)
             if (file == null) {
-                Toast.makeText(this@MainActivity, "日志包生成失败", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, localizedText("Failed to generate log bundle", "日志包生成失败", "فشل إنشاء حزمة السجلات"), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             val intent = WorkshopFileShareManager.createShareFileIntent(file)
             if (intent == null) {
-                Toast.makeText(this@MainActivity, "暂无可分享日志包", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, localizedText("No log bundle available to share", "暂无可分享日志包", "لا توجد حزمة سجلات متاحة للمشاركة"), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             launchIntent(
                 intent = intent,
-                notFoundMessage = "没有找到可分享日志包的应用",
-                failureMessage = "分享日志包失败",
+                notFoundMessage = localizedText("No app was found to share the log bundle", "没有找到可分享日志包的应用", "لم يتم العثور على تطبيق لمشاركة حزمة السجلات"),
+                failureMessage = localizedText("Failed to share log bundle", "分享日志包失败", "فشلت مشاركة حزمة السجلات"),
             )
         }
     }
@@ -330,12 +338,12 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             val file = AppRuntimeLogManager.exportLogBundle(application)
             if (file == null) {
-                Toast.makeText(this@MainActivity, "导出日志包失败", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, localizedText("Failed to export log bundle", "导出日志包失败", "فشل تصدير حزمة السجلات"), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             Toast.makeText(
                 this@MainActivity,
-                "日志包已导出到 ${file.userVisiblePath}",
+                localizedText("Log bundle exported to ${file.userVisiblePath}", "日志包已导出到 ${file.userVisiblePath}", "تم تصدير حزمة السجلات إلى ${file.userVisiblePath}"),
                 Toast.LENGTH_LONG,
             ).show()
         }
@@ -372,8 +380,8 @@ class MainActivity : ComponentActivity() {
     private fun openExternalUrl(url: String) {
         launchIntent(
             intent = Intent(Intent.ACTION_VIEW, url.toUri()),
-            notFoundMessage = "没有找到可打开链接的应用",
-            failureMessage = "打开链接失败",
+            notFoundMessage = localizedText("No app was found to open this link", "没有找到可打开链接的应用", "لم يتم العثور على تطبيق لفتح هذا الرابط"),
+            failureMessage = localizedText("Failed to open link", "打开链接失败", "فشل فتح الرابط"),
         )
     }
 
