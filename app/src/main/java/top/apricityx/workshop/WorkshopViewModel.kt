@@ -139,6 +139,14 @@ class WorkshopViewModel(
     private val _toastMessages = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val toastMessages = _toastMessages.asSharedFlow()
 
+    private fun localizedText(english: String, chinese: String, arabic: String): String =
+        when (_uiState.value.appLanguage) {
+            AppLanguage.English -> english
+            AppLanguage.SimplifiedChinese -> chinese
+            AppLanguage.Arabic -> arabic
+        }
+
+
     private var lastDownloadCenterModSignature: String? = null
     private var steamConfirmationWaitJob: Job? = null
     private var activeSteamLoginAttemptId: String? = null
@@ -341,7 +349,7 @@ class WorkshopViewModel(
         val entries = _uiState.value.modLibraryState.items.latestVersionsForUpdateCheck()
         if (entries.isEmpty()) {
             viewModelScope.launch {
-                _toastMessages.emit("模组库还是空的，没有可检查的模组。")
+                _toastMessages.emit(localizedText("The mod library is empty; there are no mods to check.", "模组库还是空的，没有可检查的模组。", "مكتبة المودات فارغة؛ لا توجد مودات للتحقق منها."))
             }
             return
         }
@@ -390,7 +398,7 @@ class WorkshopViewModel(
                                         message = if (error.isTimeoutRequestFailure()) {
                                             REQUEST_TIMEOUT_MESSAGE
                                         } else {
-                                            error.message ?: "检查更新失败。"
+                                            error.message ?: localizedText("Failed to check for updates.", "检查更新失败。", "فشل التحقق من التحديثات.")
                                         },
                                     )
                                 },
@@ -542,9 +550,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (allowed) {
-                    "已允许带 Steam 登录态的 HTTP 请求，请仅在可信网络环境下使用。"
+                    localizedText("HTTP requests with a Steam session are now allowed. Use this only on trusted networks.", "已允许带 Steam 登录态的 HTTP 请求，请仅在可信网络环境下使用。", "تم السماح بطلبات HTTP مع جلسة Steam. استخدم هذا الخيار على الشبكات الموثوقة فقط.")
                 } else {
-                    "已禁止带 Steam 登录态的 HTTP 请求。"
+                    localizedText("HTTP requests with a Steam session are now blocked.", "已禁止带 Steam 登录态的 HTTP 请求。", "تم حظر طلبات HTTP مع جلسة Steam.")
                 },
             )
         }
@@ -563,9 +571,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enabled) {
-                    "已开启实验性创意工坊直连策略，暂时不可用的线路会自动重试，无需重启应用。"
+                    localizedText("Experimental direct Workshop access is enabled. Temporarily unavailable routes will retry automatically; no restart is needed.", "已开启实验性创意工坊直连策略，暂时不可用的线路会自动重试，无需重启应用。", "تم تفعيل الاتصال المباشر التجريبي بـ Workshop. ستُعاد محاولة المسارات غير المتاحة مؤقتاً تلقائياً دون الحاجة لإعادة تشغيل التطبيق.")
                 } else {
-                    "已关闭实验性创意工坊直连策略。"
+                    localizedText("Experimental direct Workshop access is disabled.", "已关闭实验性创意工坊直连策略。", "تم تعطيل الاتصال المباشر التجريبي بـ Workshop.")
                 },
             )
         }
@@ -584,9 +592,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enabled) {
-                    "已开启自动重命名，之后下载的单文件模组会使用模组名作为文件名。"
+                    localizedText("Automatic renaming is enabled. Newly downloaded single-file mods will use the mod title as the filename.", "已开启自动重命名，之后下载的单文件模组会使用模组名作为文件名。", "تم تفعيل إعادة التسمية التلقائية. ستستخدم المودات ذات الملف الواحد التي تُنزّل لاحقاً اسم المود كاسم للملف.")
                 } else {
-                    "已关闭自动重命名模组文件。"
+                    localizedText("Automatic mod file renaming is disabled.", "已关闭自动重命名模组文件。", "تم تعطيل إعادة تسمية ملفات المودات تلقائياً.")
                 },
             )
         }
@@ -617,7 +625,7 @@ class WorkshopViewModel(
             )
         }
         viewModelScope.launch {
-            _toastMessages.emit("已切换为${frontendMode.displayName()}前端。")
+            _toastMessages.emit(localizedText("Switched to the ${frontendMode.displayName()} interface.", "已切换为${frontendMode.displayName()}前端。", "تم التبديل إلى واجهة ${frontendMode.displayName()}."))
         }
     }
 
@@ -640,7 +648,7 @@ class WorkshopViewModel(
             state.copy(
                 settingsState = state.settingsState.copy(
                     selectedSteamLanguagePreference = languagePreference,
-                    message = "已切换 Steam 语言偏好：${languagePreference.displayName()}。",
+                    message = localizedText("Steam content language preference changed to: ${languagePreference.displayName()}.", "已切换 Steam 语言偏好：${languagePreference.displayName()}。", "تم تغيير تفضيل لغة محتوى Steam إلى: ${languagePreference.displayName()}."),
                 ),
             )
         }
@@ -697,10 +705,10 @@ class WorkshopViewModel(
         val savedCredentials = baiduTranslationCredentialsRepository.getCredentials()
         val hasSavedCredentials = savedCredentials.isConfigured()
         val statusMessage = when {
-            hasSavedCredentials -> "已保存百度大模型文本翻译的 AppID 和 API Key。"
+            hasSavedCredentials -> localizedText("Baidu AI text translation AppID and API Key saved.", "已保存百度大模型文本翻译的 AppID 和 API Key。", "تم حفظ AppID وAPI Key لترجمة النصوص بالذكاء الاصطناعي من Baidu.")
             savedCredentials.appId.isBlank() && savedCredentials.apiKey.isBlank() ->
-                "已清除百度大模型文本翻译的 AppID 和 API Key。"
-            else -> "已保存当前填写内容，但要同时提供 AppID 和 API Key 才能调用百度大模型文本翻译。"
+                localizedText("Baidu AI text translation AppID and API Key cleared.", "已清除百度大模型文本翻译的 AppID 和 API Key。", "تم مسح AppID وAPI Key لترجمة النصوص بالذكاء الاصطناعي من Baidu.")
+            else -> localizedText("The current values were saved, but both AppID and API Key are required to use Baidu AI text translation.", "已保存当前填写内容，但要同时提供 AppID 和 API Key 才能调用百度大模型文本翻译。", "تم حفظ القيم الحالية، لكن يلزم توفير AppID وAPI Key معاً لاستخدام ترجمة النصوص بالذكاء الاصطناعي من Baidu.")
         }
         _uiState.update { state ->
             state.copy(
@@ -770,7 +778,7 @@ class WorkshopViewModel(
                             isTesting = false,
                             testResultText = translatedText,
                             testFailureReason = null,
-                            message = "百度大模型文本翻译测试成功。",
+                            message = localizedText("Baidu AI text translation test succeeded.", "百度大模型文本翻译测试成功。", "نجح اختبار ترجمة النصوص بالذكاء الاصطناعي من Baidu."),
                         ),
                     )
                 }
@@ -780,7 +788,7 @@ class WorkshopViewModel(
                         baiduTranslationApiKeyState = state.baiduTranslationApiKeyState.copy(
                             isTesting = false,
                             testResultText = null,
-                            testFailureReason = error.message ?: "百度大模型文本翻译测试失败，请稍后重试。",
+                            testFailureReason = error.message ?: localizedText("Baidu AI text translation test failed. Please try again later.", "百度大模型文本翻译测试失败，请稍后重试。", "فشل اختبار ترجمة النصوص بالذكاء الاصطناعي من Baidu. حاول مرة أخرى لاحقاً."),
                             message = null,
                         ),
                     )
@@ -1004,14 +1012,14 @@ class WorkshopViewModel(
             result.onSuccess(::applySteamSignInStep)
                 .onFailure { error ->
                     appendSteamLoginFailure("UI: Steam login step failed.", error)
-                    setSteamLoginSubmitting(false, error.message ?: "Steam 登录失败。")
+                    setSteamLoginSubmitting(false, error.message ?: localizedText("Steam sign-in failed.", "Steam 登录失败。", "فشل تسجيل الدخول إلى Steam."))
                 }
         }
     }
 
     fun switchToAnonymousSteamAccount() {
         steamAuthRepository.setActiveAccount(null)
-        syncSteamAuthState(message = "已切换为匿名浏览。")
+        syncSteamAuthState(message = localizedText("Switched to anonymous browsing.", "已切换为匿名浏览。", "تم التبديل إلى التصفح المجهول."))
         primeSteamWebSessionAsync(force = true)
     }
 
@@ -1042,11 +1050,11 @@ class WorkshopViewModel(
 
     fun removeSteamAccount(accountId: String) {
         if (downloadCenterManager.hasRecoverableTasksForAccount(accountId)) {
-            syncSteamAuthState(message = "该账号仍绑定着可恢复的下载任务，暂时不能删除。")
+            syncSteamAuthState(message = localizedText("This account is still linked to resumable download tasks and cannot be removed yet.", "该账号仍绑定着可恢复的下载任务，暂时不能删除。", "لا يزال هذا الحساب مرتبطاً بمهام تنزيل قابلة للاستئناف، لذلك لا يمكن حذفه حالياً."))
             return
         }
         steamAuthRepository.removeAccount(accountId)
-        syncSteamAuthState(message = "已删除 Steam 账号。")
+        syncSteamAuthState(message = localizedText("Steam account deleted.", "已删除 Steam 账号。", "تم حذف حساب Steam."))
     }
 
     fun saveDownloadSettings() {
@@ -1059,7 +1067,7 @@ class WorkshopViewModel(
             _uiState.update { state ->
                 state.copy(
                     settingsState = state.settingsState.copy(
-                        message = "请输入有效的下载与检查设置。",
+                        message = localizedText("Enter valid download and update-check settings.", "请输入有效的下载与检查设置。", "أدخل إعدادات صحيحة للتنزيل والتحقق من التحديثات."),
                     ),
                 )
             }
@@ -1128,7 +1136,7 @@ class WorkshopViewModel(
                         searchResults = emptyList(),
                         isSearching = false,
                         searchRequestFailed = false,
-                        message = "输入游戏名，或直接填写 GameID。",
+                        message = localizedText("Enter a game name or provide a GameID directly.", "输入游戏名，或直接填写 GameID。", "أدخل اسم اللعبة أو اكتب GameID مباشرةً."),
                     ),
                 )
             }
@@ -1158,7 +1166,7 @@ class WorkshopViewModel(
                             isSearching = false,
                             searchRequestFailed = false,
                             searchResults = results,
-                            message = if (results.isEmpty()) "没有找到支持创意工坊的游戏。" else null,
+                            message = if (results.isEmpty()) localizedText("No games supporting Workshop were found.", "没有找到支持创意工坊的游戏。", "لم يتم العثور على ألعاب تدعم Workshop.") else null,
                         ),
                     )
                 }
@@ -1170,7 +1178,7 @@ class WorkshopViewModel(
                             searchRequestFailed = true,
                             message = addGameRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "搜索游戏失败。",
+                                fallbackMessage = error.message ?: localizedText("Game search failed.", "搜索游戏失败。", "فشل البحث عن اللعبة."),
                             ),
                         ),
                     )
@@ -1186,7 +1194,7 @@ class WorkshopViewModel(
             _uiState.update { state ->
                 state.copy(
                     addGameState = state.addGameState.copy(
-                        message = "GameID 必须是正整数。",
+                        message = localizedText("GameID must be a positive integer.", "GameID 必须是正整数。", "يجب أن يكون GameID عدداً صحيحاً موجباً."),
                     ),
                 )
             }
@@ -1200,12 +1208,12 @@ class WorkshopViewModel(
                 }
             }.onSuccess { game ->
                 when {
-                    game == null -> showAddGameMessage("没有找到这个游戏。")
+                    game == null -> showAddGameMessage(localizedText("This game could not be found.", "没有找到这个游戏。", "لم يتم العثور على هذه اللعبة."))
                     !game.supportsWorkshop -> showAddGameMessage(
                         if (game.storeType.equals("video", ignoreCase = true)) {
-                            "这个 AppID 对应的是 Steam 视频条目，不是游戏，因此没有可加载的创意工坊。"
+                            localizedText("This AppID belongs to a Steam video entry, not a game, so there is no Workshop to load.", "这个 AppID 对应的是 Steam 视频条目，不是游戏，因此没有可加载的创意工坊。", "يرتبط AppID هذا بعنصر فيديو في Steam وليس بلعبة، لذلك لا توجد صفحة Workshop لتحميلها.")
                         } else {
-                            "这个游戏当前没有公开 Steam 创意工坊。"
+                            localizedText("This game does not currently have a public Steam Workshop.", "这个游戏当前没有公开 Steam 创意工坊。", "لا تملك هذه اللعبة حالياً صفحة Steam Workshop عامة.")
                         },
                     )
                     else -> addGameAndOpen(game)
@@ -1214,7 +1222,7 @@ class WorkshopViewModel(
                 showAddGameMessage(
                     addGameRequestFailureMessage(
                         error = error,
-                        fallbackMessage = error.message ?: "加载游戏信息失败。",
+                        fallbackMessage = error.message ?: localizedText("Failed to load game information.", "加载游戏信息失败。", "فشل تحميل معلومات اللعبة."),
                     ),
                 )
             }
@@ -1238,7 +1246,7 @@ class WorkshopViewModel(
                 val remaining = state.libraryGames.filterNot { it.appId == game.appId }
                 state.copy(
                     libraryGames = remaining,
-                    libraryMessage = if (remaining.isEmpty()) "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。" else null,
+                    libraryMessage = if (remaining.isEmpty()) localizedText("Your game library is empty. Tap + in the top-right to add a game that supports Workshop.", "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。", "مكتبة الألعاب فارغة. اضغط على + في أعلى اليمين لإضافة لعبة تدعم Workshop.") else null,
                 )
             }
         }
@@ -1277,7 +1285,7 @@ class WorkshopViewModel(
         }
         if (entry == null) {
             viewModelScope.launch {
-                _toastMessages.emit("这个模组还没有下载完成。")
+                _toastMessages.emit(localizedText("This mod has not finished downloading yet.", "这个模组还没有下载完成。", "لم يكتمل تنزيل هذا المود بعد."))
             }
             refreshModLibrary(showLoading = false)
             return
@@ -1359,7 +1367,7 @@ class WorkshopViewModel(
                                 isLoading = false,
                                 errorMessage = workshopRequestFailureMessage(
                                     error = error,
-                                    fallbackMessage = error.message ?: "加载更新日志失败。",
+                                    fallbackMessage = error.message ?: localizedText("Failed to load changelog.", "加载更新日志失败。", "فشل تحميل سجل التغييرات."),
                                 ),
                             ),
                         ),
@@ -1680,7 +1688,7 @@ class WorkshopViewModel(
                             isLoading = false,
                             message = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载模组详情失败。",
+                                fallbackMessage = error.message ?: localizedText("Failed to load mod details.", "加载模组详情失败。", "فشل تحميل تفاصيل المود."),
                             ),
                             showConnectionErrorState = showConnectionErrorState,
                         )
@@ -1810,7 +1818,7 @@ class WorkshopViewModel(
                             isLoadingComments = false,
                             commentErrorMessage = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载评论失败。",
+                                fallbackMessage = error.message ?: localizedText("Failed to load comments.", "加载评论失败。", "فشل تحميل التعليقات."),
                             ),
                         )
                     }
@@ -1828,7 +1836,7 @@ class WorkshopViewModel(
         val description = detailState.detail?.description?.trim().orEmpty()
         if (description.isBlank()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前没有可翻译的描述。")
+                _toastMessages.emit(localizedText("There is no description available to translate.", "当前没有可翻译的描述。", "لا يوجد وصف متاح لترجمته."))
             }
             return
         }
@@ -1870,7 +1878,7 @@ class WorkshopViewModel(
                     state.updateWorkshopItemDetailState(targetAppId, targetPublishedFileId) { current ->
                         current.copy(
                             isTranslatingDescription = false,
-                            translationErrorMessage = error.message ?: "翻译描述失败，请稍后重试。",
+                            translationErrorMessage = error.message ?: localizedText("Description translation failed. Please try again later.", "翻译描述失败，请稍后重试。", "فشلت ترجمة الوصف. حاول مرة أخرى لاحقاً."),
                         )
                     }
                 }
@@ -1888,7 +1896,7 @@ class WorkshopViewModel(
         val description = selectedEntry.description.trim()
         if (description.isBlank()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前没有可翻译的简介。")
+                _toastMessages.emit(localizedText("There is no summary available to translate.", "当前没有可翻译的简介。", "لا توجد نبذة متاحة لترجمتها."))
             }
             return
         }
@@ -1946,7 +1954,7 @@ class WorkshopViewModel(
                         modLibraryState = state.modLibraryState.copy(
                             detailDescriptionTranslation = state.modLibraryState.detailDescriptionTranslation.copy(
                                 isTranslatingDescription = false,
-                                translationErrorMessage = error.message ?: "翻译简介失败，请稍后重试。",
+                                translationErrorMessage = error.message ?: localizedText("Summary translation failed. Please try again later.", "翻译简介失败，请稍后重试。", "فشلت ترجمة النبذة. حاول مرة أخرى لاحقاً."),
                             ),
                         ),
                     )
@@ -1986,13 +1994,13 @@ class WorkshopViewModel(
     ): String? =
         when {
             credentials.appId.isBlank() && credentials.apiKey.isBlank() ->
-                "未填写百度大模型文本翻译的 AppID 和 API Key。"
+                localizedText("Baidu AI text translation AppID and API Key are missing.", "未填写百度大模型文本翻译的 AppID 和 API Key。", "لم يتم إدخال AppID وAPI Key لترجمة النصوص بالذكاء الاصطناعي من Baidu.")
 
             credentials.appId.isBlank() ->
-                "未填写百度大模型文本翻译的 AppID。"
+                localizedText("Baidu AI text translation AppID is missing.", "未填写百度大模型文本翻译的 AppID。", "لم يتم إدخال AppID لترجمة النصوص بالذكاء الاصطناعي من Baidu.")
 
             credentials.apiKey.isBlank() ->
-                "未填写百度大模型文本翻译的 API Key。"
+                localizedText("Baidu AI text translation API Key is missing.", "未填写百度大模型文本翻译的 API Key。", "لم يتم إدخال API Key لترجمة النصوص بالذكاء الاصطناعي من Baidu.")
 
             else -> null
         }
@@ -2101,7 +2109,7 @@ class WorkshopViewModel(
                 group.matches(item.appId, item.publishedFileId)
             }
             if (isAlreadyInLibrary) {
-                _toastMessages.emit("该模组已经在模组库中。")
+                _toastMessages.emit(localizedText("This mod is already in the mod library.", "该模组已经在模组库中。", "هذا المود موجود بالفعل في مكتبة المودات."))
                 return@launch
             }
 
@@ -2145,9 +2153,9 @@ class WorkshopViewModel(
                     nextState
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
-                _toastMessages.emit("已将 ${item.title} 添加到模组库。")
+                _toastMessages.emit(localizedText("Added ${item.title} to the mod library.", "已将 ${item.title} 添加到模组库。", "تمت إضافة ${item.title} إلى مكتبة المودات."))
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "添加到模组库失败。")
+                _toastMessages.emit(error.message ?: localizedText("Failed to add mod to the library.", "添加到模组库失败。", "فشلت إضافة المود إلى المكتبة."))
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -2160,7 +2168,7 @@ class WorkshopViewModel(
         }
         if (steamAuthRepository.activeAccountRequiresReauthentication()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。")
+                _toastMessages.emit(localizedText("The current Steam account needs to be re-authenticated. New downloads cannot start yet.", "当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。", "يحتاج حساب Steam الحالي إلى إعادة المصادقة. لا يمكن بدء تنزيلات جديدة حالياً."))
             }
             return false
         }
@@ -2191,9 +2199,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enqueuedCount == 1) {
-                    "已开始下载，可在下载中心查看进度。"
+                    localizedText("Download started. Check progress in the Download Center.", "已开始下载，可在下载中心查看进度。", "بدأ التنزيل. يمكنك متابعة التقدم في مركز التنزيلات.")
                 } else {
-                    "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。"
+                    localizedText("Started $enqueuedCount download tasks. Check progress in the Download Center.", "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。", "بدأت $enqueuedCount مهام تنزيل. يمكنك متابعة التقدم في مركز التنزيلات.")
                 },
             )
         }
@@ -2373,7 +2381,7 @@ class WorkshopViewModel(
                         isLibraryLoading = false,
                         libraryError = null,
                         libraryMessage = if (games.isEmpty()) {
-                            "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。"
+                            localizedText("Your game library is empty. Tap + in the top-right to add a game that supports Workshop.", "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。", "مكتبة الألعاب فارغة. اضغط على + في أعلى اليمين لإضافة لعبة تدعم Workshop.")
                         } else {
                             null
                         },
@@ -2396,7 +2404,7 @@ class WorkshopViewModel(
                             libraryMessage = if (currentGames.isEmpty()) {
                                 null
                             } else {
-                                "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
+                                localizedText("Your network may not support direct access to Steam Workshop. Try a supported network route or accelerator, then retry.", "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。", "قد لا تدعم شبكتك الاتصال المباشر بـ Steam Workshop. جرّب مسار اتصال مناسباً أو مسرّعاً ثم أعد المحاولة.")
                             },
                         )
                     }
@@ -2408,7 +2416,7 @@ class WorkshopViewModel(
                         isLibraryLoading = false,
                         libraryError = if (currentGames.isEmpty()) {
                             LibraryErrorUiState(
-                                reason = error.message ?: "加载游戏库失败。",
+                                reason = error.message ?: localizedText("Failed to load game library.", "加载游戏库失败。", "فشل تحميل مكتبة الألعاب."),
                                 showAcceleratorHint = true,
                             )
                         } else {
@@ -2417,7 +2425,7 @@ class WorkshopViewModel(
                         libraryMessage = if (currentGames.isEmpty()) {
                             null
                         } else {
-                            error.message ?: "加载游戏库失败。"
+                            error.message ?: localizedText("Failed to load game library.", "加载游戏库失败。", "فشل تحميل مكتبة الألعاب.")
                         },
                     )
                 }
@@ -2458,7 +2466,7 @@ class WorkshopViewModel(
                     state.copy(
                         modLibraryState = state.modLibraryState.copy(
                             isLoading = false,
-                            errorMessage = error.message ?: "同步模组库失败。",
+                            errorMessage = error.message ?: localizedText("Failed to sync mod library.", "同步模组库失败。", "فشلت مزامنة مكتبة المودات."),
                             message = if (state.modLibraryState.items.isEmpty()) null else state.modLibraryState.message,
                         ),
                     )
@@ -2499,7 +2507,7 @@ class WorkshopViewModel(
                             isLoadingFeatured = false,
                             featuredErrorMessage = addGameRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载热门工坊游戏失败。",
+                                fallbackMessage = error.message ?: localizedText("Failed to load popular Workshop games.", "加载热门工坊游戏失败。", "فشل تحميل ألعاب Workshop الشائعة."),
                             ),
                         ),
                     )
@@ -2566,7 +2574,7 @@ class WorkshopViewModel(
                             isLoadingMore = false,
                             hasNextPage = result.hasNextPage,
                             page = result.page,
-                            message = if (nextItems.isEmpty()) "这个游戏的当前筛选结果里没有模组。" else null,
+                            message = if (nextItems.isEmpty()) localizedText("No mods match the current filters for this game.", "这个游戏的当前筛选结果里没有模组。", "لا توجد مودات تطابق عوامل التصفية الحالية لهذه اللعبة.") else null,
                             showConnectionErrorState = false,
                             retryLoadMoreOnError = false,
                         ),
@@ -2588,7 +2596,7 @@ class WorkshopViewModel(
                             isLoadingMore = false,
                             message = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载创意工坊失败。",
+                                fallbackMessage = error.message ?: localizedText("Failed to load Workshop.", "加载创意工坊失败。", "فشل تحميل Workshop."),
                             ),
                             showConnectionErrorState = showConnectionErrorState,
                             retryLoadMoreOnError = append && showConnectionErrorState,
@@ -2604,7 +2612,7 @@ class WorkshopViewModel(
         openAfterAdd: Boolean = true,
     ) {
         libraryRepository.addGame(game)
-        _toastMessages.emit("已添加 ${game.name}。")
+        _toastMessages.emit(localizedText("Added ${game.name}.", "已添加 ${game.name}。", "تمت إضافة ${game.name}."))
         _uiState.update { state ->
             val updatedLibrary = (state.libraryGames + game).distinctBy(SteamGame::appId)
             state.copy(
@@ -2629,7 +2637,7 @@ class WorkshopViewModel(
     ): Boolean {
         if (steamAuthRepository.activeAccountRequiresReauthentication()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。")
+                _toastMessages.emit(localizedText("The current Steam account needs to be re-authenticated. New downloads cannot start yet.", "当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。", "يحتاج حساب Steam الحالي إلى إعادة المصادقة. لا يمكن بدء تنزيلات جديدة حالياً."))
             }
             return false
         }
@@ -2654,9 +2662,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enqueuedCount == 1) {
-                    "已开始下载，可在下载中心查看进度。"
+                    localizedText("Download started. Check progress in the Download Center.", "已开始下载，可在下载中心查看进度。", "بدأ التنزيل. يمكنك متابعة التقدم في مركز التنزيلات.")
                 } else {
-                    "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。"
+                    localizedText("Started $enqueuedCount download tasks. Check progress in the Download Center.", "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。", "بدأت $enqueuedCount مهام تنزيل. يمكنك متابعة التقدم في مركز التنزيلات.")
                 },
             )
         }
@@ -2738,7 +2746,7 @@ class WorkshopViewModel(
                 )
             }.getOrElse { error ->
                 UpdateCheckExecutionResult.Failure(
-                    errorSummary = error.message ?: "检查更新失败。",
+                    errorSummary = error.message ?: localizedText("Failed to check for updates.", "检查更新失败。", "فشل التحقق من التحديثات."),
                 )
             }
 
@@ -2776,8 +2784,8 @@ class WorkshopViewModel(
         )
 
         return when (decision.message) {
-            UpdateUiMessage.LATEST -> "当前已是最新版本。"
-            UpdateUiMessage.FAILURE -> "检查更新失败。"
+            UpdateUiMessage.LATEST -> localizedText("You are already on the latest version.", "当前已是最新版本。", "لديك أحدث إصدار بالفعل.")
+            UpdateUiMessage.FAILURE -> localizedText("Failed to check for updates.", "检查更新失败。", "فشل التحقق من التحديثات.")
             null -> null
         }
     }
@@ -2801,8 +2809,8 @@ class WorkshopViewModel(
         )
 
         return when (decision.message) {
-            UpdateUiMessage.FAILURE -> "检查更新失败：${result.errorSummary}"
-            UpdateUiMessage.LATEST -> "当前已是最新版本。"
+            UpdateUiMessage.FAILURE -> localizedText("Update check failed: ${result.errorSummary}", "检查更新失败：${result.errorSummary}", "فشل التحقق من التحديثات: ${result.errorSummary}")
+            UpdateUiMessage.LATEST -> localizedText("You are already on the latest version.", "当前已是最新版本。", "لديك أحدث إصدار بالفعل.")
             null -> null
         }
     }
@@ -2829,9 +2837,9 @@ class WorkshopViewModel(
         return UpdatePromptState(
             currentVersion = BuildConfig.VERSION_NAME,
             latestVersion = release.normalizedVersion,
-            publishedAtText = release.publishedAtDisplayText.ifBlank { "未知" },
+            publishedAtText = release.publishedAtDisplayText.ifBlank { localizedText("Unknown", "未知", "غير معروف") },
             downloadSourceDisplayName = resolvedDownload.source.displayName,
-            notesText = release.notesText.ifBlank { "暂无更新说明。" },
+            notesText = release.notesText.ifBlank { localizedText("No release notes available.", "暂无更新说明。", "لا توجد ملاحظات إصدار.") },
             downloadUrl = resolvedDownload.resolvedUrl,
             defaultDownloadSourceId = resolvedDownload.source.id,
             downloadOptions = downloadOptions,
@@ -2991,7 +2999,7 @@ class WorkshopViewModel(
                 )
                 finishSteamLoginAttempt("UI: Steam login flow finished successfully.")
                 syncSteamAuthState(
-                    message = "已登录 ${step.account.accountName}。",
+                    message = localizedText("Signed in as ${step.account.accountName}.", "已登录 ${step.account.accountName}。", "تم تسجيل الدخول باسم ${step.account.accountName}."),
                     loginDialogState = null,
                 )
                 primeSteamWebSessionAsync(force = true)
@@ -3298,7 +3306,7 @@ class WorkshopViewModel(
                                 steamAuthState = state.settingsState.steamAuthState.copy(
                                     loginDialogState = dialog.copy(
                                         isPollingConfirmation = false,
-                                        errorMessage = error.message ?: "Steam 登录失败。",
+                                        errorMessage = error.message ?: localizedText("Steam sign-in failed.", "Steam 登录失败。", "فشل تسجيل الدخول إلى Steam."),
                                     ),
                                 ),
                             ),
@@ -3329,25 +3337,25 @@ class WorkshopViewModel(
     private fun buildUpdateStatusSummary(): String {
         val lastCheckedAtMs = settingsRepository.getLastUpdateCheckAtMs()
         if (lastCheckedAtMs <= 0L) {
-            return "尚未执行过更新检查。"
+            return localizedText("No update check has been performed yet.", "尚未执行过更新检查。", "لم يتم التحقق من التحديثات بعد.")
         }
 
         val lines = mutableListOf<String>()
-        lines += "最近检查：${formatUpdateCheckTime(lastCheckedAtMs)}"
+        lines += localizedText("Last checked: ${formatUpdateCheckTime(lastCheckedAtMs)}", "最近检查：${formatUpdateCheckTime(lastCheckedAtMs)}", "آخر تحقق: ${formatUpdateCheckTime(lastCheckedAtMs)}")
 
         val remoteTag = settingsRepository.getLastKnownRemoteTag()
         if (!remoteTag.isNullOrBlank()) {
-            lines += "远端版本：$remoteTag"
+            lines += localizedText("Remote version: $remoteTag", "远端版本：$remoteTag", "الإصدار البعيد: $remoteTag")
         }
 
         val metadataSource = resolveUpdateSourceDisplayName(settingsRepository.getLastSuccessfulMetadataSourceId())
         if (metadataSource != null) {
-            lines += "元数据来源：$metadataSource"
+            lines += localizedText("Metadata source: $metadataSource", "元数据来源：$metadataSource", "مصدر البيانات الوصفية: $metadataSource")
         }
 
         val errorSummary = settingsRepository.getLastUpdateErrorSummary()
         if (!errorSummary.isNullOrBlank()) {
-            lines += "结果：检查失败"
+            lines += localizedText("Result: check failed", "结果：检查失败", "النتيجة: فشل التحقق")
             lines += errorSummary
             return lines.joinToString("\n")
         }
@@ -3355,15 +3363,15 @@ class WorkshopViewModel(
         val hasUpdate = !remoteTag.isNullOrBlank() &&
             WorkshopUpdateVersioning.isRemoteNewer(BuildConfig.VERSION_NAME, remoteTag)
         lines += if (hasUpdate) {
-            "结果：发现新版本"
+            localizedText("Result: update available", "结果：发现新版本", "النتيجة: يتوفر تحديث")
         } else {
-            "结果：当前已是最新版本"
+            localizedText("Result: already up to date", "结果：当前已是最新版本", "النتيجة: الإصدار الحالي هو الأحدث")
         }
 
         if (hasUpdate) {
             val downloadSource = resolveUpdateSourceDisplayName(settingsRepository.getLastSuccessfulDownloadSourceId())
             if (downloadSource != null) {
-                lines += "下载来源：$downloadSource"
+                lines += localizedText("Download source: $downloadSource", "下载来源：$downloadSource", "مصدر التنزيل: $downloadSource")
             }
         }
 
@@ -3487,7 +3495,7 @@ class WorkshopViewModel(
                 isLoading = isLoading,
                 errorMessage = errorMessage,
                 message = if (groupedEntries.isEmpty()) {
-                    "模组库还是空的，下载一个模组后会自动同步到这里。"
+                    localizedText("Your mod library is empty. Download a mod and it will be synced here automatically.", "模组库还是空的，下载一个模组后会自动同步到这里。", "مكتبة المودات فارغة. نزّل موداً وستتم مزامنته هنا تلقائياً.")
                 } else {
                     null
                 },
@@ -3517,11 +3525,11 @@ class WorkshopViewModel(
         private const val WORKSHOP_COMMENTS_TIMEOUT_MS = DEFAULT_HTTP_TIMEOUT_SECONDS * 1_000L
         private const val WORKSHOP_ITEMS_PER_PAGE = 30
         private const val STEAM_WEB_SESSION_USER_AGENT = "WorkshopOnAndroid/1.0"
-        private const val REQUEST_TIMEOUT_MESSAGE = "加载超时，请开启加速器或科学上网后重试。"
+        private const val REQUEST_TIMEOUT_MESSAGE = localizedText("Loading timed out. Try a network accelerator or another working route, then retry.", "加载超时，请开启加速器或科学上网后重试。", "انتهت مهلة التحميل. جرّب مسرّع شبكة أو مسار اتصال آخر ثم أعد المحاولة.")
         private const val WORKSHOP_CONNECTION_FAILURE_MESSAGE =
-            "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
+            localizedText("Your network may not support direct access to Steam Workshop. Try a supported network route or accelerator, then retry.", "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。", "قد لا تدعم شبكتك الاتصال المباشر بـ Steam Workshop. جرّب مسار اتصال مناسباً أو مسرّعاً ثم أعد المحاولة.")
         private const val STEAM_DIRECT_ACCESS_FALLBACK_DIALOG_MESSAGE =
-            "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。"
+            localizedText("The community acceleration route is temporarily unavailable. This request has fallen back to Steam's original route.\n\nOther acceleration routes are unaffected and will retry automatically. If the problem continues, try another network or an accelerator.", "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。", "مسار التسريع المجتمعي غير متاح مؤقتاً، لذا عاد هذا الطلب إلى مسار Steam الأصلي.\n\nلا تتأثر مسارات التسريع الأخرى وستُعاد المحاولة تلقائياً لاحقاً. إذا استمرت المشكلة، جرّب شبكة أخرى أو مسرّعاً.")
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
@@ -3668,7 +3676,7 @@ private fun top.apricityx.workshop.data.WorkshopItemDetail.shouldLoadWorkshopCom
 private fun top.apricityx.workshop.data.WorkshopItemDetail.commentUnavailableMessage(): String? =
     when {
         commentCount == 0L -> null
-        commentThreadContext == null -> "暂时无法读取评论内容，你可以直接在 Steam 中打开对应评论页查看。"
+        commentThreadContext == null -> localizedText("Comments could not be loaded right now. You can open the corresponding comments page in Steam directly.", "暂时无法读取评论内容，你可以直接在 Steam 中打开对应评论页查看。", "تعذرت قراءة التعليقات حالياً. يمكنك فتح صفحة التعليقات المقابلة مباشرةً في Steam.")
         else -> null
     }
 
