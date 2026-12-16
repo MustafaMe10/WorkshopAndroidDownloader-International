@@ -9,7 +9,7 @@ internal fun formatDownloadFailureMessage(
     gameTitle: String,
     hasBoundAccount: Boolean,
     ownershipStatus: SteamAppOwnershipStatus,
-    language: AppLanguage,
+    language: AppLanguage = AppLanguage.SimplifiedChinese,
 ): String {
     val normalizedMessage = rawMessage.trim().ifBlank {
         localizedAppText(language, "Download failed.", "下载失败。", "فشل التنزيل.")
