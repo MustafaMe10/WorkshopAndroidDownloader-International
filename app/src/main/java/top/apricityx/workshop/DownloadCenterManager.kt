@@ -719,6 +719,7 @@ class DownloadCenterManager private constructor(
             gameTitle = task.gameTitle,
             hasBoundAccount = task.boundAccountId != null,
             ownershipStatus = ownershipStatus,
+            language = settingsRepository.getAppLanguage(),
         )
     }
 
