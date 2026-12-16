@@ -336,7 +336,7 @@ internal fun WorkshopItemDetailScreen(
 
             state.message?.let { message ->
                 WorkshopMessageBanner(
-                    message = localizedText("$message\nIf your network is unstable, try again later. Downloads are still available.", "$message\n如果网络不稳定，可以稍后重试；下载功能仍可直接使用。", "$message\nإذا كانت الشبكة غير مستقرة، فأعد المحاولة لاحقاً؛ لا يزال بإمكانك التنزيل."),
+                    message = appText("$message\nIf your network is unstable, try again later. Downloads are still available.", "$message\n如果网络不稳定，可以稍后重试；下载功能仍可直接使用。", "$message\nإذا كانت الشبكة غير مستقرة، فأعد المحاولة لاحقاً؛ لا يزال بإمكانك التنزيل."),
                     tone = MessageTone.Error,
                 )
             }
