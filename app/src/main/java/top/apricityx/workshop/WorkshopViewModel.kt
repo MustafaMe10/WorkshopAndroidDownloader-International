@@ -3529,7 +3529,7 @@ class WorkshopViewModel(
         private const val WORKSHOP_CONNECTION_FAILURE_MESSAGE =
             "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
         private const val STEAM_DIRECT_ACCESS_FALLBACK_DIALOG_MESSAGE =
-            localizedText("The community acceleration route is temporarily unavailable. This request has fallen back to Steam's original route.\n\nOther acceleration routes are unaffected and will retry automatically. If the problem continues, try another network or an accelerator.", "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。", "مسار التسريع المجتمعي غير متاح مؤقتاً، لذا عاد هذا الطلب إلى مسار Steam الأصلي.\n\nلا تتأثر مسارات التسريع الأخرى وستُعاد المحاولة تلقائياً لاحقاً. إذا استمرت المشكلة، جرّب شبكة أخرى أو مسرّعاً.")
+            "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。"
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
