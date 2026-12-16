@@ -138,7 +138,7 @@ fun SettingsScreen(
                 .workshopChromePadding(topExtra = 16.dp, bottomExtra = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val steamAccountItems = state.steamAuthState.accountListItems()
+            val steamAccountItems = state.steamAuthState.accountListItems(state.selectedAppLanguage)
             val selectedSteamAccount = steamAccountItems.firstOrNull { it.isActive } ?: steamAccountItems.first()
             SettingsSectionCard {
                 Text(appText("Steam accounts", "Steam 账号", "حسابات Steam"), style = MaterialTheme.typography.titleLarge)
