@@ -39,21 +39,61 @@ enum class WorkshopBrowseTimeWindow(
     AllTime(-1),
 }
 
-fun WorkshopBrowseSortOption.displayName(): String =
+fun WorkshopBrowseSortOption.displayName(language: AppLanguage = AppLanguage.English): String =
     when (this) {
-        WorkshopBrowseSortOption.MostPopular -> "热门"
-        WorkshopBrowseSortOption.MostRecent -> "最新发布"
-        WorkshopBrowseSortOption.LastUpdated -> "最近更新"
-        WorkshopBrowseSortOption.MostSubscribed -> "订阅最多"
+        WorkshopBrowseSortOption.MostPopular -> when (language) {
+            AppLanguage.English -> "Popular"
+            AppLanguage.SimplifiedChinese -> "热门"
+            AppLanguage.Arabic -> "الأكثر شعبية"
+        }
+        WorkshopBrowseSortOption.MostRecent -> when (language) {
+            AppLanguage.English -> "Recently published"
+            AppLanguage.SimplifiedChinese -> "最新发布"
+            AppLanguage.Arabic -> "الأحدث نشراً"
+        }
+        WorkshopBrowseSortOption.LastUpdated -> when (language) {
+            AppLanguage.English -> "Recently updated"
+            AppLanguage.SimplifiedChinese -> "最近更新"
+            AppLanguage.Arabic -> "الأحدث تحديثاً"
+        }
+        WorkshopBrowseSortOption.MostSubscribed -> when (language) {
+            AppLanguage.English -> "Most subscribed"
+            AppLanguage.SimplifiedChinese -> "订阅最多"
+            AppLanguage.Arabic -> "الأكثر اشتراكاً"
+        }
     }
 
-fun WorkshopBrowseTimeWindow.displayName(): String =
+fun WorkshopBrowseTimeWindow.displayName(language: AppLanguage = AppLanguage.English): String =
     when (this) {
-        WorkshopBrowseTimeWindow.Today -> "今日"
-        WorkshopBrowseTimeWindow.OneWeek -> "本周"
-        WorkshopBrowseTimeWindow.ThirtyDays -> "30天"
-        WorkshopBrowseTimeWindow.ThreeMonths -> "3个月"
-        WorkshopBrowseTimeWindow.SixMonths -> "6个月"
-        WorkshopBrowseTimeWindow.OneYear -> "1年"
-        WorkshopBrowseTimeWindow.AllTime -> "全部时间"
+        WorkshopBrowseTimeWindow.Today -> when (language) {
+            AppLanguage.English -> "Today"
+            AppLanguage.SimplifiedChinese -> "今日"
+            AppLanguage.Arabic -> "اليوم"
+        }
+        WorkshopBrowseTimeWindow.OneWeek -> when (language) {
+            AppLanguage.English -> "This week"
+            AppLanguage.SimplifiedChinese -> "本周"
+            AppLanguage.Arabic -> "هذا الأسبوع"
+        }
+        WorkshopBrowseTimeWindow.ThirtyDays -> "30 days"
+        WorkshopBrowseTimeWindow.ThreeMonths -> when (language) {
+            AppLanguage.English -> "3 months"
+            AppLanguage.SimplifiedChinese -> "3个月"
+            AppLanguage.Arabic -> "3 أشهر"
+        }
+        WorkshopBrowseTimeWindow.SixMonths -> when (language) {
+            AppLanguage.English -> "6 months"
+            AppLanguage.SimplifiedChinese -> "6个月"
+            AppLanguage.Arabic -> "6 أشهر"
+        }
+        WorkshopBrowseTimeWindow.OneYear -> when (language) {
+            AppLanguage.English -> "1 year"
+            AppLanguage.SimplifiedChinese -> "1年"
+            AppLanguage.Arabic -> "سنة واحدة"
+        }
+        WorkshopBrowseTimeWindow.AllTime -> when (language) {
+            AppLanguage.English -> "All time"
+            AppLanguage.SimplifiedChinese -> "全部时间"
+            AppLanguage.Arabic -> "كل الوقت"
+        }
     }
