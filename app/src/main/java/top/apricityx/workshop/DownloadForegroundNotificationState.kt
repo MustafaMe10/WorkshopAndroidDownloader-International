@@ -75,7 +75,8 @@ private const val MAX_EXPANDED_LINES = 4
 
 
 private fun DownloadCenterTaskUiState.localizedNotificationSummary(language: AppLanguage): String {
-    val account = localizedAppText(language, "Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName")
+    val localizedAccountName = if (boundAccountName == "匿名") localizedAppText(language, "Anonymous", "匿名", "مجهول") else boundAccountName
+    val account = localizedAppText(language, "Account $localizedAccountName", "账号 $localizedAccountName", "الحساب $localizedAccountName")
     val details = progressDetails().map { detail ->
         when {
             detail.startsWith("总进度 ") -> localizedAppText(language, "Progress ${detail.removePrefix("总进度 ")}", detail, "التقدم ${detail.removePrefix("总进度 ")}")
