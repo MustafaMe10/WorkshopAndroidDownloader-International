@@ -44,6 +44,7 @@ import top.apricityx.workshop.updateReferenceEntry
 import top.apricityx.workshop.ui.component.MessageTone
 import top.apricityx.workshop.ui.component.MetricFlow
 import top.apricityx.workshop.ui.component.ModPreviewImage
+import top.apricityx.workshop.ui.component.localizedVersionLabel
 import top.apricityx.workshop.ui.component.ModUpdateStatusText
 import top.apricityx.workshop.ui.component.ScreenSummaryCard
 import top.apricityx.workshop.ui.component.WorkshopMessageBanner
@@ -253,7 +254,7 @@ private fun ModVersionPanel(
 
     WorkshopPanelCard(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = entry.versionLabel(),
+            text = entry.localizedVersionLabel(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
         )
