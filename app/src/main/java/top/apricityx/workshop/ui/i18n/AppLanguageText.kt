@@ -16,3 +16,14 @@ fun appText(
     AppLanguage.SimplifiedChinese -> chinese
     AppLanguage.Arabic -> arabic
 }
+
+fun localizedAppText(
+    language: AppLanguage,
+    english: String,
+    chinese: String,
+    arabic: String,
+): String = when (language) {
+    AppLanguage.English -> english
+    AppLanguage.SimplifiedChinese -> chinese
+    AppLanguage.Arabic -> arabic
+}
