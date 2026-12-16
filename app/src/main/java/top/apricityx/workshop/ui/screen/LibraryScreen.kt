@@ -19,6 +19,7 @@ import top.apricityx.workshop.ui.component.WorkshopLoadingBlock
 import top.apricityx.workshop.ui.component.WorkshopMessageBanner
 import top.apricityx.workshop.ui.theme.workshopChromePadding
 import top.apricityx.workshop.ui.theme.workshopListContentPadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun LibraryScreen(
@@ -38,21 +39,21 @@ fun LibraryScreen(
         )
 
         error != null && games.isEmpty() -> WorkshopCenteredState(
-            title = "游戏库加载失败",
+            title = appText("Game library failed to load", "游戏库加载失败", "فشل تحميل مكتبة الألعاب"),
             message = buildString {
                 append(error.reason)
                 if (error.showAcceleratorHint) {
                     append("\n\n啊哦，您的网络环境貌似不支持直连创意工坊，尝试开启科学上网或者开启加速器后重试。")
                 }
             },
-            actionLabel = "重试",
+            actionLabel = appText("Retry", "重试", "إعادة المحاولة"),
             onAction = onRetry,
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
 
         games.isEmpty() -> WorkshopCenteredState(
-            title = "游戏库还是空的",
-            message = message ?: "点右上角 + 添加支持创意工坊的游戏。",
+            title = appText("Your game library is empty", "游戏库还是空的", "مكتبة الألعاب فارغة"),
+            message = message ?: appText("Tap + in the top-right corner to add a game that supports Workshop.", "点右上角 + 添加支持创意工坊的游戏。", "اضغط على + في أعلى اليمين لإضافة لعبة تدعم Workshop."),
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
 
@@ -65,7 +66,7 @@ fun LibraryScreen(
             if (isLoading) {
                 item {
                     WorkshopMessageBanner(
-                        message = "正在刷新游戏库",
+                        message = appText("Refreshing game library", "正在刷新游戏库", "جارٍ تحديث مكتبة الألعاب"),
                         tone = MessageTone.Info,
                     )
                 }
@@ -82,17 +83,17 @@ fun LibraryScreen(
 
             item {
                 SectionHeading(
-                    title = "已添加的游戏",
-                    subtitle = "点击“查看工坊”进入该游戏的创意工坊列表。",
+                    title = appText("Added games", "已添加的游戏", "الألعاب المضافة"),
+                    subtitle = appText("Tap “View Workshop” to open this game's Workshop list.", "点击“查看工坊”进入该游戏的创意工坊列表。", "اضغط على «عرض الورشة» لفتح قائمة Workshop الخاصة بهذه اللعبة."),
                 )
             }
 
             items(games, key = { it.appId.toString() }) { game ->
                 GameShowcaseCard(
                     game = game,
-                    primaryActionLabel = "查看工坊",
+                    primaryActionLabel = appText("View Workshop", "查看工坊", "عرض الورشة"),
                     onPrimaryAction = { onOpenGame(game) },
-                    secondaryActionLabel = "移出游戏库",
+                    secondaryActionLabel = appText("Remove from library", "移出游戏库", "إزالة من المكتبة"),
                     onSecondaryAction = { onRemoveGame(game) },
                 )
             }
