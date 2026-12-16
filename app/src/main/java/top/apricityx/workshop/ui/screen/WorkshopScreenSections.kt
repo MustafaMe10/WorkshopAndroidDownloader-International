@@ -1,5 +1,7 @@
 package top.apricityx.workshop.ui.screen
 
+import top.apricityx.workshop.ui.i18n.appText
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -185,14 +187,14 @@ private fun WorkshopDialogs(
     if (state.showUsageNoticeDialog) {
         WorkshopDialog(
             onDismissRequest = {},
-            title = { Text("使用须知") },
+            title = { Text(appText("Usage notice", "使用须知", "ملاحظات الاستخدام")) },
             buttons = {
                 WorkshopButton(onClick = actions.onDismissUsageNotice) {
-                    Text("我知道了")
+                    Text(appText("Got it", "我知道了", "فهمت"))
                 }
             },
         ) {
-            Text("欢迎使用创意工坊下载器！如果出现模组无法正常浏览或正常下载的问题，请自备加速器加速 steam 或者使用科学上网。")
+            Text(appText("Welcome to Workshop Downloader! If browsing or downloading mods does not work, use a network accelerator or another working route to Steam.", "欢迎使用创意工坊下载器！如果出现模组无法正常浏览或正常下载的问题，请自备加速器加速 steam 或者使用科学上网。", "مرحباً بك في Workshop Downloader! إذا تعذّر تصفح المودات أو تنزيلها، استخدم وسيلة اتصال مناسبة بخوادم Steam."))
         }
         return
     }
@@ -201,10 +203,10 @@ private fun WorkshopDialogs(
     if (steamDirectAccessFallbackDialogState != null) {
         WorkshopDialog(
             onDismissRequest = actions.onDismissSteamDirectAccessFallbackDialog,
-            title = { Text("Steam 加速链路不可用") },
+            title = { Text(appText("Steam connection route unavailable", "Steam 加速链路不可用", "مسار الاتصال بـ Steam غير متاح")) },
             buttons = {
                 WorkshopButton(onClick = actions.onDismissSteamDirectAccessFallbackDialog) {
-                    Text("我知道了")
+                    Text(appText("Got it", "我知道了", "فهمت"))
                 }
             },
         ) {
@@ -256,7 +258,7 @@ private fun WorkshopDialogs(
                     downloadMenuExpanded = false
                     showDownloadChoiceDialog = false
                 },
-                title = { Text("选择下载方式") },
+                title = { Text(appText("Choose download method", "选择下载方式", "اختر طريقة التنزيل")) },
                 buttons = {
                     WorkshopOutlinedButton(
                         onClick = {
@@ -266,7 +268,7 @@ private fun WorkshopDialogs(
                             actions.onDismissUpdatePrompt()
                         },
                     ) {
-                        Text("夸克下载")
+                        Text(appText("Quark download", "夸克下载", "تنزيل Quark"))
                     }
                     WorkshopButton(
                         onClick = {
@@ -277,7 +279,7 @@ private fun WorkshopDialogs(
                             actions.onDismissUpdatePrompt()
                         },
                     ) {
-                        Text("直链下载")
+                        Text(appText("Direct link", "直链下载", "رابط مباشر"))
                     }
                 },
             ) {
@@ -290,7 +292,7 @@ private fun WorkshopDialogs(
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        text = "下载源",
+                        text = appText("Download source", "下载源", "مصدر التنزيل"),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -336,15 +338,15 @@ private fun WorkshopDialogs(
         } else {
         WorkshopDialog(
             onDismissRequest = actions.onDismissUpdatePrompt,
-            title = { Text("发现新版本") },
+            title = { Text(appText("Update available", "发现新版本", "يتوفر تحديث")) },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissUpdatePrompt) {
-                    Text("稍后")
+                    Text(appText("Later", "稍后", "لاحقاً"))
                 }
                 WorkshopButton(
                     onClick = { showDownloadChoiceDialog = true },
                 ) {
-                    Text("前往下载")
+                    Text(appText("Download", "前往下载", "تنزيل"))
                 }
             },
         ) {
@@ -371,26 +373,26 @@ private fun WorkshopDialogs(
         val trimmedRenameTitle = state.renameModTitleInput.trim()
         WorkshopDialog(
             onDismissRequest = actions.onDismissRenameMod,
-            title = { Text("重命名模组") },
+            title = { Text(appText("Rename mod", "重命名模组", "إعادة تسمية المود")) },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRenameMod) {
-                    Text("取消")
+                    Text(appText("Cancel", "取消", "إلغاء"))
                 }
                 WorkshopButton(
                     onClick = actions.onConfirmRenameMod,
                     enabled = trimmedRenameTitle.isNotBlank(),
                 ) {
-                    Text("保存")
+                    Text(appText("Save", "保存", "حفظ"))
                 }
             },
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("只修改应用内显示名称，不会重命名已经导出的文件。")
+                Text(appText("Only changes the name shown in the app. Already exported files will not be renamed.", "只修改应用内显示名称，不会重命名已经导出的文件。", "يغيّر الاسم المعروض داخل التطبيق فقط، ولا يعيد تسمية الملفات التي تم تصديرها."))
                 WorkshopOutlinedTextField(
                     value = state.renameModTitleInput,
                     onValueChange = actions.onUpdateRenameModTitleInput,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("模组名称") },
+                    label = { Text(appText("Mod name", "模组名称", "اسم المود")), },
                     singleLine = true,
                 )
             }
@@ -400,13 +402,13 @@ private fun WorkshopDialogs(
     if (pendingRemoveGame != null && state.currentScreen == WorkshopScreenDestination.GameLibrary) {
         WorkshopDialog(
             onDismissRequest = actions.onDismissRemoveGame,
-            title = { Text("移出游戏库") },
+            title = { Text(appText("Remove from game library", "移出游戏库", "إزالة من مكتبة الألعاب")) },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRemoveGame) {
-                    Text("取消")
+                    Text(appText("Cancel", "取消", "إلغاء"))
                 }
                 WorkshopOutlinedButton(onClick = actions.onConfirmRemoveGame) {
-                    Text("确定")
+                    Text(appText("Confirm", "确定", "تأكيد"))
                 }
             },
         ) {
@@ -428,10 +430,10 @@ private fun WorkshopDialogs(
             },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRemoveMod) {
-                    Text("取消")
+                    Text(appText("Cancel", "取消", "إلغاء"))
                 }
                 WorkshopOutlinedButton(onClick = actions.onConfirmRemoveMod) {
-                    Text("确定")
+                    Text(appText("Confirm", "确定", "تأكيد"))
                 }
             },
         ) {
@@ -1096,7 +1098,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
         onDismissRequest = actions.onDismissGameWorkshopMoreActions,
     ) {
         WorkshopPopupMenuItem(
-            text = { Text("刷新列表") },
+            text = { Text(appText("Refresh list", "刷新列表", "تحديث القائمة")) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Refresh,
@@ -1109,7 +1111,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
             },
         )
         WorkshopPopupMenuItem(
-            text = { Text("ID 下载") },
+            text = { Text(appText("Download by ID", "ID 下载", "تنزيل بواسطة المعرّف")) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Download,
@@ -1155,7 +1157,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text("游戏库") },
+                label = { Text(appText("Game library", "游戏库", "مكتبة الألعاب")) },
                 modifier = Modifier.testTag("gameLibraryTab"),
             )
             NavigationBarItem(
@@ -1167,7 +1169,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text("模组库") },
+                label = { Text(appText("Mod library", "模组库", "مكتبة المودات")) },
                 modifier = Modifier.testTag("modLibraryTab"),
             )
         }
