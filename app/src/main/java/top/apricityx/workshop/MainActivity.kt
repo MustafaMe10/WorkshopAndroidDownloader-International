@@ -15,6 +15,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -84,7 +86,14 @@ class MainActivity : ComponentActivity() {
                 themeMode = uiState.themeMode,
                 frontendMode = uiState.frontendMode,
             ) {
-                CompositionLocalProvider(LocalImageLoader provides workshopViewModel.workshopImageLoader) {
+                CompositionLocalProvider(
+                    LocalImageLoader provides workshopViewModel.workshopImageLoader,
+                    LocalLayoutDirection provides if (uiState.appLanguage == AppLanguage.Arabic) {
+                        LayoutDirection.Rtl
+                    } else {
+                        LayoutDirection.Ltr
+                    },
+                ) {
                     LaunchedEffect(uiState.themeMode) {
                         applySystemNightMode(uiState.themeMode)
                     }
