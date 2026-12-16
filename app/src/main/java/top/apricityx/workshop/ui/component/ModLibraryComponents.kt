@@ -14,15 +14,17 @@ import java.time.format.DateTimeFormatter
 import top.apricityx.workshop.DownloadedModEntry
 import top.apricityx.workshop.ModUpdateCheckResult
 import top.apricityx.workshop.ModUpdateCheckStatus
+import top.apricityx.workshop.ui.i18n.appText
 
 private val modLibraryTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
+@Composable
 internal fun buildModEntryMetrics(entry: DownloadedModEntry): List<String> =
     listOf(
         "AppID ${entry.appId}",
-        "模组 ${entry.publishedFileId}",
-        "文件 ${entry.files.size}",
-        "同步 ${formatModLibraryTimestamp(entry.storedAtMillis)}",
+        appText("Mod ${entry.publishedFileId}", "模组 ${entry.publishedFileId}", "المود ${entry.publishedFileId}"),
+        appText("Files ${entry.files.size}", "文件 ${entry.files.size}", "الملفات ${entry.files.size}"),
+        appText("Synced ${formatModLibraryTimestamp(entry.storedAtMillis)}", "同步 ${formatModLibraryTimestamp(entry.storedAtMillis)}", "تمت المزامنة ${formatModLibraryTimestamp(entry.storedAtMillis)}"),
     )
 
 internal fun formatModLibraryTimestamp(timestampMillis: Long): String =
@@ -76,15 +78,16 @@ internal fun ModPreviewImage(
     )
 }
 
+@Composable
 private fun ModUpdateCheckResult.displayText(): String =
     when (status) {
         ModUpdateCheckStatus.Unknown -> ""
-        ModUpdateCheckStatus.Checking -> "正在检查创意工坊更新"
+        ModUpdateCheckStatus.Checking -> appText("Checking for Workshop updates", "正在检查创意工坊更新", "جارٍ التحقق من تحديثات Workshop")
         ModUpdateCheckStatus.UpToDate -> remoteUpdatedAtMillis
-            ?.let { "已是最新，工坊更新于 ${formatModLibraryTimestamp(it)}" }
-            ?: "已是最新"
+            ?.let { appText("Up to date; Workshop updated ${formatModLibraryTimestamp(it)}", "已是最新，工坊更新于 ${formatModLibraryTimestamp(it)}", "محدّث؛ آخر تحديث في Workshop ${formatModLibraryTimestamp(it)}") }
+            ?: appText("Up to date", "已是最新", "محدّث")
         ModUpdateCheckStatus.UpdateAvailable -> remoteUpdatedAtMillis
-            ?.let { "发现更新，工坊更新于 ${formatModLibraryTimestamp(it)}" }
-            ?: "发现更新"
-        ModUpdateCheckStatus.Failed -> message ?: "检查更新失败"
+            ?.let { appText("Update found; Workshop updated ${formatModLibraryTimestamp(it)}", "发现更新，工坊更新于 ${formatModLibraryTimestamp(it)}", "تم العثور على تحديث؛ آخر تحديث في Workshop ${formatModLibraryTimestamp(it)}") }
+            ?: appText("Update available", "发现更新", "يتوفر تحديث")
+        ModUpdateCheckStatus.Failed -> message ?: appText("Update check failed", "检查更新失败", "فشل التحقق من التحديثات")
     }
