@@ -1274,7 +1274,7 @@ private fun CompactListModLibraryCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${group.gameTitle} · ${group.versionCount()} 个版本 · ${group.totalFileCount()} 个文件",
+                        text = localizedText("${group.gameTitle} · ${group.versionCount()} versions · ${group.totalFileCount()} files", "${group.gameTitle} · ${group.versionCount()} 个版本 · ${group.totalFileCount()} 个文件", "${group.gameTitle} · ${group.versionCount()} إصدارات · ${group.totalFileCount()} ملفات"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
