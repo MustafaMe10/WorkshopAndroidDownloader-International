@@ -78,11 +78,11 @@ private fun DownloadCenterTaskUiState.localizedNotificationSummary(language: App
     val account = localizedAppText(language, "Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName")
     val details = progressDetails().map { detail ->
         when {
-            detail.startsWith("总进度 ") -> localizedAppText(language, "Progress \${detail.removePrefix("总进度 ")}", detail, "التقدم \${detail.removePrefix("总进度 ")}")
-            detail.startsWith("数据 ") -> localizedAppText(language, "Data \${detail.removePrefix("数据 ")}", detail, "البيانات \${detail.removePrefix("数据 ")}")
-            detail.startsWith("分块 ") -> localizedAppText(language, "Chunks \${detail.removePrefix("分块 ")}", detail, "الأجزاء \${detail.removePrefix("分块 ")}")
-            detail.startsWith("文件 ") -> localizedAppText(language, "Files \${detail.removePrefix("文件 ")}", detail, "الملفات \${detail.removePrefix("文件 ")}")
-            detail.startsWith("速度 ") -> localizedAppText(language, "Speed \${detail.removePrefix("速度 ")}", detail, "السرعة \${detail.removePrefix("速度 ")}")
+            detail.startsWith("总进度 ") -> localizedAppText(language, "Progress ${detail.removePrefix("总进度 ")}", detail, "التقدم ${detail.removePrefix("总进度 ")}")
+            detail.startsWith("数据 ") -> localizedAppText(language, "Data ${detail.removePrefix("数据 ")}", detail, "البيانات ${detail.removePrefix("数据 ")}")
+            detail.startsWith("分块 ") -> localizedAppText(language, "Chunks ${detail.removePrefix("分块 ")}", detail, "الأجزاء ${detail.removePrefix("分块 ")}")
+            detail.startsWith("文件 ") -> localizedAppText(language, "Files ${detail.removePrefix("文件 ")}", detail, "الملفات ${detail.removePrefix("文件 ")}")
+            detail.startsWith("速度 ") -> localizedAppText(language, "Speed ${detail.removePrefix("速度 ")}", detail, "السرعة ${detail.removePrefix("速度 ")}")
             else -> detail
         }
     }
