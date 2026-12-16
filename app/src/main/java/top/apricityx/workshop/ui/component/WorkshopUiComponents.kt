@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import top.apricityx.workshop.ui.theme.isLiquidGlassFrontendEnabled
+import top.apricityx.workshop.ui.i18n.appText
 
 enum class MessageTone {
     Info,
@@ -382,6 +383,54 @@ private data class MetricPrefixIconRule(
 
 private val MetricPrefixIconRules = listOf(
     MetricPrefixIconRule(prefix = "AppID ", icon = Icons.Default.Dashboard, label = "AppID"),
+    MetricPrefixIconRule(prefix = "Mods ", icon = Icons.Default.Extension, label = "Mods"),
+    MetricPrefixIconRule(prefix = "المودات ", icon = Icons.Default.Extension, label = "المودات"),
+    MetricPrefixIconRule(prefix = "Versions ", icon = Icons.Default.Layers, label = "Versions"),
+    MetricPrefixIconRule(prefix = "الإصدارات ", icon = Icons.Default.Layers, label = "الإصدارات"),
+    MetricPrefixIconRule(prefix = "Files ", icon = Icons.Default.Folder, label = "Files"),
+    MetricPrefixIconRule(prefix = "الملفات ", icon = Icons.Default.Folder, label = "الملفات"),
+    MetricPrefixIconRule(prefix = "Synced ", icon = Icons.Default.Schedule, label = "Synced"),
+    MetricPrefixIconRule(prefix = "تمت المزامنة ", icon = Icons.Default.Schedule, label = "تمت المزامنة"),
+    MetricPrefixIconRule(prefix = "Updates available ", icon = Icons.Default.Refresh, label = "Updates available"),
+    MetricPrefixIconRule(prefix = "تحديثات متاحة ", icon = Icons.Default.Refresh, label = "تحديثات متاحة"),
+    MetricPrefixIconRule(prefix = "Running ", icon = Icons.Default.Sync, label = "Running"),
+    MetricPrefixIconRule(prefix = "قيد التشغيل ", icon = Icons.Default.Sync, label = "قيد التشغيل"),
+    MetricPrefixIconRule(prefix = "Queued ", icon = Icons.Default.Schedule, label = "Queued"),
+    MetricPrefixIconRule(prefix = "في قائمة الانتظار ", icon = Icons.Default.Schedule, label = "في قائمة الانتظار"),
+    MetricPrefixIconRule(prefix = "Paused ", icon = Icons.Default.Pause, label = "Paused"),
+    MetricPrefixIconRule(prefix = "متوقفة مؤقتاً ", icon = Icons.Default.Pause, label = "متوقفة مؤقتاً"),
+    MetricPrefixIconRule(prefix = "History ", icon = Icons.Default.History, label = "History"),
+    MetricPrefixIconRule(prefix = "السجل ", icon = Icons.Default.History, label = "السجل"),
+    MetricPrefixIconRule(prefix = "Stage ", icon = Icons.AutoMirrored.Filled.ViewList, label = "Stage"),
+    MetricPrefixIconRule(prefix = "المرحلة ", icon = Icons.AutoMirrored.Filled.ViewList, label = "المرحلة"),
+    MetricPrefixIconRule(prefix = "Account ", icon = Icons.Default.Person, label = "Account"),
+    MetricPrefixIconRule(prefix = "الحساب ", icon = Icons.Default.Person, label = "الحساب"),
+    MetricPrefixIconRule(prefix = "Overall progress ", icon = Icons.Default.DonutLarge, label = "Overall progress"),
+    MetricPrefixIconRule(prefix = "التقدم الكلي ", icon = Icons.Default.DonutLarge, label = "التقدم الكلي"),
+    MetricPrefixIconRule(prefix = "Data ", icon = Icons.Default.Storage, label = "Data"),
+    MetricPrefixIconRule(prefix = "البيانات ", icon = Icons.Default.Storage, label = "البيانات"),
+    MetricPrefixIconRule(prefix = "Chunks ", icon = Icons.Default.ViewModule, label = "Chunks"),
+    MetricPrefixIconRule(prefix = "الأجزاء ", icon = Icons.Default.ViewModule, label = "الأجزاء"),
+    MetricPrefixIconRule(prefix = "Speed ", icon = Icons.Default.Speed, label = "Speed"),
+    MetricPrefixIconRule(prefix = "السرعة ", icon = Icons.Default.Speed, label = "السرعة"),
+    MetricPrefixIconRule(prefix = "Updated ", icon = Icons.Default.Update, label = "Updated"),
+    MetricPrefixIconRule(prefix = "تم التحديث ", icon = Icons.Default.Update, label = "تم التحديث"),
+    MetricPrefixIconRule(prefix = "Favorites ", icon = Icons.Default.Favorite, label = "Favorites"),
+    MetricPrefixIconRule(prefix = "المفضلة ", icon = Icons.Default.Favorite, label = "المفضلة"),
+    MetricPrefixIconRule(prefix = "Tags ", icon = Icons.AutoMirrored.Filled.Label, label = "Tags"),
+    MetricPrefixIconRule(prefix = "الوسوم ", icon = Icons.AutoMirrored.Filled.Label, label = "الوسوم"),
+    MetricPrefixIconRule(prefix = "Author ", icon = Icons.Default.Person, label = "Author"),
+    MetricPrefixIconRule(prefix = "المؤلف ", icon = Icons.Default.Person, label = "المؤلف"),
+    MetricPrefixIconRule(prefix = "Subscriptions ", icon = Icons.Default.Download, label = "Subscriptions"),
+    MetricPrefixIconRule(prefix = "الاشتراكات ", icon = Icons.Default.Download, label = "الاشتراكات"),
+    MetricPrefixIconRule(prefix = "Views ", icon = Icons.Default.Visibility, label = "Views"),
+    MetricPrefixIconRule(prefix = "المشاهدات ", icon = Icons.Default.Visibility, label = "المشاهدات"),
+    MetricPrefixIconRule(prefix = "Size ", icon = Icons.Default.Storage, label = "Size"),
+    MetricPrefixIconRule(prefix = "الحجم ", icon = Icons.Default.Storage, label = "الحجم"),
+    MetricPrefixIconRule(prefix = "Dependencies ", icon = Icons.Default.Extension, label = "Dependencies"),
+    MetricPrefixIconRule(prefix = "المتطلبات ", icon = Icons.Default.Extension, label = "المتطلبات"),
+    MetricPrefixIconRule(prefix = "Comments ", icon = Icons.AutoMirrored.Filled.Comment, label = "Comments"),
+    MetricPrefixIconRule(prefix = "التعليقات ", icon = Icons.AutoMirrored.Filled.Comment, label = "التعليقات"),
     MetricPrefixIconRule(prefix = "模组 ", icon = Icons.Default.Extension, label = "模组"),
     MetricPrefixIconRule(prefix = "版本 ", icon = Icons.Default.Layers, label = "版本"),
     MetricPrefixIconRule(prefix = "文件 ", icon = Icons.Default.Folder, label = "文件"),
@@ -409,6 +458,26 @@ private val MetricPrefixIconRules = listOf(
 )
 
 private val MetricExactIconRules = mapOf(
+    "Waiting" to Icons.Default.Schedule,
+    "Queued" to Icons.Default.Schedule,
+    "Parsing metadata" to Icons.Default.Info,
+    "Connecting to content server" to Icons.Default.Cloud,
+    "Downloading" to Icons.Default.Sync,
+    "Paused" to Icons.Default.Pause,
+    "Completed" to Icons.Default.CheckCircle,
+    "Failed" to Icons.Default.ErrorOutline,
+    "Downloaded" to Icons.Default.CheckCircle,
+    "Unknown time" to Icons.Default.Schedule,
+    "قيد الانتظار" to Icons.Default.Schedule,
+    "في قائمة الانتظار" to Icons.Default.Schedule,
+    "تحليل البيانات الوصفية" to Icons.Default.Info,
+    "الاتصال بخادم المحتوى" to Icons.Default.Cloud,
+    "جارٍ التنزيل" to Icons.Default.Sync,
+    "متوقف مؤقتاً" to Icons.Default.Pause,
+    "مكتمل" to Icons.Default.CheckCircle,
+    "فشل" to Icons.Default.ErrorOutline,
+    "تم التنزيل" to Icons.Default.CheckCircle,
+    "وقت غير معروف" to Icons.Default.Schedule,
     "等待中" to Icons.Default.Schedule,
     "排队中" to Icons.Default.Schedule,
     "解析元数据" to Icons.Default.Info,
@@ -427,6 +496,7 @@ private val MetricBinarySpeedRegex = Regex("^\\d+(?:\\.\\d+)?\\s?(?:B|KB|MB|GB|T
 private val MetricBinaryProgressRegex =
     Regex("^\\d+(?:\\.\\d+)?\\s?(?:B|KB|MB|GB|TB)\\s*/\\s*\\d+(?:\\.\\d+)?\\s?(?:B|KB|MB|GB|TB)$")
 
+@Composable
 private fun resolveMetricPillPresentation(
     text: String,
     icon: ImageVector?,
@@ -463,21 +533,21 @@ private fun resolveMetricPillPresentation(
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Schedule,
-                contentDescription = "时间",
+                contentDescription = appText("Time", "时间", "الوقت"),
             )
 
         MetricBinarySpeedRegex.matches(normalized) ->
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Speed,
-                contentDescription = "速度",
+                contentDescription = appText("Speed", "速度", "السرعة"),
             )
 
         MetricBinaryProgressRegex.matches(normalized) || MetricBinarySizeRegex.matches(normalized) ->
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Storage,
-                contentDescription = "大小",
+                contentDescription = appText("Size", "大小", "الحجم"),
             )
 
         else -> MetricPillPresentation(displayText = normalized)
