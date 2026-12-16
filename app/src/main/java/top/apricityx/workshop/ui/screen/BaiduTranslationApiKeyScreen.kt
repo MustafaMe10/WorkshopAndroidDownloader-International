@@ -32,6 +32,7 @@ import top.apricityx.workshop.ui.component.WorkshopOutlinedButton
 import top.apricityx.workshop.ui.component.WorkshopOutlinedTextField
 import androidx.compose.foundation.shape.RoundedCornerShape
 import top.apricityx.workshop.ui.theme.workshopChromePadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun BaiduTranslationApiKeyScreen(
@@ -52,12 +53,12 @@ fun BaiduTranslationApiKeyScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         WorkshopPanelCard {
-            Text("百度大模型文本翻译凭据", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Baidu AI text translation credentials", "百度大模型文本翻译凭据", "بيانات اعتماد ترجمة النصوص بالذكاء الاصطناعي من Baidu"), style = MaterialTheme.typography.titleLarge)
             Text(
                 text = if (state.hasSavedCredentials) {
-                    "当前已经保存过完整凭据。修改后点保存会覆盖原值；清空后保存可移除本地配置。"
+                    appText("Complete credentials are already saved. Saving changes will overwrite them; clearing the fields and saving removes the local configuration.", "当前已经保存过完整凭据。修改后点保存会覆盖原值；清空后保存可移除本地配置。", "تم حفظ بيانات اعتماد كاملة بالفعل. سيؤدي حفظ التعديلات إلى استبدالها؛ ومسح الحقول ثم الحفظ يزيل الإعدادات المحلية.")
                 } else {
-                    "需要同时填写百度大模型文本翻译的 AppID 和 API Key。留空后保存会清除对应本地配置。"
+                    appText("Enter both the AppID and API Key for Baidu AI text translation. Saving empty fields clears the corresponding local settings.", "需要同时填写百度大模型文本翻译的 AppID 和 API Key。留空后保存会清除对应本地配置。", "أدخل كلاً من AppID وAPI Key لترجمة النصوص بالذكاء الاصطناعي من Baidu. حفظ الحقول فارغة يمسح الإعدادات المحلية المقابلة.")
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -86,7 +87,7 @@ fun BaiduTranslationApiKeyScreen(
                 onClick = onSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("保存")
+                Text(appText("Save", "保存", "حفظ"))
             }
 
             WorkshopOutlinedButton(
@@ -101,15 +102,15 @@ fun BaiduTranslationApiKeyScreen(
                             .padding(end = 8.dp),
                         strokeWidth = 2.dp,
                     )
-                    Text("正在测试翻译…")
+                    Text(appText("Testing translation…", "正在测试翻译…", "جارٍ اختبار الترجمة…"))
                 } else {
-                    Text("测试翻译")
+                    Text(appText("Test translation", "测试翻译", "اختبار الترجمة"))
                 }
             }
         }
 
         WorkshopPanelCard {
-            Text("示例文本", style = MaterialTheme.typography.titleMedium)
+            Text(appText("Sample text", "示例文本", "نص تجريبي"), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = state.sampleSourceText,
                 style = MaterialTheme.typography.bodyMedium,
@@ -117,7 +118,7 @@ fun BaiduTranslationApiKeyScreen(
             )
 
             state.testResultText?.let { testResultText ->
-                Text("测试结果", style = MaterialTheme.typography.titleMedium)
+                Text(appText("Test result", "测试结果", "نتيجة الاختبار"), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = testResultText,
                     style = MaterialTheme.typography.bodyMedium,
@@ -127,7 +128,7 @@ fun BaiduTranslationApiKeyScreen(
 
             state.testFailureReason?.let { testFailureReason ->
                 Text(
-                    text = "失败原因",
+                    text = appText("Failure reason", "失败原因", "سبب الفشل"),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -158,12 +159,12 @@ private fun BaiduTranslationTutorialCard(
 ) {
     WorkshopPanelCard {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("教程", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Tutorial", "教程", "شرح"), style = MaterialTheme.typography.titleLarge)
             WorkshopOutlinedButton(
                 onClick = onOpenApiKeyGuide,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("打开百度翻译开放平台")
+                Text(appText("Open Baidu Translation Open Platform", "打开百度翻译开放平台", "فتح منصة Baidu للترجمة"))
             }
 
             baiduTutorialSteps.forEachIndexed { index, step ->
@@ -221,49 +222,49 @@ private data class BaiduTutorialStep(
 
 private val baiduTutorialSteps = listOf(
     BaiduTutorialStep(
-        text = "进入百度翻译开放平台。",
+        text = appText("Open the Baidu Translation Open Platform.", "进入百度翻译开放平台。", "ادخل إلى منصة Baidu للترجمة."),
         note = "入口地址：`https://fanyi-api.baidu.com/product/13`",
     ),
     BaiduTutorialStep(
-        text = "点击“立即使用”。",
+        text = appText("Tap “Use now”.", "点击“立即使用”。", "اضغط على «استخدم الآن»."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_02,
     ),
     BaiduTutorialStep(
-        text = "根据提示填写个人信息。",
+        text = appText("Enter your personal information as prompted.", "根据提示填写个人信息。", "أدخل معلوماتك الشخصية حسب التعليمات."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_03,
     ),
     BaiduTutorialStep(
-        text = "完成实名认证。",
+        text = appText("Complete identity verification.", "完成实名认证。", "أكمل التحقق من الهوية."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_04,
     ),
     BaiduTutorialStep(
-        text = "认证完成后回到控制台，点击“立即开通”。",
+        text = appText("After verification, return to the console and tap “Activate now”.", "认证完成后回到控制台，点击“立即开通”。", "بعد التحقق، ارجع إلى لوحة التحكم واضغط على «التفعيل الآن»."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_05,
     ),
     BaiduTutorialStep(
-        text = "选择“大模型文本翻译”。",
+        text = appText("Select “AI text translation”.", "选择“大模型文本翻译”。", "اختر «ترجمة النصوص بالذكاء الاصطناعي»."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_06,
     ),
     BaiduTutorialStep(
-        text = "随便填一点测试内容后提交申请。",
+        text = appText("Enter some test information and submit the application.", "随便填一点测试内容后提交申请。", "أدخل بعض بيانات الاختبار ثم أرسل الطلب."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_07,
     ),
     BaiduTutorialStep(
-        text = "回到主界面，点击“开发者信息”。",
+        text = appText("Return to the main page and tap “Developer information”.", "回到主界面，点击“开发者信息”。", "ارجع إلى الصفحة الرئيسية واضغط على «معلومات المطوّر»."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_08,
     ),
     BaiduTutorialStep(
-        text = "把 AppID 记下来。",
+        text = appText("Make a note of the AppID.", "把 AppID 记下来。", "احتفظ بمعرّف AppID."),
     ),
     BaiduTutorialStep(
-        text = "进入“API Key 管理”，创建一个新的 API Key，名称可以随便填。",
+        text = appText("Open “API Key management” and create a new API Key. You can choose any name.", "进入“API Key 管理”，创建一个新的 API Key，名称可以随便填。", "افتح «إدارة API Key» وأنشئ مفتاحاً جديداً. يمكنك اختيار أي اسم."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_10,
     ),
     BaiduTutorialStep(
-        text = "把新建出来的 API Key 也记下来。",
+        text = appText("Make a note of the new API Key as well.", "把新建出来的 API Key 也记下来。", "احتفظ أيضاً بمفتاح API Key الجديد."),
         imageResId = R.drawable.baidu_ai_text_tutorial_step_10_result,
     ),
     BaiduTutorialStep(
-        text = "回到 App，把 AppID 和 API Key 填进上面的配置区后保存即可使用。",
+        text = appText("Return to the app, enter the AppID and API Key in the settings above, then save.", "回到 App，把 AppID 和 API Key 填进上面的配置区后保存即可使用。", "ارجع إلى التطبيق، وأدخل AppID وAPI Key في الإعدادات أعلاه، ثم احفظ."),
     ),
 )
