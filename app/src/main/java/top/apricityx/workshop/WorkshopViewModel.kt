@@ -1498,9 +1498,9 @@ class WorkshopViewModel(
                     nextState
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
-                _toastMessages.emit("已将「${entry.itemTitle}」重命名为「$newTitle」。")
+                _toastMessages.emit(localizedText("Renamed “${entry.itemTitle}” to “$newTitle”.", "已将「${entry.itemTitle}」重命名为「$newTitle」。", "تمت إعادة تسمية «${entry.itemTitle}» إلى «$newTitle»."))
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "重命名模组失败。")
+                _toastMessages.emit(error.message ?: localizedText("Failed to rename mod.", "重命名模组失败。", "فشلت إعادة تسمية المود."))
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -1520,9 +1520,9 @@ class WorkshopViewModel(
                 downloadCenterManager.clearExportedFilesForMod(entry)
                 _toastMessages.emit(
                     if (entry.isTrackingOnly) {
-                        "已从模组库移除 ${entry.itemTitle}。"
+                        localizedText("Removed ${entry.itemTitle} from the mod library.", "已从模组库移除 ${entry.itemTitle}。", "تمت إزالة ${entry.itemTitle} من مكتبة المودات.")
                     } else {
-                        "已删除 ${entry.itemTitle} 的本地文件。"
+                        localizedText("Deleted local files for ${entry.itemTitle}.", "已删除 ${entry.itemTitle} 的本地文件。", "تم حذف الملفات المحلية لـ ${entry.itemTitle}.")
                     },
                 )
                 var persistedUpdateCheckState: ModLibraryUpdateCheckState? = null
@@ -1536,7 +1536,7 @@ class WorkshopViewModel(
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "删除模组失败。")
+                _toastMessages.emit(error.message ?: localizedText("Failed to delete mod.", "删除模组失败。", "فشل حذف المود."))
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -2395,7 +2395,7 @@ class WorkshopViewModel(
                             isLibraryLoading = false,
                             libraryError = if (currentGames.isEmpty()) {
                                 LibraryErrorUiState(
-                                    reason = "加载游戏库超时。",
+                                    reason = localizedText("Game library loading timed out.", "加载游戏库超时。", "انتهت مهلة تحميل مكتبة الألعاب."),
                                     showAcceleratorHint = true,
                                 )
                             } else {
@@ -2826,7 +2826,7 @@ class WorkshopViewModel(
             .map { source ->
                 UpdateDownloadOptionState(
                     label = if (source == UpdateSource.OFFICIAL) {
-                        "GitHub Release（直链）"
+                        localizedText("GitHub Release (direct link)", "GitHub Release（直链）", "GitHub Release (رابط مباشر)")
                     } else {
                         source.displayName
                     },
