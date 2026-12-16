@@ -41,6 +41,7 @@ import top.apricityx.workshop.ui.component.WorkshopCenteredState
 import top.apricityx.workshop.ui.component.WorkshopPanelCard
 import top.apricityx.workshop.ui.component.WorkshopTextButton
 import top.apricityx.workshop.ui.theme.workshopListContentPadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun DownloadCenterScreen(
@@ -57,13 +58,13 @@ fun DownloadCenterScreen(
     ) {
         item {
             ScreenSummaryCard(
-                title = "下载中心",
-                subtitle = "这里保留下载任务的状态、进度和日志；已导出的文件统一到模组库管理。",
+                title = appText("Download center", "下载中心", "مركز التنزيلات"),
+                subtitle = appText("Download task status, progress, and logs are kept here. Exported files are managed in the mod library.", "这里保留下载任务的状态、进度和日志；已导出的文件统一到模组库管理。", "تُعرض هنا حالات مهام التنزيل وتقدمها وسجلاتها. تُدار الملفات المُصدّرة من مكتبة المودات."),
                 metrics = listOf(
-                    "运行中 ${state.runningCount}",
-                    "排队 ${state.queuedCount}",
-                    "暂停 ${state.pausedCount}",
-                    "历史 ${state.finishedCount}",
+                    appText("Running ${state.runningCount}", "运行中 ${state.runningCount}", "قيد التشغيل ${state.runningCount}"),
+                    appText("Queued ${state.queuedCount}", "排队 ${state.queuedCount}", "في قائمة الانتظار ${state.queuedCount}"),
+                    appText("Paused ${state.pausedCount}", "暂停 ${state.pausedCount}", "متوقفة مؤقتاً ${state.pausedCount}"),
+                    appText("History ${state.finishedCount}", "历史 ${state.finishedCount}", "السجل ${state.finishedCount}"),
                 ),
             )
         }
@@ -71,16 +72,16 @@ fun DownloadCenterScreen(
         if (state.tasks.isEmpty()) {
             item {
                 WorkshopCenteredState(
-                    title = "下载中心还是空的",
-                    message = "去创意工坊里选择模组后，任务会出现在这里。",
+                    title = appText("Download center is empty", "下载中心还是空的", "مركز التنزيلات فارغ"),
+                    message = appText("Choose a mod in Workshop and its download task will appear here.", "去创意工坊里选择模组后，任务会出现在这里。", "اختر موداً من Workshop وستظهر مهمة تنزيله هنا."),
                 )
             }
         } else {
             if (state.activeTasks.isNotEmpty()) {
                 item {
                     SectionHeading(
-                        title = "正在进行",
-                        subtitle = "包含运行中、排队中和已暂停的任务。",
+                        title = appText("Active", "正在进行", "النشطة"),
+                        subtitle = appText("Includes running, queued, and paused tasks.", "包含运行中、排队中和已暂停的任务。", "تتضمن المهام قيد التشغيل والمنتظرة والمتوقفة مؤقتاً."),
                     )
                 }
 
@@ -96,8 +97,8 @@ fun DownloadCenterScreen(
             if (state.historyTasks.isNotEmpty()) {
                 item {
                     SectionHeading(
-                        title = "历史记录",
-                        subtitle = "已完成或失败的任务会保留在这里，方便查看状态和日志。",
+                        title = appText("History", "历史记录", "السجل"),
+                        subtitle = appText("Completed and failed tasks are kept here so you can review their status and logs.", "已完成或失败的任务会保留在这里，方便查看状态和日志。", "تُحفظ المهام المكتملة والفاشلة هنا لمراجعة حالتها وسجلاتها."),
                     )
                 }
 
