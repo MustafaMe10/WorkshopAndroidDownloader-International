@@ -223,7 +223,7 @@ private data class BaiduTutorialStep(
 private val baiduTutorialSteps = listOf(
     BaiduTutorialStep(
         text = appText("Open the Baidu Translation Open Platform.", "进入百度翻译开放平台。", "ادخل إلى منصة Baidu للترجمة."),
-        note = "入口地址：`https://fanyi-api.baidu.com/product/13`",
+        note = localizedText("Entry point: `https://fanyi-api.baidu.com/product/13`", "入口地址：`https://fanyi-api.baidu.com/product/13`", "رابط الدخول: `https://fanyi-api.baidu.com/product/13`"),
     ),
     BaiduTutorialStep(
         text = appText("Tap “Use now”.", "点击“立即使用”。", "اضغط على «استخدم الآن»."),
