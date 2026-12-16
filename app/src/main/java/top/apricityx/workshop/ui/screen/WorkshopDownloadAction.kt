@@ -22,13 +22,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import top.apricityx.workshop.WorkshopModStatus
+import top.apricityx.workshop.ui.i18n.appText
 
+@Composable
 internal fun WorkshopModStatus.actionLabel(): String =
     when (this) {
-        WorkshopModStatus.LatestDownloaded -> "查看"
-        WorkshopModStatus.UpdateAvailable -> "更新到最新版本"
-        WorkshopModStatus.NotDownloaded -> "下载"
-        WorkshopModStatus.Downloading -> "下载中"
+        WorkshopModStatus.LatestDownloaded -> appText("View", "查看", "عرض")
+        WorkshopModStatus.UpdateAvailable -> appText("Update to latest", "更新到最新版本", "التحديث إلى الأحدث")
+        WorkshopModStatus.NotDownloaded -> appText("Download", "下载", "تنزيل")
+        WorkshopModStatus.Downloading -> appText("Downloading", "下载中", "جارٍ التنزيل")
     }
 
 internal fun WorkshopModStatus.actionIcon(): ImageVector =
