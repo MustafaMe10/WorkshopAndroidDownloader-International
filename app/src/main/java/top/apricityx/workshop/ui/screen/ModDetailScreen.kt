@@ -55,6 +55,7 @@ import top.apricityx.workshop.ui.component.formatModLibraryTimestamp
 import top.apricityx.workshop.ui.theme.workshopChromePadding
 import top.apricityx.workshop.versionCount
 import top.apricityx.workshop.versionLabel
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 fun ModDetailScreen(
@@ -84,9 +85,9 @@ fun ModDetailScreen(
             subtitle = group.gameTitle,
             metrics = listOf(
                 "AppID ${group.appId}",
-                "模组 ${group.publishedFileId}",
-                "版本 ${group.versionCount()}",
-                "文件 ${group.totalFileCount()}",
+                appText("Mod ${group.publishedFileId}", "模组 ${group.publishedFileId}", "المود ${group.publishedFileId}"),
+                appText("${group.versionCount()} versions", "版本 ${group.versionCount()}", "${group.versionCount()} إصدارات"),
+                appText("${group.totalFileCount()} files", "文件 ${group.totalFileCount()}", "${group.totalFileCount()} ملفات"),
             ),
         ) {
             ModPreviewImage(
@@ -95,7 +96,7 @@ fun ModDetailScreen(
             )
             latestVersion?.primaryFile()?.let { primaryFile ->
                 Text(
-                    text = "最新主文件：${primaryFile.relativePath}",
+                    text = appText("Latest main file: ${primaryFile.relativePath}", "最新主文件：${primaryFile.relativePath}", "أحدث ملف رئيسي: ${primaryFile.relativePath}"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -105,17 +106,17 @@ fun ModDetailScreen(
                 onClick = onRenameMod,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("重命名模组")
+                Text(appText("Rename mod", "重命名模组", "إعادة تسمية المود"))
             }
             if (group.versionCount() > 1) {
                 Text(
-                    text = "该模组共保存了 ${group.versionCount()} 个版本，下面可以分别查看、更新或删除。",
+                    text = appText("${group.versionCount()} versions of this mod are saved. You can view, update, or delete each one below.", "该模组共保存了 ${group.versionCount()} 个版本，下面可以分别查看、更新或删除。", "تم حفظ ${group.versionCount()} إصدارات من هذا المود. يمكنك عرض كل إصدار أو تحديثه أو حذفه أدناه."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else if (group.versionCount() == 0) {
                 Text(
-                    text = "这个模组当前只加入了模组库，尚未保存任何版本。你仍然可以继续检查更新，或直接下载最新版本。",
+                    text = appText("This mod is in your library, but no versions have been saved yet. You can still check for updates or download the latest version.", "这个模组当前只加入了模组库，尚未保存任何版本。你仍然可以继续检查更新，或直接下载最新版本。", "هذا المود موجود في المكتبة، لكن لم تُحفظ له أي إصدارات بعد. يمكنك مع ذلك التحقق من التحديثات أو تنزيل أحدث إصدار."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -126,7 +127,7 @@ fun ModDetailScreen(
                     ) {
                         CompositionLocalProvider(LocalContentColor provides Color.Black) {
                             Text(
-                                text = "下载最新版本",
+                                text = appText("Download latest version", "下载最新版本", "تنزيل أحدث إصدار"),
                                 color = Color.Black,
                             )
                         }
@@ -135,7 +136,7 @@ fun ModDetailScreen(
                         onClick = { onRemoveMod(entry) },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("删除该模组")
+                        Text(appText("Delete this mod", "删除该模组", "حذف هذا المود"))
                     }
                 }
             }
@@ -144,13 +145,13 @@ fun ModDetailScreen(
         if (group.description.isNotBlank() || group.changeNotesFetched || group.changeNotes.isNotBlank()) {
             WorkshopPanelCard {
                 Text(
-                    text = "简介",
+                    text = appText("Description", "简介", "الوصف"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
                 if (descriptionTranslationState.translatedDescription != null) {
                     Text(
-                        text = "原文",
+                        text = appText("Original", "原文", "النص الأصلي"),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -172,13 +173,13 @@ fun ModDetailScreen(
                             modifier = Modifier.size(18.dp),
                             strokeWidth = 2.dp,
                         )
-                        Text(" 正在翻译简介…")
+                        Text(appText(" Translating description…", " 正在翻译简介…", " جارٍ ترجمة الوصف…"))
                     } else {
                         Text(
                             if (descriptionTranslationState.translatedDescription == null) {
-                                "翻译简介"
+                                appText("Translate description", "翻译简介", "ترجمة الوصف")
                             } else {
-                                "重新翻译简介"
+                                appText("Translate description again", "重新翻译简介", "إعادة ترجمة الوصف")
                             },
                         )
                     }
@@ -187,7 +188,7 @@ fun ModDetailScreen(
                     onClick = { onViewChangeNotes(group) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("查看更新日志")
+                    Text(appText("View changelog", "查看更新日志", "عرض سجل التغييرات"))
                 }
                 descriptionTranslationState.translationErrorMessage?.let { translationErrorMessage ->
                     WorkshopMessageBanner(
@@ -197,7 +198,7 @@ fun ModDetailScreen(
                 }
                 descriptionTranslationState.translatedDescription?.takeIf(String::isNotBlank)?.let { translatedDescription ->
                     Text(
-                        text = "译文",
+                        text = appText("Translation", "译文", "الترجمة"),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -258,13 +259,13 @@ private fun ModVersionPanel(
         )
         MetricFlow(
             metrics = listOf(
-                "文件 ${entry.files.size}",
-                "同步 ${formatModLibraryTimestamp(entry.storedAtMillis)}",
+                appText("${entry.files.size} files", "文件 ${entry.files.size}", "${entry.files.size} ملفات"),
+                appText("Synced ${formatModLibraryTimestamp(entry.storedAtMillis)}", "同步 ${formatModLibraryTimestamp(entry.storedAtMillis)}", "تمت المزامنة ${formatModLibraryTimestamp(entry.storedAtMillis)}"),
             ),
         )
         entry.primaryFile()?.let { primaryFile ->
             Text(
-                text = "主文件：${primaryFile.relativePath}",
+                text = appText("Main file: ${primaryFile.relativePath}", "主文件：${primaryFile.relativePath}", "الملف الرئيسي: ${primaryFile.relativePath}"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
@@ -279,7 +280,7 @@ private fun ModVersionPanel(
             ) {
                 CompositionLocalProvider(LocalContentColor provides Color.Black) {
                     Text(
-                        text = "更新到最新版本",
+                        text = appText("Update to latest version", "更新到最新版本", "التحديث إلى أحدث إصدار"),
                         color = Color.Black,
                     )
                 }
@@ -291,13 +292,13 @@ private fun ModVersionPanel(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (orderedFiles.isEmpty()) {
                 Text(
-                    text = "暂无可操作文件。",
+                    text = appText("No files available for actions.", "暂无可操作文件。", "لا توجد ملفات متاحة للإجراءات."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
                 if (pagedFiles.size > 1) {
                     Text(
-                        text = "文件第 ${currentPageIndex + 1} / ${pagedFiles.size} 页，每页 ${MOD_DETAIL_FILES_PER_PAGE} 个文件。",
+                        text = appText("Page ${currentPageIndex + 1} of ${pagedFiles.size}, ${MOD_DETAIL_FILES_PER_PAGE} files per page.", "文件第 ${currentPageIndex + 1} / ${pagedFiles.size} 页，每页 ${MOD_DETAIL_FILES_PER_PAGE} 个文件。", "الصفحة ${currentPageIndex + 1} من ${pagedFiles.size}، ${MOD_DETAIL_FILES_PER_PAGE} ملفات في كل صفحة."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -321,7 +322,7 @@ private fun ModVersionPanel(
                             enabled = currentPageIndex > 0,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("上一页")
+                            Text(appText("Previous", "上一页", "السابق"))
                         }
                         WorkshopOutlinedButton(
                             onClick = {
@@ -331,7 +332,7 @@ private fun ModVersionPanel(
                             enabled = currentPageIndex < pagedFiles.lastIndex,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("下一页")
+                            Text(appText("Next", "下一页", "التالي"))
                         }
                     }
                 }
@@ -342,7 +343,7 @@ private fun ModVersionPanel(
             onClick = onRemoveMod,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("删除这个版本")
+            Text(appText("Delete this version", "删除这个版本", "حذف هذا الإصدار"))
         }
     }
 }
@@ -384,13 +385,13 @@ private fun FileRow(
                 onClick = onOpenFile,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("打开")
+                Text(appText("Open", "打开", "فتح"))
             }
             WorkshopOutlinedButton(
                 onClick = onShareFile,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("分享")
+                Text(appText("Share", "分享", "مشاركة"))
             }
         }
     }
