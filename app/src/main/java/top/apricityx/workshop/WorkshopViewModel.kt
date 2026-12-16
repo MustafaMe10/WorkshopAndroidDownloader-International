@@ -607,14 +607,29 @@ class WorkshopViewModel(
         _uiState.update { state ->
             state.copy(
                 frontendMode = frontendMode,
+            appLanguage = appLanguage,
                 settingsState = state.settingsState.copy(
                     selectedFrontendMode = frontendMode,
+                selectedAppLanguage = appLanguage,
                     message = null,
                 ),
             )
         }
         viewModelScope.launch {
             _toastMessages.emit("已切换为${frontendMode.displayName()}前端。")
+        }
+    }
+
+    fun updateAppLanguage(language: AppLanguage) {
+        settingsRepository.setAppLanguage(language)
+        _uiState.update { state ->
+            state.copy(
+                appLanguage = language,
+                settingsState = state.settingsState.copy(
+                    selectedAppLanguage = language,
+                    message = null,
+                ),
+            )
         }
     }
 
@@ -3517,6 +3532,7 @@ class WorkshopViewModel(
     private fun createInitialUiState(): WorkshopUiState {
         val themeMode = settingsRepository.getThemeMode()
         val frontendMode = settingsRepository.getFrontendMode()
+        val appLanguage = settingsRepository.getAppLanguage()
         val steamLanguagePreference = settingsRepository.getSteamLanguagePreference()
         val threadCount = settingsRepository.getDownloadThreadCount()
         val concurrentTaskCount = settingsRepository.getConcurrentDownloadTaskCount()
