@@ -17,6 +17,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.app.ServiceCompat
 import com.elvishew.xlog.XLog.Log
+import top.apricityx.workshop.ui.i18n.localizedAppText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -32,6 +33,7 @@ import kotlinx.coroutines.launch
 class DownloadForegroundService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var downloadCenterManager: DownloadCenterManager
+    private val settingsRepository by lazy { DownloadSettingsRepository(application) }
     private var observationJob: Job? = null
     private var isInForeground = false
 
@@ -46,7 +48,7 @@ class DownloadForegroundService : Service() {
         flags: Int,
         startId: Int,
     ): Int {
-        val snapshot = downloadCenterManager.uiState.value.toForegroundNotificationSnapshot()
+        val snapshot = downloadCenterManager.uiState.value.toForegroundNotificationSnapshot(settingsRepository.getAppLanguage())
         if (!snapshot.isActive) {
             stopForegroundAndSelf()
             return START_NOT_STICKY
@@ -73,7 +75,7 @@ class DownloadForegroundService : Service() {
 
         observationJob = serviceScope.launch {
             downloadCenterManager.uiState
-                .map(DownloadCenterUiState::toForegroundNotificationSnapshot)
+                .map { state -> state.toForegroundNotificationSnapshot(settingsRepository.getAppLanguage()) }
                 .distinctUntilChanged()
                 .sample(NOTIFICATION_UPDATE_INTERVAL_MILLIS)
                 .collect { snapshot ->
@@ -168,10 +170,10 @@ class DownloadForegroundService : Service() {
         val manager = getSystemService(NotificationManager::class.java) ?: return
         val channel = NotificationChannel(
             NOTIFICATION_CHANNEL_ID,
-            "后台下载",
+            localizedAppText(settingsRepository.getAppLanguage(), "Background downloads", "后台下载", "التنزيلات في الخلفية"),
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "显示创意工坊下载进度并保持后台下载"
+            description = localizedAppText(settingsRepository.getAppLanguage(), "Shows Workshop download progress and keeps downloads running in the background", "显示创意工坊下载进度并保持后台下载", "يعرض تقدم تنزيلات Workshop ويحافظ على استمرارها في الخلفية")
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)
