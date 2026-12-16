@@ -713,9 +713,9 @@ private fun WorkshopUiState.titleForScreen(
     selectedMod: DownloadedModGroup?,
 ): String =
     when (currentScreen) {
-        WorkshopScreenDestination.GameLibrary -> appText("Game library", "游戏库", "مكتبة الألعاب")
-        WorkshopScreenDestination.ModLibrary -> appText("Mod library", "模组库", "مكتبة المودات")
-        WorkshopScreenDestination.AddGame -> appText("Add game", "添加游戏", "إضافة لعبة")
+        WorkshopScreenDestination.GameLibrary -> appText("Game library", appText("Game library", "游戏库", "مكتبة الألعاب"), "مكتبة الألعاب")
+        WorkshopScreenDestination.ModLibrary -> appText("Mod library", appText("Mod library", "模组库", "مكتبة المودات"), "مكتبة المودات")
+        WorkshopScreenDestination.AddGame -> appText("Add game", appText("Add game", "添加游戏", "إضافة لعبة"), "إضافة لعبة")
         WorkshopScreenDestination.GameWorkshop -> gameWorkshopState?.game?.name ?: appText("Workshop", "创意工坊", "Workshop")
         WorkshopScreenDestination.WorkshopItemDetail ->
             workshopItemDetailState?.detail?.title
@@ -723,9 +723,9 @@ private fun WorkshopUiState.titleForScreen(
                 ?: appText("Mod details", "模组详情", "تفاصيل المود")
 
         WorkshopScreenDestination.ModDetail -> selectedMod?.itemTitle ?: appText("Mod details", "模组详情", "تفاصيل المود")
-        WorkshopScreenDestination.DownloadCenter -> appText("Download center", "下载中心", "مركز التنزيلات")
+        WorkshopScreenDestination.DownloadCenter -> appText("Download center", appText("Download center", "下载中心", "مركز التنزيلات"), "مركز التنزيلات")
         WorkshopScreenDestination.DownloadTaskDetail -> selectedTask?.itemTitle ?: appText("Task details", "任务详情", "تفاصيل المهمة")
-        WorkshopScreenDestination.Settings -> appText("Settings", "设置", "الإعدادات")
+        WorkshopScreenDestination.Settings -> appText("Settings", appText("Settings", "设置", "الإعدادات"), "الإعدادات")
         WorkshopScreenDestination.BaiduTranslationApiKey -> appText("Baidu translation settings", "百度大模型翻译配置", "إعدادات ترجمة Baidu")
     }
 
@@ -790,7 +790,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "返回",
+                            contentDescription = appText("Back", "返回", "رجوع"),
                         )
                     }
                 }
@@ -809,7 +809,7 @@ private fun LegacyWorkshopTopBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Download,
-                                contentDescription = "下载中心",
+                                contentDescription = appText("Download center", "下载中心", "مركز التنزيلات"),
                             )
                         }
                     }
@@ -819,7 +819,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateToAddGame) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "添加游戏",
+                            contentDescription = appText("Add game", "添加游戏", "إضافة لعبة"),
                         )
                     }
                 }
@@ -853,7 +853,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateToSettings) {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = "设置",
+                            contentDescription = appText("Settings", "设置", "الإعدادات"),
                         )
                     }
                 }
@@ -894,7 +894,7 @@ private fun WorkshopLiquidTopBar(
                 WorkshopLiquidTopBarActionButton(
                     onClick = actions.onNavigateBack,
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "返回",
+                    contentDescription = appText("Back", "返回", "رجوع"),
                 )
             }
 
@@ -921,7 +921,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToDownloadCenter,
                         imageVector = Icons.Default.Download,
-                        contentDescription = "下载中心",
+                        contentDescription = appText("Download center", "下载中心", "مركز التنزيلات"),
                         badgeCount = state.downloadCenterState.activeCount,
                     )
                 }
@@ -930,7 +930,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToAddGame,
                         imageVector = Icons.Default.Add,
-                        contentDescription = "添加游戏",
+                        contentDescription = appText("Add game", "添加游戏", "إضافة لعبة"),
                     )
                 }
 
@@ -960,7 +960,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToSettings,
                         imageVector = Icons.Default.Settings,
-                        contentDescription = "设置",
+                        contentDescription = appText("Settings", "设置", "الإعدادات"),
                     )
                 }
             }
@@ -977,7 +977,7 @@ private fun LegacyGameWorkshopMoreMenuButton(
         IconButton(onClick = actions.onToggleGameWorkshopMoreActions) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
-                contentDescription = "更多",
+                contentDescription = appText("More", "更多", "المزيد"),
             )
         }
         GameWorkshopMoreDropdownMenu(
@@ -996,7 +996,7 @@ private fun LiquidGameWorkshopMoreMenuButton(
         WorkshopLiquidTopBarActionButton(
             onClick = actions.onToggleGameWorkshopMoreActions,
             imageVector = Icons.Default.MoreVert,
-            contentDescription = "更多",
+            contentDescription = appText("More", "更多", "المزيد"),
         )
         GameWorkshopMoreDropdownMenu(
             expanded = expanded,
@@ -1124,7 +1124,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
             },
         )
         WorkshopPopupMenuItem(
-            text = { Text("设置") },
+            text = { Text(appText("Settings", "设置", "الإعدادات")) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Settings,
@@ -1158,7 +1158,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text(appText("Game library", "游戏库", "مكتبة الألعاب")) },
+                label = { Text(appText("Game library", appText("Game library", "游戏库", "مكتبة الألعاب"), "مكتبة الألعاب")) },
                 modifier = Modifier.testTag("gameLibraryTab"),
             )
             NavigationBarItem(
@@ -1170,7 +1170,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text(appText("Mod library", "模组库", "مكتبة المودات")) },
+                label = { Text(appText("Mod library", appText("Mod library", "模组库", "مكتبة المودات"), "مكتبة المودات")) },
                 modifier = Modifier.testTag("modLibraryTab"),
             )
         }
@@ -1237,7 +1237,7 @@ private fun WorkshopLiquidBottomBar(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "游戏库",
+                    text = appText("Game library", "游戏库", "مكتبة الألعاب"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -1257,7 +1257,7 @@ private fun WorkshopLiquidBottomBar(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "模组库",
+                    text = appText("Mod library", "模组库", "مكتبة المودات"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
