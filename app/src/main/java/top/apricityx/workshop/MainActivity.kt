@@ -28,6 +28,7 @@ import coil.compose.LocalImageLoader
 import top.apricityx.workshop.data.WorkshopBrowseItem
 import top.apricityx.workshop.data.WorkshopRequiredItem
 import top.apricityx.workshop.ui.component.DownloadDependencyWarningDialog
+import top.apricityx.workshop.ui.i18n.LocalAppLanguage
 import top.apricityx.workshop.ui.screen.WorkshopScreen
 import top.apricityx.workshop.ui.screen.WorkshopScreenActions
 import top.apricityx.workshop.ui.theme.SteamWorkshopDemoTheme
@@ -88,6 +89,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 CompositionLocalProvider(
                     LocalImageLoader provides workshopViewModel.workshopImageLoader,
+                    LocalAppLanguage provides uiState.appLanguage,
                     LocalLayoutDirection provides if (uiState.appLanguage == AppLanguage.Arabic) {
                         LayoutDirection.Rtl
                     } else {
