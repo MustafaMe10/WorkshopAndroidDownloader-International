@@ -457,13 +457,13 @@ fun SteamAccountsSnapshot.toUiState(
         )
     }
 
-fun SteamAuthUiState.accountListItems(): List<SteamAccountListItemUiState> =
+fun SteamAuthUiState.accountListItems(language: AppLanguage = AppLanguage.English): List<SteamAccountListItemUiState> =
     buildList {
         add(
             SteamAccountListItemUiState(
-                accountName = "匿名",
+                accountName = when (language) { AppLanguage.English -> "Anonymous"; AppLanguage.SimplifiedChinese -> "匿名"; AppLanguage.Arabic -> "مجهول" },
                 isActive = activeAccountId == null,
-                statusText = if (activeAccountId == null) "当前浏览账号" else "匿名浏览",
+                statusText = when (language) { AppLanguage.English -> if (activeAccountId == null) "Current account" else "Anonymous browsing"; AppLanguage.SimplifiedChinese -> if (activeAccountId == null) "当前浏览账号" else "匿名浏览"; AppLanguage.Arabic -> if (activeAccountId == null) "الحساب الحالي" else "تصفح مجهول" },
                 canManage = false,
             ),
         )
