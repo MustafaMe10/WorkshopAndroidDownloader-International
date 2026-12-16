@@ -169,7 +169,7 @@ fun AddGameScreen(
         } else if (state.featuredGames.isEmpty()) {
             item {
                 WorkshopCenteredState(
-                    title = localizedText("No featured recommendations right now", "暂时没有热门推荐", "لا توجد توصيات شائعة حالياً"),
+                    title = appText("No featured recommendations right now", "暂时没有热门推荐", "لا توجد توصيات شائعة حالياً"),
                     message = appText("Try again later, or add a game using search or GameID.", "稍后重试，或者直接使用搜索 / GameID 添加。", "أعد المحاولة لاحقاً، أو أضف لعبة باستخدام البحث أو GameID."),
                 )
             }
