@@ -54,6 +54,7 @@ import top.apricityx.workshop.displayName
 import top.apricityx.workshop.isSteamConfirmationChallenge
 import top.apricityx.workshop.steam.protocol.SteamGuardChallengeType
 import top.apricityx.workshop.update.UpdateSource
+import top.apricityx.workshop.ui.i18n.appText
 import top.apricityx.workshop.ui.component.MessageTone
 import top.apricityx.workshop.ui.component.WorkshopButton
 import top.apricityx.workshop.ui.component.WorkshopMessageBanner
@@ -280,14 +281,14 @@ fun SettingsScreen(
             }
 
             SettingsSectionCard {
-            Text("外观设置", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Appearance", "外观设置", "المظهر"), style = MaterialTheme.typography.titleLarge)
             Text(
-                "新版前端使用 AndroidLiquidGlass 的液态玻璃容器与导航，旧版保留当前经典界面；主题模式切换后会立即生效。",
+                appText("The new frontend uses AndroidLiquidGlass surfaces and navigation. The classic frontend keeps the current interface. Theme changes apply immediately.", "新版前端使用 AndroidLiquidGlass 的液态玻璃容器与导航，旧版保留当前经典界面；主题模式切换后会立即生效。", "تستخدم الواجهة الجديدة حاويات وتنقلاً بتأثير الزجاج السائل AndroidLiquidGlass. وتحافظ الواجهة الكلاسيكية على التصميم الحالي. تُطبّق تغييرات السمة فوراً。"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Text("前端样式", style = MaterialTheme.typography.titleMedium)
+            Text(appText("Frontend style", "前端样式", "نمط الواجهة"), style = MaterialTheme.typography.titleMedium)
 
             SettingsChoiceDropdown(
                 selectedOption = state.selectedFrontendMode,
@@ -296,7 +297,7 @@ fun SettingsScreen(
                 onOptionSelected = onFrontendModeSelected,
             )
 
-            Text("颜色主题", style = MaterialTheme.typography.titleMedium)
+            Text(appText("Color theme", "颜色主题", "سمة الألوان"), style = MaterialTheme.typography.titleMedium)
 
             SettingsChoiceDropdown(
                 selectedOption = state.selectedThemeMode,
@@ -305,7 +306,7 @@ fun SettingsScreen(
                 onOptionSelected = onThemeModeSelected,
             )
 
-            Text("App language", style = MaterialTheme.typography.titleMedium)
+            Text(appText("App language", "应用语言", "لغة التطبيق"), style = MaterialTheme.typography.titleMedium)
 
             SettingsChoiceDropdown(
                 selectedOption = state.selectedAppLanguage,
@@ -316,9 +317,9 @@ fun SettingsScreen(
             }
 
             SettingsSectionCard {
-            Text("语言偏好", style = MaterialTheme.typography.titleLarge)
+            Text(appText("Steam content language", "Steam 语言偏好", "لغة محتوى Steam"), style = MaterialTheme.typography.titleLarge)
             Text(
-                "影响添加游戏时的 Steam 商店搜索，以及浏览模组时的工坊列表语言偏好。默认使用简体中文。",
+                appText("Controls the language used for Steam store searches and Workshop listings. This does not change the app interface language.", "影响添加游戏时的 Steam 商店搜索，以及浏览模组时的工坊列表语言偏好。默认使用简体中文。", "تحدد اللغة المستخدمة في بحث متجر Steam وقوائم Workshop. هذا الخيار لا يغيّر لغة واجهة التطبيق。"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
