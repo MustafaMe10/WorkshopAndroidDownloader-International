@@ -673,6 +673,7 @@ private fun WorkshopScreenScene(
                     onReauthenticateSteamAccount = actions.onReauthenticateSteamAccount,
                     onRemoveSteamAccount = actions.onRemoveSteamAccount,
                     onFrontendModeSelected = actions.onUpdateFrontendMode,
+                    onAppLanguageSelected = actions.onUpdateAppLanguage,
                     onThemeModeSelected = actions.onUpdateThemeMode,
                     onSteamLanguagePreferenceSelected = actions.onUpdateSteamLanguagePreference,
                     onOpenBaiduTranslationApiKeyScreen = actions.onOpenBaiduTranslationApiKeyScreen,
