@@ -61,6 +61,7 @@ import top.apricityx.workshop.update.UpdateUiMessage
 import top.apricityx.workshop.update.WorkshopUpdateService
 import top.apricityx.workshop.update.WorkshopUpdateUiReducer
 import top.apricityx.workshop.update.WorkshopUpdateVersioning
+import top.apricityx.workshop.ui.i18n.localizedAppText
 
 class WorkshopViewModel(
     application: Application,
@@ -1689,7 +1690,7 @@ class WorkshopViewModel(
                             detail = detail,
                             isLoading = false,
                             isLoadingComments = shouldLoadComments,
-                            commentErrorMessage = detail.commentUnavailableMessage(),
+                            commentErrorMessage = detail.commentUnavailableMessage(_uiState.value.appLanguage),
                             message = null,
                             showConnectionErrorState = false,
                         )
@@ -1782,7 +1783,7 @@ class WorkshopViewModel(
                 detail.appId == appId && detail.publishedFileId == publishedFileId
             }
             ?: return
-        val commentUnavailableMessage = detailSnapshot.commentUnavailableMessage()
+        val commentUnavailableMessage = detailSnapshot.commentUnavailableMessage(_uiState.value.appLanguage)
         if (!detailSnapshot.shouldLoadWorkshopComments()) {
             _uiState.update { state ->
                 state.updateWorkshopItemDetailState(appId, publishedFileId) { current ->
@@ -3690,10 +3691,10 @@ private val WorkshopBrowseItem.downloadKey: Pair<UInt, ULong>
 private fun top.apricityx.workshop.data.WorkshopItemDetail.shouldLoadWorkshopComments(): Boolean =
     commentThreadContext != null && commentCount != 0L
 
-private fun top.apricityx.workshop.data.WorkshopItemDetail.commentUnavailableMessage(): String? =
+private fun top.apricityx.workshop.data.WorkshopItemDetail.commentUnavailableMessage(language: AppLanguage): String? =
     when {
         commentCount == 0L -> null
-        commentThreadContext == null -> "暂时无法读取评论内容，你可以直接在 Steam 中打开对应评论页查看。"
+        commentThreadContext == null -> localizedAppText(language, "Comments could not be loaded right now. You can open the corresponding comments page in Steam directly.", "暂时无法读取评论内容，你可以直接在 Steam 中打开对应评论页查看。", "تعذرت قراءة التعليقات حالياً. يمكنك فتح صفحة التعليقات المقابلة مباشرةً في Steam.")
         else -> null
     }
 
