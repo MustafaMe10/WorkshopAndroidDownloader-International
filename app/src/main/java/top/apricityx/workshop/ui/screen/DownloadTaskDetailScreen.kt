@@ -28,14 +28,14 @@ import top.apricityx.workshop.DownloadCenterTaskUiState
 import top.apricityx.workshop.canPause
 import top.apricityx.workshop.canResume
 import top.apricityx.workshop.hasDeterminateProgress
-import top.apricityx.workshop.phaseLabel
-import top.apricityx.workshop.progressDetails
+import top.apricityx.workshop.localizedPhaseLabel
+import top.apricityx.workshop.localizedProgressDetails
 import top.apricityx.workshop.progressFraction
-import top.apricityx.workshop.removeActionLabel
-import top.apricityx.workshop.resumeActionLabel
+import top.apricityx.workshop.localizedRemoveActionLabel
+import top.apricityx.workshop.localizedResumeActionLabel
 import top.apricityx.workshop.shouldAnimateProgress
-import top.apricityx.workshop.statusLabel
-import top.apricityx.workshop.summaryText
+import top.apricityx.workshop.localizedStatusLabel
+import top.apricityx.workshop.localizedSummaryText
 import top.apricityx.workshop.ui.component.MetricFlow
 import top.apricityx.workshop.ui.component.ScreenSummaryCard
 import top.apricityx.workshop.ui.component.WorkshopOutlinedButton
@@ -63,10 +63,10 @@ fun DownloadTaskDetailScreen(
         ScreenSummaryCard(
             title = task.itemTitle,
             subtitle = task.gameTitle,
-            metrics = listOf(task.statusLabel(), appText("Stage ${task.phaseLabel()}", "阶段 ${task.phaseLabel()}", "المرحلة ${task.phaseLabel()}"), appText("Account ${task.boundAccountName}", "账号 ${task.boundAccountName}", "الحساب ${task.boundAccountName}")),
+            metrics = listOf(task.localizedStatusLabel(), appText("Stage ${task.localizedPhaseLabel()}", "阶段 ${task.localizedPhaseLabel()}", "المرحلة ${task.localizedPhaseLabel()}"), appText("Account ${task.boundAccountName}", "账号 ${task.boundAccountName}", "الحساب ${task.boundAccountName}")),
         ) {
             Text(
-                text = task.summaryText(),
+                text = task.localizedSummaryText(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -87,7 +87,7 @@ fun DownloadTaskDetailScreen(
                 )
             }
 
-            MetricFlow(metrics = task.progressDetails().take(4))
+            MetricFlow(metrics = task.localizedProgressDetails().take(4))
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -107,11 +107,11 @@ fun DownloadTaskDetailScreen(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = null,
                         )
-                        Text(" ${task.resumeActionLabel()}")
+                        Text(" ${task.localizedResumeActionLabel()}")
                     }
                 }
                 WorkshopOutlinedButton(onClick = onRemoveTask) {
-                    Text(task.removeActionLabel())
+                    Text(task.localizedRemoveActionLabel())
                 }
             }
         }
@@ -123,14 +123,14 @@ fun DownloadTaskDetailScreen(
         }
 
         SectionCard(title = appText("Download progress", "下载进度", "تقدم التنزيل")) {
-            task.progressDetails().forEach { line ->
+            task.localizedProgressDetails().forEach { line ->
                 Text(
                     text = line,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            if (task.progressDetails().isEmpty()) {
+            if (task.localizedProgressDetails().isEmpty()) {
                 Text(appText("There is no detailed progress to display yet.", "当前还没有可展示的详细进度。", "لا يوجد تقدم تفصيلي لعرضه حالياً."), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
