@@ -85,6 +85,7 @@ import top.apricityx.workshop.updateReferenceEntry
 import top.apricityx.workshop.ui.component.MessageTone
 import top.apricityx.workshop.ui.component.MetricFlow
 import top.apricityx.workshop.ui.component.ModPreviewImage
+import top.apricityx.workshop.ui.component.localizedVersionLabel
 import top.apricityx.workshop.ui.component.ModUpdateStatusText
 import top.apricityx.workshop.ui.component.ScreenSummaryCard
 import top.apricityx.workshop.ui.component.SectionHeading
@@ -920,7 +921,7 @@ private fun LargePreviewModLibraryCard(
             }
             if (group.versionCount() > 1) {
                 Text(
-                    text = appText("${group.versionCount()} versions are saved. Latest: ${latestVersion?.versionLabel().orEmpty()}.", "当前已保存 ${group.versionCount()} 个版本，最新版本为 ${latestVersion?.versionLabel().orEmpty()}。", "تم حفظ ${group.versionCount()} إصدارات. الأحدث: ${latestVersion?.versionLabel().orEmpty()}."),
+                    text = appText("${group.versionCount()} versions are saved. Latest: ${latestVersion?.localizedVersionLabel().orEmpty()}.", "当前已保存 ${group.versionCount()} 个版本，最新版本为 ${latestVersion?.localizedVersionLabel().orEmpty()}。", "تم حفظ ${group.versionCount()} إصدارات. الأحدث: ${latestVersion?.localizedVersionLabel().orEmpty()}."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1282,7 +1283,7 @@ private fun CompactListModLibraryCard(
                     )
                     if (latestVersion != null) {
                         Text(
-                            text = appText("Latest version: ${latestVersion.versionLabel()}", "最新版本：${latestVersion.versionLabel()}", "أحدث إصدار: ${latestVersion.versionLabel()}"),
+                            text = appText("Latest version: ${latestVersion.localizedVersionLabel()}", "最新版本：${latestVersion.localizedVersionLabel()}", "أحدث إصدار: ${latestVersion.localizedVersionLabel()}"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
