@@ -607,10 +607,8 @@ class WorkshopViewModel(
         _uiState.update { state ->
             state.copy(
                 frontendMode = frontendMode,
-            appLanguage = appLanguage,
                 settingsState = state.settingsState.copy(
                     selectedFrontendMode = frontendMode,
-                selectedAppLanguage = appLanguage,
                     message = null,
                 ),
             )
@@ -3547,6 +3545,7 @@ class WorkshopViewModel(
         return WorkshopUiState(
             themeMode = themeMode,
             frontendMode = frontendMode,
+            appLanguage = appLanguage,
             modLibraryState = ModLibraryUiState(
                 isLoading = true,
                 updateCheckState = modLibraryUpdateStateStore.loadState(),
@@ -3562,6 +3561,7 @@ class WorkshopViewModel(
                 savedModUpdateConcurrentCheckCount = modUpdateConcurrentChecks,
                 selectedThemeMode = themeMode,
                 selectedFrontendMode = frontendMode,
+                selectedAppLanguage = appLanguage,
                 selectedSteamLanguagePreference = steamLanguagePreference,
                 allowSteamAuthenticatedCleartextHttp = allowSteamAuthenticatedCleartextHttp,
                 experimentalWorkshopDirectAccessEnabled = experimentalWorkshopDirectAccessEnabled,
