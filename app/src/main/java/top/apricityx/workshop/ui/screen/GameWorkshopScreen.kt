@@ -138,9 +138,9 @@ fun GameWorkshopScreen(
                 metrics = buildList {
                     add("AppID ${state.game.appId}")
                     add(appText("Loaded ${state.items.size} mods", "已加载 ${state.items.size} 个模组", "تم تحميل ${state.items.size} مود"))
-                    add("排序 ${state.selectedSortOption.displayName()}")
+                    add(appText("Sort: ${state.selectedSortOption.displayName()}", "排序 ${state.selectedSortOption.displayName()}", "الترتيب: ${state.selectedSortOption.displayName()}"))
                     if (state.selectedSortOption.supportsTimeWindow) {
-                        add("范围 ${state.selectedTimeWindow.displayName()}")
+                        add(appText("Range: ${state.selectedTimeWindow.displayName()}", "范围 ${state.selectedTimeWindow.displayName()}", "النطاق: ${state.selectedTimeWindow.displayName()}"))
                     }
                     if (state.searchQuery.isNotBlank()) {
                         add(appText("Searching", "搜索中", "جارٍ البحث"))
@@ -191,7 +191,7 @@ fun GameWorkshopScreen(
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "当前只能保证看到公开可见的搜索结果，部分搜索内容可能不会出现；部分模组需要先登录已购买该游戏的 Steam 账号后才能下载。",
+                        text = appText("Only publicly visible search results are guaranteed to appear. Some items may be missing, and some mods require signing in with a Steam account that owns the game before downloading.", "当前只能保证看到公开可见的搜索结果，部分搜索内容可能不会出现；部分模组需要先登录已购买该游戏的 Steam 账号后才能下载。", "يمكن ضمان ظهور نتائج البحث العامة فقط. قد لا تظهر بعض العناصر، وتتطلب بعض المودات تسجيل الدخول بحساب Steam يملك اللعبة قبل تنزيلها."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -202,10 +202,10 @@ fun GameWorkshopScreen(
         if (state.showConnectionErrorState) {
             item {
                 WorkshopCenteredState(
-                    title = "啊哦，加载超时",
+                    title = appText("Oops, loading timed out", "啊哦，加载超时", "عذراً، انتهت مهلة التحميل"),
                     message = state.message
-                        ?: "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。",
-                    actionLabel = "重试",
+                        ?: appText("Your network may not support direct access to Steam Workshop. Try a supported network route or accelerator, then retry.", "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。", "قد لا تدعم شبكتك الاتصال المباشر بـ Steam Workshop. جرّب مسار اتصال مناسباً أو مسرّعاً ثم أعد المحاولة."),
+                    actionLabel = appText("Retry", "重试", "إعادة المحاولة"),
                     onAction = if (state.retryLoadMoreOnError) onLoadMore else onSearch,
                 )
             }
@@ -225,23 +225,23 @@ fun GameWorkshopScreen(
                     subtitle = if (state.searchQuery.isBlank()) {
                         appText("Browse public Workshop items for this game.", "浏览当前游戏的公开创意工坊条目。", "تصفح عناصر Workshop العامة لهذه اللعبة。")
                     } else {
-                        "当前搜索：${state.searchQuery}"
+                        appText("Current search: ${state.searchQuery}", "当前搜索：${state.searchQuery}", "البحث الحالي: ${state.searchQuery}")
                     },
                 )
             }
 
             if (state.isLoading && state.items.isEmpty()) {
                 item {
-                    WorkshopLoadingBlock(label = "正在加载创意工坊列表。")
+                    WorkshopLoadingBlock(label = appText("Loading Workshop items…", "正在加载创意工坊列表。", "جارٍ تحميل عناصر Workshop…"))
                 }
             } else if (state.items.isEmpty()) {
                 item {
                     WorkshopCenteredState(
                         title = if (state.searchQuery.isBlank()) appText("No mods to display", "没有可显示的模组", "لا توجد مودات لعرضها") else appText("No results found", "没有找到结果", "لم يتم العثور على نتائج"),
                         message = if (state.searchQuery.isBlank()) {
-                            state.message ?: "这个游戏当前没有抓取到公开模组。"
+                            state.message ?: appText("No public mods were found for this game.", "这个游戏当前没有抓取到公开模组。", "لم يتم العثور على مودات عامة لهذه اللعبة.")
                         } else {
-                            state.message ?: "换个关键词再试试。"
+                            state.message ?: appText("Try another keyword.", "换个关键词再试试。", "جرّب كلمة بحث أخرى.")
                         },
                     )
                 }
@@ -249,7 +249,7 @@ fun GameWorkshopScreen(
                 if (showingRefreshState) {
                     item {
                         WorkshopMessageBanner(
-                            message = "正在刷新当前列表，已保留你上一次浏览的位置。",
+                            message = appText("Refreshing the list. Your previous browsing position has been preserved.", "正在刷新当前列表，已保留你上一次浏览的位置。", "جارٍ تحديث القائمة مع الاحتفاظ بموضع التصفح السابق."),
                             tone = MessageTone.Info,
                         )
                     }
@@ -268,7 +268,7 @@ fun GameWorkshopScreen(
 
             if (state.isLoadingMore) {
                 item {
-                    WorkshopLoadingBlock(label = "正在加载更多模组。")
+                    WorkshopLoadingBlock(label = appText("Loading more mods…", "正在加载更多模组。", "جارٍ تحميل المزيد من المودات…"))
                 }
             } else if (state.hasNextPage) {
                 item {
@@ -295,7 +295,7 @@ private fun DirectPublishedIdDownloadDialog(
 ) {
     WorkshopDialog(
         onDismissRequest = onDismiss,
-        title = { Text("直接填写 publishedID 或创意工坊链接") },
+        title = { Text(appText("Enter a publishedID or Workshop URL", "直接填写 publishedID 或创意工坊链接", "أدخل publishedID أو رابط Workshop")) },
         buttons = {
             WorkshopOutlinedButton(onClick = onDismiss) {
                 Text(appText("Cancel", "取消", "إلغاء"))
@@ -321,7 +321,7 @@ private fun DirectPublishedIdDownloadDialog(
             onValueChange = onPublishedFileIdChange,
             label = { Text(appText("Enter publishedID or URL", "填写 publishedID 或链接", "أدخل publishedID أو الرابط")) },
             supportingText = {
-                Text("示例：https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146")
+                Text(appText("Example: https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146", "示例：https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146", "مثال: https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146"))
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             singleLine = true,
@@ -343,7 +343,7 @@ private fun DirectPublishedIdDownloadDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     DownloadingAnimatedIcon()
-                    Text("这个模组已经在下载中。")
+                    Text(appText("This mod is already downloading.", "这个模组已经在下载中。", "هذا المود قيد التنزيل بالفعل."))
                 }
             }
             else -> {
@@ -357,8 +357,8 @@ private fun DirectPublishedIdDownloadDialog(
                     )
                     Text(
                         when (modStatus) {
-                            WorkshopModStatus.LatestDownloaded -> "这个模组的最新版已经在本地。"
-                            WorkshopModStatus.UpdateAvailable -> "本地已有旧版本，可直接更新到最新版本。"
+                            WorkshopModStatus.LatestDownloaded -> appText("The latest version of this mod is already available locally.", "这个模组的最新版已经在本地。", "أحدث إصدار من هذا المود موجود محلياً بالفعل.")
+                            WorkshopModStatus.UpdateAvailable -> appText("An older version is available locally. You can update to the latest version.", "本地已有旧版本，可直接更新到最新版本。", "يوجد إصدار أقدم محلياً. يمكنك التحديث إلى أحدث إصدار.")
                             WorkshopModStatus.NotDownloaded,
                             WorkshopModStatus.Downloading,
                             -> ""
@@ -379,7 +379,7 @@ private fun WorkshopBrowseSortControls(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "排序方式",
+            text = appText("Sort by", "排序方式", "الترتيب حسب"),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
         )
@@ -399,7 +399,7 @@ private fun WorkshopBrowseSortControls(
 
         if (state.selectedSortOption.supportsTimeWindow) {
             Text(
-                text = "热门范围",
+                text = appText("Popular range", "热门范围", "نطاق الشيوع"),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -469,7 +469,7 @@ private fun WorkshopItemCard(
     onDownload: () -> Unit,
 ) {
     val sizeLabel = item.fileSizeBytes?.let { sizeBytes ->
-        "大小 ${formatBinaryFileSize(sizeBytes)}"
+        appText("Size ${formatBinaryFileSize(sizeBytes)}", "大小 ${formatBinaryFileSize(sizeBytes)}", "الحجم ${formatBinaryFileSize(sizeBytes)}")
     }
 
     WorkshopPanelCard(
