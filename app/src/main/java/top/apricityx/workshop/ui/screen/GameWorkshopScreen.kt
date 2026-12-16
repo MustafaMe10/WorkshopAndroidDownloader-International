@@ -1,4 +1,6 @@
 package top.apricityx.workshop.ui.screen
+
+import top.apricityx.workshop.ui.i18n.appText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -132,16 +134,16 @@ fun GameWorkshopScreen(
         item {
             ScreenSummaryCard(
                 title = state.game.name,
-                subtitle = state.game.shortDescription.ifBlank { "这个游戏支持 Steam 创意工坊。" },
+                subtitle = state.game.shortDescription.ifBlank { appText("This game supports Steam Workshop.", "这个游戏支持 Steam 创意工坊。", "هذه اللعبة تدعم Steam Workshop。") },
                 metrics = buildList {
                     add("AppID ${state.game.appId}")
-                    add("已加载 ${state.items.size} 个模组")
+                    add(appText("Loaded ${state.items.size} mods", "已加载 ${state.items.size} 个模组", "تم تحميل ${state.items.size} مود"))
                     add("排序 ${state.selectedSortOption.displayName()}")
                     if (state.selectedSortOption.supportsTimeWindow) {
                         add("范围 ${state.selectedTimeWindow.displayName()}")
                     }
                     if (state.searchQuery.isNotBlank()) {
-                        add("搜索中")
+                        add(appText("Searching", "搜索中", "جارٍ البحث"))
                     }
                 },
                 modifier = Modifier.padding(top = 8.dp),
@@ -162,7 +164,7 @@ fun GameWorkshopScreen(
                     WorkshopOutlinedTextField(
                         value = state.searchQuery,
                         onValueChange = onSearchQueryChange,
-                        label = { Text("搜索模组") },
+                        label = { Text(appText("Search mods", "搜索模组", "البحث عن مودات")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         modifier = Modifier.weight(1f),
@@ -184,7 +186,7 @@ fun GameWorkshopScreen(
             item {
                 WorkshopPanelCard {
                     Text(
-                        text = "当前处于未登录状态",
+                        text = appText("You are not signed in", "当前处于未登录状态", "أنت غير مسجّل الدخول"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -219,9 +221,9 @@ fun GameWorkshopScreen(
 
             item {
                 SectionHeading(
-                    title = "工坊模组",
+                    title = appText("Workshop mods", "工坊模组", "مودات Workshop"),
                     subtitle = if (state.searchQuery.isBlank()) {
-                        "浏览当前游戏的公开创意工坊条目。"
+                        appText("Browse public Workshop items for this game.", "浏览当前游戏的公开创意工坊条目。", "تصفح عناصر Workshop العامة لهذه اللعبة。")
                     } else {
                         "当前搜索：${state.searchQuery}"
                     },
@@ -235,7 +237,7 @@ fun GameWorkshopScreen(
             } else if (state.items.isEmpty()) {
                 item {
                     WorkshopCenteredState(
-                        title = if (state.searchQuery.isBlank()) "没有可显示的模组" else "没有找到结果",
+                        title = if (state.searchQuery.isBlank()) appText("No mods to display", "没有可显示的模组", "لا توجد مودات لعرضها") else appText("No results found", "没有找到结果", "لم يتم العثور على نتائج"),
                         message = if (state.searchQuery.isBlank()) {
                             state.message ?: "这个游戏当前没有抓取到公开模组。"
                         } else {
@@ -274,7 +276,7 @@ fun GameWorkshopScreen(
                         onClick = onLoadMore,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("加载更多")
+                        Text(appText("Load more", "加载更多", "تحميل المزيد"))
                     }
                 }
             }
@@ -296,7 +298,7 @@ private fun DirectPublishedIdDownloadDialog(
         title = { Text("直接填写 publishedID 或创意工坊链接") },
         buttons = {
             WorkshopOutlinedButton(onClick = onDismiss) {
-                Text("取消")
+                Text(appText("Cancel", "取消", "إلغاء"))
             }
             WorkshopButton(
                 onClick = {
@@ -311,13 +313,13 @@ private fun DirectPublishedIdDownloadDialog(
         },
     ) {
         Text(
-            text = "支持直接粘贴 publishedID，或 Steam 创意工坊详情页链接。",
+            text = appText("Paste a published file ID or a Steam Workshop item URL.", "支持直接粘贴 publishedID，或 Steam 创意工坊详情页链接。", "يمكنك لصق معرّف publishedID أو رابط عنصر Steam Workshop مباشرةً。"),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         WorkshopOutlinedTextField(
             value = directPublishedFileIdText,
             onValueChange = onPublishedFileIdChange,
-            label = { Text("填写 publishedID 或链接") },
+            label = { Text(appText("Enter publishedID or URL", "填写 publishedID 或链接", "أدخل publishedID أو الرابط")) },
             supportingText = {
                 Text("示例：https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146")
             },
@@ -327,7 +329,7 @@ private fun DirectPublishedIdDownloadDialog(
         )
         if (directPublishedFileIdText.isNotBlank() && !canDirectDownload) {
             Text(
-                text = "没有识别到有效的 publishedID。",
+                text = appText("No valid publishedID was found.", "没有识别到有效的 publishedID。", "لم يتم العثور على publishedID صالح。"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
             )
