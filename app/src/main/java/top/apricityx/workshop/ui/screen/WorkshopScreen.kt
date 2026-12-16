@@ -25,6 +25,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import top.apricityx.workshop.AppFrontendMode
+import top.apricityx.workshop.AppLanguage
 import top.apricityx.workshop.AppThemeMode
 import top.apricityx.workshop.DownloadCenterTaskUiState
 import top.apricityx.workshop.DownloadedModEntry
@@ -112,6 +113,7 @@ data class WorkshopScreenActions(
     val onRemoveSteamAccount: (String) -> Unit,
     val onUpdateThemeMode: (AppThemeMode) -> Unit,
     val onUpdateFrontendMode: (AppFrontendMode) -> Unit,
+    val onUpdateAppLanguage: (AppLanguage) -> Unit,
     val onUpdateSteamLanguagePreference: (SteamLanguagePreference) -> Unit,
     val onOpenBaiduTranslationApiKeyScreen: () -> Unit,
     val onUpdateBaiduTranslationAppIdInput: (String) -> Unit,
