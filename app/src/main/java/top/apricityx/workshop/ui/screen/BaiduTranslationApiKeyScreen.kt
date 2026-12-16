@@ -167,7 +167,7 @@ private fun BaiduTranslationTutorialCard(
                 Text(appText("Open Baidu Translation Open Platform", "打开百度翻译开放平台", "فتح منصة Baidu للترجمة"))
             }
 
-            baiduTutorialSteps.forEachIndexed { index, step ->
+            baiduTutorialSteps().forEachIndexed { index, step ->
                 BaiduTranslationTutorialStep(
                     stepNumber = index + 1,
                     step = step,
@@ -220,10 +220,11 @@ private data class BaiduTutorialStep(
     val note: String? = null,
 )
 
-private val baiduTutorialSteps = listOf(
+@Composable
+private fun baiduTutorialSteps(): List<BaiduTutorialStep> = listOf(
     BaiduTutorialStep(
         text = appText("Open the Baidu Translation Open Platform.", "进入百度翻译开放平台。", "ادخل إلى منصة Baidu للترجمة."),
-        note = localizedText("Entry point: `https://fanyi-api.baidu.com/product/13`", "入口地址：`https://fanyi-api.baidu.com/product/13`", "رابط الدخول: `https://fanyi-api.baidu.com/product/13`"),
+        note = appText("Entry point: `https://fanyi-api.baidu.com/product/13`", "入口地址：`https://fanyi-api.baidu.com/product/13`", "رابط الدخول: `https://fanyi-api.baidu.com/product/13`"),
     ),
     BaiduTutorialStep(
         text = appText("Tap “Use now”.", "点击“立即使用”。", "اضغط على «استخدم الآن»."),
