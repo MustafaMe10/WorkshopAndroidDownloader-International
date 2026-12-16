@@ -16,7 +16,7 @@ data class DownloadForegroundNotificationSnapshot(
 )
 
 fun DownloadCenterUiState.toForegroundNotificationSnapshot(
-    language: AppLanguage = AppLanguage.English,
+    language: AppLanguage = AppLanguage.SimplifiedChinese,
 ): DownloadForegroundNotificationSnapshot {
     val foregroundTasks = displayTasks.filter {
         it.status == DownloadCenterTaskStatus.Running || it.status == DownloadCenterTaskStatus.Queued
