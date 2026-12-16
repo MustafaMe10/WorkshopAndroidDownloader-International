@@ -490,7 +490,7 @@ fun SettingsScreen(
                 ),
                 minValue = DownloadSettingsRepository.MIN_DOWNLOAD_THREADS,
                 maxValue = DownloadSettingsRepository.MAX_DOWNLOAD_THREADS,
-                supportingText = "范围 ${DownloadSettingsRepository.MIN_DOWNLOAD_THREADS} - ${DownloadSettingsRepository.MAX_DOWNLOAD_THREADS}",
+                supportingText = appText("Range: ${DownloadSettingsRepository.MIN_DOWNLOAD_THREADS}–${DownloadSettingsRepository.MAX_DOWNLOAD_THREADS}", "范围 ${DownloadSettingsRepository.MIN_DOWNLOAD_THREADS} - ${DownloadSettingsRepository.MAX_DOWNLOAD_THREADS}", "النطاق: ${DownloadSettingsRepository.MIN_DOWNLOAD_THREADS}–${DownloadSettingsRepository.MAX_DOWNLOAD_THREADS}"),
                 onValueChange = { onThreadCountChange(it.toString()) },
                 onValueChangeFinished = onSave,
                 onInteractionActiveChange = { isSliderInteracting = it },
@@ -506,7 +506,7 @@ fun SettingsScreen(
                 ),
                 minValue = DownloadSettingsRepository.MIN_CONCURRENT_DOWNLOAD_TASKS,
                 maxValue = DownloadSettingsRepository.MAX_CONCURRENT_DOWNLOAD_TASKS,
-                supportingText = "范围 ${DownloadSettingsRepository.MIN_CONCURRENT_DOWNLOAD_TASKS} - ${DownloadSettingsRepository.MAX_CONCURRENT_DOWNLOAD_TASKS}",
+                supportingText = appText("Range: ${DownloadSettingsRepository.MIN_CONCURRENT_DOWNLOAD_TASKS}–${DownloadSettingsRepository.MAX_CONCURRENT_DOWNLOAD_TASKS}", "范围 ${DownloadSettingsRepository.MIN_CONCURRENT_DOWNLOAD_TASKS} - ${DownloadSettingsRepository.MAX_CONCURRENT_DOWNLOAD_TASKS}", "النطاق: ${DownloadSettingsRepository.MIN_CONCURRENT_DOWNLOAD_TASKS}–${DownloadSettingsRepository.MAX_CONCURRENT_DOWNLOAD_TASKS}"),
                 onValueChange = { onConcurrentTaskCountChange(it.toString()) },
                 onValueChangeFinished = onSave,
                 onInteractionActiveChange = { isSliderInteracting = it },
@@ -522,7 +522,7 @@ fun SettingsScreen(
                 ),
                 minValue = DownloadSettingsRepository.MIN_MOD_UPDATE_CONCURRENT_CHECKS,
                 maxValue = DownloadSettingsRepository.MAX_MOD_UPDATE_CONCURRENT_CHECKS,
-                supportingText = "范围 ${DownloadSettingsRepository.MIN_MOD_UPDATE_CONCURRENT_CHECKS} - ${DownloadSettingsRepository.MAX_MOD_UPDATE_CONCURRENT_CHECKS}",
+                supportingText = appText("Range: ${DownloadSettingsRepository.MIN_MOD_UPDATE_CONCURRENT_CHECKS}–${DownloadSettingsRepository.MAX_MOD_UPDATE_CONCURRENT_CHECKS}", "范围 ${DownloadSettingsRepository.MIN_MOD_UPDATE_CONCURRENT_CHECKS} - ${DownloadSettingsRepository.MAX_MOD_UPDATE_CONCURRENT_CHECKS}", "النطاق: ${DownloadSettingsRepository.MIN_MOD_UPDATE_CONCURRENT_CHECKS}–${DownloadSettingsRepository.MAX_MOD_UPDATE_CONCURRENT_CHECKS}"),
                 onValueChange = { onModUpdateConcurrentCheckCountChange(it.toString()) },
                 onValueChangeFinished = onSave,
                 onInteractionActiveChange = { isSliderInteracting = it },
@@ -540,7 +540,7 @@ fun SettingsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(appText("About", "关于", "حول التطبيق"), style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "开发者",
+                    appText("Developers", "开发者", "المطوّرون"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -557,7 +557,7 @@ fun SettingsScreen(
                     modifier = Modifier.clickable { onOpenExternalUrl(secondaryDeveloperUrl) },
                 )
                 Text(
-                    "仓库地址：",
+                    appText("Repository:", "仓库地址：", "المستودع:"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -568,7 +568,7 @@ fun SettingsScreen(
                     modifier = Modifier.clickable { onOpenExternalUrl(repositoryUrl) },
                 )
                 Text(
-                    "此软件最开始为《杀戮尖塔》模组加载器手机移植版准备，如果你对《杀戮尖塔》感兴趣，欢迎关注我的另一个项目：",
+                    appText("This app was originally prepared for a mobile port of the Slay the Spire mod loader. If you're interested in Slay the Spire, check out my other project:", "此软件最开始为《杀戮尖塔》模组加载器手机移植版准备，如果你对《杀戮尖塔》感兴趣，欢迎关注我的另一个项目：", "أُعدّ هذا التطبيق في الأصل لنسخة هاتفية من محمّل مودات Slay the Spire. إذا كنت مهتماً باللعبة، يمكنك الاطلاع على مشروعي الآخر:"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -579,7 +579,7 @@ fun SettingsScreen(
                     modifier = Modifier.clickable { onOpenExternalUrl(slayTheAmethystModdedUrl) },
                 )
                 Text(
-                    "如果这个项目对你有帮助，欢迎去 GitHub 给项目点个 Star 支持一下，这对我有很大帮助！如果有问题，欢迎提交 issue!",
+                    appText("If this project helps you, consider starring it on GitHub. It would mean a lot! If you run into issues, feel free to submit an issue.", "如果这个项目对你有帮助，欢迎去 GitHub 给项目点个 Star 支持一下，这对我有很大帮助！如果有问题，欢迎提交 issue!", "إذا كان هذا المشروع مفيداً لك، يمكنك منحه نجمة على GitHub؛ فهذا يعني الكثير! وإذا واجهت مشكلة، فلا تتردد في إرسال بلاغ."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -762,7 +762,7 @@ private fun <T> SettingsChoiceDropdown(
             )
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = "展开选项",
+                contentDescription = appText("Expand options", "展开选项", "توسيع الخيارات"),
                 tint = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -805,14 +805,14 @@ private fun SteamAccountActionsButton(
             onClick = { expanded = true },
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("操作")
+            Text(appText("Actions", "操作", "الإجراءات"))
         }
         WorkshopPopupMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
             WorkshopPopupMenuItem(
-                text = { Text("重新认证") },
+                text = { Text(appText("Re-authenticate", "重新认证", "إعادة المصادقة")) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Refresh,
@@ -825,7 +825,7 @@ private fun SteamAccountActionsButton(
                 },
             )
             WorkshopPopupMenuItem(
-                text = { Text("删除") },
+                text = { Text(appText("Delete", "删除", "حذف")) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Delete,
@@ -860,16 +860,16 @@ private fun SteamLoginDialog(
         title = {
             Text(
                 if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                    "重新认证 Steam"
+                    appText("Re-authenticate with Steam", "重新认证 Steam", "إعادة المصادقة مع Steam")
                 } else {
-                    "登录 Steam"
+                    appText("Sign in to Steam", "登录 Steam", "تسجيل الدخول إلى Steam")
                 },
             )
         },
         dismissOnClickOutside = false,
         buttons = {
             WorkshopOutlinedButton(onClick = onDismiss, enabled = !state.isSubmitting) {
-                Text("关闭")
+                Text(appText("Close", "关闭", "إغلاق"))
             }
             WorkshopButton(
                 onClick = onSubmit,
@@ -884,21 +884,21 @@ private fun SteamLoginDialog(
                 Text(
                     when {
                         isTokenMode -> if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                            "导入令牌"
+                            appText("Import token", "导入令牌", "استيراد الرمز")
                         } else {
-                            "令牌登录"
+                            appText("Sign in with token", "令牌登录", "تسجيل الدخول بالرمز")
                         }
 
                         state.challengeType == SteamGuardChallengeType.EmailCode ||
                             state.challengeType == SteamGuardChallengeType.DeviceCode ->
-                            "提交验证码"
+                            appText("Submit code", "提交验证码", "إرسال الرمز")
 
-                        isConfirmationChallenge -> "继续等待"
+                        isConfirmationChallenge -> appText("Keep waiting", "继续等待", "متابعة الانتظار")
 
                         else -> if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                            "重新认证"
+                            appText("Re-authenticate", "重新认证", "إعادة المصادقة")
                         } else {
-                            "登录"
+                            appText("Sign in", "登录", "تسجيل الدخول")
                         }
                     },
                 )
@@ -909,9 +909,9 @@ private fun SteamLoginDialog(
             isTokenMode -> {
                 Text(
                     if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                        "可直接粘贴新的 Steam Refresh Token 完成重新认证。"
+                        appText("Paste a new Steam Refresh Token to complete re-authentication.", "可直接粘贴新的 Steam Refresh Token 完成重新认证。", "يمكنك لصق Steam Refresh Token جديد لإكمال إعادة المصادقة.")
                     } else {
-                        "如果你已经拿到 Steam Refresh Token，也可以直接导入，不必继续等待手机确认。"
+                        appText("If you already have a Steam Refresh Token, you can import it directly instead of waiting for mobile confirmation.", "如果你已经拿到 Steam Refresh Token，也可以直接导入，不必继续等待手机确认。", "إذا كان لديك Steam Refresh Token بالفعل، يمكنك استيراده مباشرةً بدلاً من انتظار تأكيد الهاتف.")
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -922,9 +922,9 @@ private fun SteamLoginDialog(
                     label = {
                         Text(
                             if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                                "账号显示名"
+                                appText("Account display name", "账号显示名", "اسم عرض الحساب")
                             } else {
-                                "账号显示名（可选）"
+                                appText("Account display name (optional)", "账号显示名（可选）", "اسم عرض الحساب (اختياري)")
                             },
                         )
                     },
@@ -944,14 +944,14 @@ private fun SteamLoginDialog(
             state.challengeType == SteamGuardChallengeType.EmailCode ||
                 state.challengeType == SteamGuardChallengeType.DeviceCode -> {
                 Text(
-                    state.challengeMessage ?: "请输入 Steam Guard 验证码。",
+                    state.challengeMessage ?: appText("Enter your Steam Guard code.", "请输入 Steam Guard 验证码。", "أدخل رمز Steam Guard."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 WorkshopOutlinedTextField(
                     value = state.guardCode,
                     onValueChange = onGuardCodeChange,
-                    label = { Text("验证码") },
+                    label = { Text(appText("Verification code", "验证码", "رمز التحقق")) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
@@ -959,7 +959,7 @@ private fun SteamLoginDialog(
 
             isConfirmationChallenge -> {
                 Text(
-                    state.challengeMessage ?: "请在 Steam 手机 App 中完成确认，应用会自动继续等待结果。",
+                    state.challengeMessage ?: appText("Approve the request in the Steam mobile app. The app will continue waiting for the result automatically.", "请在 Steam 手机 App 中完成确认，应用会自动继续等待结果。", "وافق على الطلب في تطبيق Steam للهاتف. سيواصل التطبيق انتظار النتيجة تلقائياً."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -974,7 +974,7 @@ private fun SteamLoginDialog(
                             strokeWidth = 2.dp,
                         )
                         Text(
-                            "正在等待 Steam 确认…",
+                            appText("Waiting for Steam confirmation…", "正在等待 Steam 确认…", "بانتظار تأكيد Steam…"),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -986,7 +986,7 @@ private fun SteamLoginDialog(
                 WorkshopOutlinedTextField(
                     value = state.username,
                     onValueChange = onUsernameChange,
-                    label = { Text("账号名") },
+                    label = { Text(appText("Username", "账号名", "اسم المستخدم")) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     enabled = state.mode != SteamLoginDialogMode.Reauthenticate,
@@ -994,7 +994,7 @@ private fun SteamLoginDialog(
                 WorkshopOutlinedTextField(
                     value = state.password,
                     onValueChange = onPasswordChange,
-                    label = { Text("密码") },
+                    label = { Text(appText("Password", "密码", "كلمة المرور")) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
@@ -1016,12 +1016,12 @@ private fun SteamLoginDialog(
                 Text(
                     if (isTokenMode) {
                         if (state.mode == SteamLoginDialogMode.Reauthenticate) {
-                            "改用密码重新认证"
+                            appText("Re-authenticate with password", "改用密码重新认证", "إعادة المصادقة بكلمة المرور")
                         } else {
-                            "改用账号密码登录"
+                            appText("Sign in with username and password", "改用账号密码登录", "تسجيل الدخول باسم المستخدم وكلمة المرور")
                         }
                     } else {
-                        "改为输入令牌登录"
+                        appText("Switch to token sign-in", "改为输入令牌登录", "التبديل إلى تسجيل الدخول بالرمز")
                     },
                 )
             }
@@ -1034,28 +1034,30 @@ private fun SteamLoginDialog(
             )
         }
         Text(
-            text = "登录过程摘要会写入运行日志，可在设置页日志区域导出日志包。",
+            text = appText("A summary of the sign-in process is saved in runtime logs. You can export the log bundle from the Logs section in Settings.", "登录过程摘要会写入运行日志，可在设置页日志区域导出日志包。", "يُحفظ ملخص عملية تسجيل الدخول في سجلات التشغيل. يمكنك تصدير حزمة السجلات من قسم السجلات في الإعدادات."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
+@Composable
 private fun sourceDescription(source: UpdateSource): String =
     when (source) {
-        UpdateSource.GH_PROXY_COM -> "默认优先源，适合下载 GitHub 附件。"
-        UpdateSource.GH_PROXY_VIP -> "支持元数据和下载代理，适合作为备用源。"
-        UpdateSource.GH_LLKK -> "支持元数据和下载代理，可作为另一条回退线路。"
-        UpdateSource.GH_PROXY_NET -> "自动回退源，不在设置里手动选择。"
-        UpdateSource.OFFICIAL -> "官方 GitHub 直连地址。"
+        UpdateSource.GH_PROXY_COM -> appText("Default preferred source, suitable for downloading GitHub assets.", "默认优先源，适合下载 GitHub 附件。", "المصدر المفضّل افتراضياً، مناسب لتنزيل مرفقات GitHub.")
+        UpdateSource.GH_PROXY_VIP -> appText("Supports metadata and download proxying; suitable as a backup.", "支持元数据和下载代理，适合作为备用源。", "يدعم بيانات التعريف والوساطة في التنزيل؛ مناسب كمصدر احتياطي.")
+        UpdateSource.GH_LLKK -> appText("Supports metadata and download proxying as another fallback route.", "支持元数据和下载代理，可作为另一条回退线路。", "يدعم بيانات التعريف والوساطة في التنزيل كمسار احتياطي آخر.")
+        UpdateSource.GH_PROXY_NET -> appText("Automatic fallback source; it cannot be selected manually in Settings.", "自动回退源，不在设置里手动选择。", "مصدر احتياطي تلقائي؛ لا يمكن اختياره يدوياً من الإعدادات.")
+        UpdateSource.OFFICIAL -> appText("Official direct GitHub address.", "官方 GitHub 直连地址。", "عنوان GitHub الرسمي المباشر.")
     }
 
+@Composable
 private fun steamLanguagePreferenceDescription(
     preference: SteamLanguagePreference,
 ): String =
     when (preference) {
-        SteamLanguagePreference.SimplifiedChinese -> "添加游戏和工坊浏览会优先按中文界面与中文偏好请求。"
-        SteamLanguagePreference.English -> "添加游戏和工坊浏览会优先按英文界面与英文偏好请求。"
+        SteamLanguagePreference.SimplifiedChinese -> appText("Game discovery and Workshop browsing will prefer Chinese interface and content settings.", "添加游戏和工坊浏览会优先按中文界面与中文偏好请求。", "سيُفضّل البحث عن الألعاب وتصفح Workshop استخدام الواجهة وتفضيلات المحتوى الصينية.")
+        SteamLanguagePreference.English -> appText("Game discovery and Workshop browsing will prefer English interface and content settings.", "添加游戏和工坊浏览会优先按英文界面与英文偏好请求。", "سيُفضّل البحث عن الألعاب وتصفح Workshop استخدام الواجهة وتفضيلات المحتوى الإنجليزية.")
     }
 
 private const val repositoryUrl = "https://github.com/Apricityx/WorkshopAndroidDownloader"
