@@ -32,6 +32,21 @@ internal fun formatModLibraryTimestamp(timestampMillis: Long): String =
         Instant.ofEpochMilli(timestampMillis).atZone(ZoneId.systemDefault()),
     )
 
+
+@Composable
+internal fun DownloadedModEntry.localizedVersionLabel(): String =
+    versionUpdatedAtMillis?.let {
+        appText(
+            "Workshop updated ${formatModLibraryTimestamp(it)}",
+            "工坊更新 ${formatModLibraryTimestamp(it)}",
+            "تحديث Workshop ${formatModLibraryTimestamp(it)}",
+        )
+    } ?: if (versionId == LEGACY_MOD_VERSION_ID) {
+        appText("Legacy import", "旧版导入", "استيراد قديم")
+    } else {
+        versionId
+    }
+
 @Composable
 internal fun ModUpdateStatusText(
     result: ModUpdateCheckResult?,
