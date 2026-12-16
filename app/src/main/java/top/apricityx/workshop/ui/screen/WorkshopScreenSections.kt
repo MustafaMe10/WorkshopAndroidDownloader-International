@@ -707,25 +707,26 @@ private fun WorkshopScreenScene(
     }
 }
 
+@Composable
 private fun WorkshopUiState.titleForScreen(
     selectedTask: DownloadCenterTaskUiState?,
     selectedMod: DownloadedModGroup?,
 ): String =
     when (currentScreen) {
-        WorkshopScreenDestination.GameLibrary -> "游戏库"
-        WorkshopScreenDestination.ModLibrary -> "模组库"
-        WorkshopScreenDestination.AddGame -> "添加游戏"
-        WorkshopScreenDestination.GameWorkshop -> gameWorkshopState?.game?.name ?: "创意工坊"
+        WorkshopScreenDestination.GameLibrary -> appText("Game library", "游戏库", "مكتبة الألعاب")
+        WorkshopScreenDestination.ModLibrary -> appText("Mod library", "模组库", "مكتبة المودات")
+        WorkshopScreenDestination.AddGame -> appText("Add game", "添加游戏", "إضافة لعبة")
+        WorkshopScreenDestination.GameWorkshop -> gameWorkshopState?.game?.name ?: appText("Workshop", "创意工坊", "Workshop")
         WorkshopScreenDestination.WorkshopItemDetail ->
             workshopItemDetailState?.detail?.title
                 ?: workshopItemDetailState?.item?.title
-                ?: "模组详情"
+                ?: appText("Mod details", "模组详情", "تفاصيل المود")
 
-        WorkshopScreenDestination.ModDetail -> selectedMod?.itemTitle ?: "模组详情"
-        WorkshopScreenDestination.DownloadCenter -> "下载中心"
-        WorkshopScreenDestination.DownloadTaskDetail -> selectedTask?.itemTitle ?: "任务详情"
-        WorkshopScreenDestination.Settings -> "设置"
-        WorkshopScreenDestination.BaiduTranslationApiKey -> "百度大模型翻译配置"
+        WorkshopScreenDestination.ModDetail -> selectedMod?.itemTitle ?: appText("Mod details", "模组详情", "تفاصيل المود")
+        WorkshopScreenDestination.DownloadCenter -> appText("Download center", "下载中心", "مركز التنزيلات")
+        WorkshopScreenDestination.DownloadTaskDetail -> selectedTask?.itemTitle ?: appText("Task details", "任务详情", "تفاصيل المهمة")
+        WorkshopScreenDestination.Settings -> appText("Settings", "设置", "الإعدادات")
+        WorkshopScreenDestination.BaiduTranslationApiKey -> appText("Baidu translation settings", "百度大模型翻译配置", "إعدادات ترجمة Baidu")
     }
 
 private const val baiduApiKeyGuideUrl = "https://fanyi-api.baidu.com/product/13"
