@@ -139,6 +139,28 @@ class WorkshopViewModel(
     private val _toastMessages = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val toastMessages = _toastMessages.asSharedFlow()
 
+
+    private val requestTimeoutMessage: String
+        get() = localizedText(
+            "Loading timed out. Try a network accelerator or another working route, then retry.",
+            "加载超时，请开启加速器或科学上网后重试。",
+            "انتهت مهلة التحميل. جرّب مسرّع شبكة أو مسار اتصال آخر ثم أعد المحاولة.",
+        )
+
+    private val workshopConnectionFailureMessage: String
+        get() = localizedText(
+            "Your network may not support direct access to Steam Workshop. Try a supported network route or accelerator, then retry.",
+            "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。",
+            "قد لا تدعم شبكتك الاتصال المباشر بـ Steam Workshop. جرّب مسار اتصال مناسباً أو مسرّعاً ثم أعد المحاولة.",
+        )
+
+    private val steamDirectAccessFallbackDialogMessage: String
+        get() = localizedText(
+            "The community acceleration route is temporarily unavailable. This request has fallen back to Steam's original route.\n\nOther acceleration routes are unaffected and will retry automatically. If the problem continues, try another network or an accelerator.",
+            "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。",
+            "مسار التسريع المجتمعي غير متاح مؤقتاً، لذا عاد هذا الطلب إلى مسار Steam الأصلي.\n\nلا تتأثر مسارات التسريع الأخرى وستُعاد المحاولة تلقائياً لاحقاً. إذا استمرت المشكلة، جرّب شبكة أخرى أو مسرّعاً.",
+        )
+
     private fun localizedText(english: String, chinese: String, arabic: String): String =
         when (_uiState.value.appLanguage) {
             AppLanguage.English -> english
@@ -185,7 +207,7 @@ class WorkshopViewModel(
                     } else {
                         state.copy(
                             steamDirectAccessFallbackDialogState = SteamDirectAccessFallbackDialogUiState(
-                                message = STEAM_DIRECT_ACCESS_FALLBACK_DIALOG_MESSAGE,
+                                message = steamDirectAccessFallbackDialogMessage,
                             ),
                         )
                     }
@@ -396,7 +418,7 @@ class WorkshopViewModel(
                                         status = ModUpdateCheckStatus.Failed,
                                         checkedAtMillis = checkedAtMillis,
                                         message = if (error.isTimeoutRequestFailure()) {
-                                            REQUEST_TIMEOUT_MESSAGE
+                                            requestTimeoutMessage
                                         } else {
                                             error.message ?: localizedText("Failed to check for updates.", "检查更新失败。", "فشل التحقق من التحديثات.")
                                         },
@@ -2707,7 +2729,7 @@ class WorkshopViewModel(
         if (error is SteamAuthenticatedCleartextBlockedException) {
             error.message ?: fallbackMessage
         } else if (error.isTimeoutRequestFailure()) {
-            REQUEST_TIMEOUT_MESSAGE
+            requestTimeoutMessage
         } else {
             fallbackMessage
         }
@@ -2719,7 +2741,7 @@ class WorkshopViewModel(
         if (error is SteamAuthenticatedCleartextBlockedException) {
             error.message ?: fallbackMessage
         } else if (error.isWorkshopConnectionFailure()) {
-            WORKSHOP_CONNECTION_FAILURE_MESSAGE
+            workshopConnectionFailureMessage
         } else {
             fallbackMessage
         }
@@ -3525,11 +3547,6 @@ class WorkshopViewModel(
         private const val WORKSHOP_COMMENTS_TIMEOUT_MS = DEFAULT_HTTP_TIMEOUT_SECONDS * 1_000L
         private const val WORKSHOP_ITEMS_PER_PAGE = 30
         private const val STEAM_WEB_SESSION_USER_AGENT = "WorkshopOnAndroid/1.0"
-        private const val REQUEST_TIMEOUT_MESSAGE = "加载超时，请开启加速器或科学上网后重试。"
-        private const val WORKSHOP_CONNECTION_FAILURE_MESSAGE =
-            "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
-        private const val STEAM_DIRECT_ACCESS_FALLBACK_DIALOG_MESSAGE =
-            "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。"
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
