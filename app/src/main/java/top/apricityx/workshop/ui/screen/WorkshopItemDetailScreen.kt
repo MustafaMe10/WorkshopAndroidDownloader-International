@@ -69,6 +69,7 @@ import top.apricityx.workshop.ui.component.WorkshopMessageBanner
 import top.apricityx.workshop.ui.component.WorkshopOutlinedButton
 import top.apricityx.workshop.ui.component.WorkshopPanelCard
 import top.apricityx.workshop.ui.theme.workshopChromePadding
+import top.apricityx.workshop.ui.i18n.appText
 
 @Composable
 internal fun WorkshopItemDetailScreen(
@@ -103,7 +104,7 @@ internal fun WorkshopItemDetailScreen(
         add(
             WorkshopItemSummaryMetric(
                 icon = Icons.Default.Person,
-                label = "作者",
+                label = appText("Author", "作者", "المؤلف"),
                 value = detail?.authorName ?: state.item.authorName,
             ),
         )
@@ -111,7 +112,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Download,
-                    label = "订阅",
+                    label = appText("Subscriptions", "订阅", "الاشتراكات"),
                     value = formatCount(it),
                 ),
             )
@@ -120,7 +121,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Visibility,
-                    label = "浏览",
+                    label = appText("Views", "浏览", "المشاهدات"),
                     value = formatCount(it),
                 ),
             )
@@ -129,7 +130,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Storage,
-                    label = "大小",
+                    label = appText("Size", "大小", "الحجم"),
                     value = formatBinaryFileSize(it),
                 ),
             )
@@ -138,7 +139,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Extension,
-                    label = "前置",
+                    label = appText("Dependencies", "前置", "المتطلبات"),
                     value = requiredItems.size.toString(),
                 ),
             )
@@ -147,7 +148,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.AutoMirrored.Filled.Comment,
-                    label = "评论",
+                    label = appText("Comments", "评论", "التعليقات"),
                     value = formatCount(it),
                 ),
             )
@@ -156,10 +157,10 @@ internal fun WorkshopItemDetailScreen(
 
     if (state.showConnectionErrorState) {
         WorkshopCenteredState(
-            title = "啊哦，加载超时",
+            title = appText("Oops, loading timed out", "啊哦，加载超时", "عذراً، انتهت مهلة التحميل"),
             message = state.message
-                ?: "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。",
-            actionLabel = "重试",
+                ?: appText("Your network may not support direct access to Steam Workshop. Try a supported network route or accelerator, then retry.", "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。", "قد لا تدعم شبكتك الاتصال المباشر بـ Steam Workshop. جرّب مسار اتصال مناسباً أو مسرّعاً ثم أعد المحاولة."),
+            actionLabel = appText("Retry", "重试", "إعادة المحاولة"),
             onAction = onRetry,
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
@@ -191,7 +192,7 @@ internal fun WorkshopItemDetailScreen(
                     enabled = !isInModLibrary,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(if (isInModLibrary) "已在模组库中" else "添加到库")
+                    Text(if (isInModLibrary) appText("In mod library", "已在模组库中", "موجود في مكتبة المودات") else appText("Add to library", "添加到库", "إضافة إلى المكتبة"))
                 }
 
                 WorkshopButton(
@@ -231,7 +232,7 @@ internal fun WorkshopItemDetailScreen(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = null,
                         )
-                        Text(" 重试加载详情")
+                        Text(appText(" Retry loading details", " 重试加载详情", " إعادة محاولة تحميل التفاصيل"))
                     }
                 }
             }
@@ -245,14 +246,14 @@ internal fun WorkshopItemDetailScreen(
             ) {
                 WorkshopPanelCard {
                     Text(
-                        text = "简介",
+                        text = appText("Description", "简介", "الوصف"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     if (description.isNotBlank()) {
                         if (state.translatedDescription != null) {
                             Text(
-                                text = "原文",
+                                text = appText("Original", "原文", "النص الأصلي"),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -277,13 +278,13 @@ internal fun WorkshopItemDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                     strokeWidth = 2.dp,
                                 )
-                                Text(" 正在翻译描述…")
+                                Text(appText(" Translating description…", " 正在翻译描述…", " جارٍ ترجمة الوصف…"))
                             } else {
                                 Text(
                                     if (state.translatedDescription == null) {
-                                        "翻译描述"
+                                        appText("Translate description", "翻译描述", "ترجمة الوصف")
                                     } else {
-                                        "重新翻译描述"
+                                        appText("Translate description again", "重新翻译描述", "إعادة ترجمة الوصف")
                                     },
                                 )
                             }
@@ -301,7 +302,7 @@ internal fun WorkshopItemDetailScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("查看更新日志")
+                            Text(appText("View changelog", "查看更新日志", "عرض سجل التغييرات"))
                         }
                     }
 
@@ -314,7 +315,7 @@ internal fun WorkshopItemDetailScreen(
 
                     state.translatedDescription?.takeIf(String::isNotBlank)?.let { translatedDescription ->
                         Text(
-                            text = "译文",
+                            text = appText("Translation", "译文", "الترجمة"),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -330,7 +331,7 @@ internal fun WorkshopItemDetailScreen(
             }
 
             if (state.isLoading) {
-                WorkshopLoadingBlock(label = "正在加载更完整的模组详情。")
+                WorkshopLoadingBlock(label = appText("Loading more mod details…", "正在加载更完整的模组详情。", "جارٍ تحميل تفاصيل إضافية للمود…"))
             }
 
             state.message?.let { message ->
@@ -343,12 +344,12 @@ internal fun WorkshopItemDetailScreen(
             detail?.requiredItems?.takeIf { requiredItems -> requiredItems.isNotEmpty() }?.let { requiredItems ->
                 WorkshopPanelCard {
                     Text(
-                        text = "前置内容",
+                        text = appText("Dependencies", "前置内容", "المتطلبات"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "下载这个内容前，建议先准备以下 ${requiredItems.size} 个前置工坊物品。",
+                        text = appText("Before downloading this item, prepare these ${requiredItems.size} required Workshop items.", "下载这个内容前，建议先准备以下 ${requiredItems.size} 个前置工坊物品。", "قبل تنزيل هذا العنصر، يُنصح بتجهيز عناصر Workshop المطلوبة وعددها ${requiredItems.size}."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -365,24 +366,24 @@ internal fun WorkshopItemDetailScreen(
             detail?.let {
                 WorkshopPanelCard {
                     Text(
-                        text = "评论区",
+                        text = appText("Comments", "评论区", "التعليقات"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
                         text = when {
                             state.isLoadingComments && it.comments.isEmpty() ->
-                                "评论区加载中…"
+                                appText("Loading comments…", "评论区加载中…", "جارٍ تحميل التعليقات…")
                             it.commentCount == 0L ->
-                                "这件模组目前没有公开评论。"
+                                appText("This mod has no public comments yet.", "这件模组目前没有公开评论。", "لا توجد تعليقات عامة لهذا المود حالياً.")
                             it.commentCount != null && it.commentTotalPages != null ->
-                                "当前第 ${it.commentPage} / ${it.commentTotalPages} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。"
+                                appText("Page ${it.commentPage} of ${it.commentTotalPages}; ${formatCount(it.commentCount)} Steam comments in total.", "当前第 ${it.commentPage} / ${it.commentTotalPages} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。", "الصفحة ${it.commentPage} من ${it.commentTotalPages}؛ إجمالي تعليقات Steam هو ${formatCount(it.commentCount)}.")
                             it.commentCount != null ->
-                                "当前第 ${it.commentPage} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。"
+                                appText("Page ${it.commentPage}; ${formatCount(it.commentCount)} Steam comments in total.", "当前第 ${it.commentPage} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。", "الصفحة ${it.commentPage}؛ إجمالي تعليقات Steam هو ${formatCount(it.commentCount)}.")
                             it.comments.isNotEmpty() ->
-                                "当前第 ${it.commentPage} 页，已加载 ${it.comments.size} 条公开评论。"
+                                appText("Page ${it.commentPage}; ${it.comments.size} public comments loaded.", "当前第 ${it.commentPage} 页，已加载 ${it.comments.size} 条公开评论。", "الصفحة ${it.commentPage}؛ تم تحميل ${it.comments.size} تعليقاً عاماً.")
                             else ->
-                                "暂时没有读取到公开评论，你也可以直接打开 Steam 评论页查看。"
+                                appText("No public comments could be loaded. You can also open the Steam comments page directly.", "暂时没有读取到公开评论，你也可以直接打开 Steam 评论页查看。", "تعذّر تحميل التعليقات العامة حالياً. يمكنك أيضاً فتح صفحة تعليقات Steam مباشرةً.")
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -402,16 +403,16 @@ internal fun WorkshopItemDetailScreen(
                                 imageVector = Icons.Default.Refresh,
                                 contentDescription = null,
                             )
-                            Text(" 重试加载评论")
+                            Text(appText(" Retry loading comments", " 重试加载评论", " إعادة محاولة تحميل التعليقات"))
                         }
                     }
 
                     if (state.isLoadingComments) {
                         CommentLoadingBlock(
                             message = if (it.comments.isEmpty()) {
-                                "加载中"
+                                appText("Loading", "加载中", "جارٍ التحميل")
                             } else {
-                                "正在加载评论…"
+                                appText("Loading comments…", "正在加载评论…", "جارٍ تحميل التعليقات…")
                             },
                         )
                     }
@@ -430,14 +431,14 @@ internal fun WorkshopItemDetailScreen(
                                 enabled = !state.isLoadingComments && it.hasPreviousCommentPage,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text("上一页")
+                                Text(appText("Previous", "上一页", "السابق"))
                             }
                             WorkshopOutlinedButton(
                                 onClick = onLoadNextCommentsPage,
                                 enabled = !state.isLoadingComments && it.hasNextCommentPage,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text("下一页")
+                                Text(appText("Next", "下一页", "التالي"))
                             }
                         }
                     }
@@ -451,35 +452,35 @@ internal fun WorkshopItemDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            "在 Steam 中打开对应评论页",
+                            appText("Open this comments page in Steam", "在 Steam 中打开对应评论页", "فتح صفحة التعليقات هذه في Steam"),
                         )
                     }
                 }
 
                 WorkshopPanelCard {
                     Text(
-                        text = "模组信息",
+                        text = appText("Mod information", "模组信息", "معلومات المود"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     MetricFlow(
                         metrics = listOfNotNull(
-                            it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime)?.let { value -> "更新 $value" },
-                            it.favorited?.let(::formatCount)?.let { value -> "收藏 $value" },
-                            it.tags.takeIf { tags -> tags.isNotEmpty() }?.let { tags -> "标签 ${tags.size}" },
+                            it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime)?.let { value -> appText("Updated $value", "更新 $value", "تم التحديث $value") },
+                            it.favorited?.let(::formatCount)?.let { value -> appText("Favorites $value", "收藏 $value", "المفضلة $value") },
+                            it.tags.takeIf { tags -> tags.isNotEmpty() }?.let { tags -> appText("${tags.size} tags", "标签 ${tags.size}", "${tags.size} وسوم") },
                         ),
                     )
                     DetailLine(
-                        label = "文件大小",
-                        value = it.fileSizeBytes?.let(::formatBinaryFileSize) ?: "未知",
+                        label = appText("File size", "文件大小", "حجم الملف"),
+                        value = it.fileSizeBytes?.let(::formatBinaryFileSize) ?: appText("Unknown", "未知", "غير معروف"),
                     )
-                    DetailLine(label = "更新时间", value = it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime) ?: "未知")
-                    DetailLine(label = "订阅数", value = it.subscriptions?.let(::formatCount) ?: "未知")
-                    DetailLine(label = "收藏数", value = it.favorited?.let(::formatCount) ?: "未知")
-                    DetailLine(label = "浏览量", value = it.views?.let(::formatCount) ?: "未知")
+                    DetailLine(label = appText("Updated", "更新时间", "وقت التحديث"), value = it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime) ?: appText("Unknown", "未知", "غير معروف"))
+                    DetailLine(label = appText("Subscriptions", "订阅数", "عدد الاشتراكات"), value = it.subscriptions?.let(::formatCount) ?: appText("Unknown", "未知", "غير معروف"))
+                    DetailLine(label = appText("Favorites", "收藏数", "عدد المفضّلات"), value = it.favorited?.let(::formatCount) ?: appText("Unknown", "未知", "غير معروف"))
+                    DetailLine(label = appText("Views", "浏览量", "عدد المشاهدات"), value = it.views?.let(::formatCount) ?: appText("Unknown", "未知", "غير معروف"))
                     DetailLine(
-                        label = "标签",
-                        value = it.tags.takeIf { tags -> tags.isNotEmpty() }?.joinToString(" / ") ?: "暂无标签",
+                        label = appText("Tags", "标签", "الوسوم"),
+                        value = it.tags.takeIf { tags -> tags.isNotEmpty() }?.joinToString(" / ") ?: appText("No tags", "暂无标签", "لا توجد وسوم"),
                     )
                 }
             }
@@ -553,7 +554,7 @@ private fun CommentLine(
                 MetricPill(
                     text = comment.postedEpochSeconds
                         ?.let(::formatUpdatedTime)
-                        ?: comment.postedDisplayText.ifBlank { "时间未知" },
+                        ?: comment.postedDisplayText.ifBlank { appText("Unknown time", "时间未知", "وقت غير معروف") },
                 )
             }
             SelectionContainer {
@@ -663,7 +664,7 @@ private fun RequiredItemLine(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "暂无\n封面",
+                        text = appText("No\ncover", "暂无\n封面", "لا يوجد\nغلاف"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -689,11 +690,11 @@ private fun RequiredItemLine(
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (isDownloaded) {
-                        MetricPill(text = "已下载")
+                        MetricPill(text = appText("Downloaded", "已下载", "تم التنزيل"))
                     }
                 }
                 Text(
-                    text = item.descriptionSnippet.ifBlank { "暂无描述" },
+                    text = item.descriptionSnippet.ifBlank { appText("No description", "暂无描述", "لا يوجد وصف") },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
