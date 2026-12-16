@@ -344,23 +344,51 @@ data class UpdateDownloadOptionState(
     val source: UpdateSource,
 )
 
-fun AppThemeMode.displayName(): String =
+fun AppThemeMode.displayName(language: AppLanguage = AppLanguage.English): String =
     when (this) {
-        AppThemeMode.FollowSystem -> "跟随系统"
-        AppThemeMode.Light -> "亮色模式"
-        AppThemeMode.Dark -> "深色模式"
+        AppThemeMode.FollowSystem -> when (language) {
+            AppLanguage.English -> "Follow system"
+            AppLanguage.SimplifiedChinese -> "跟随系统"
+            AppLanguage.Arabic -> "اتباع النظام"
+        }
+        AppThemeMode.Light -> when (language) {
+            AppLanguage.English -> "Light"
+            AppLanguage.SimplifiedChinese -> "亮色模式"
+            AppLanguage.Arabic -> "فاتح"
+        }
+        AppThemeMode.Dark -> when (language) {
+            AppLanguage.English -> "Dark"
+            AppLanguage.SimplifiedChinese -> "深色模式"
+            AppLanguage.Arabic -> "داكن"
+        }
     }
 
-fun AppFrontendMode.displayName(): String =
+fun AppFrontendMode.displayName(language: AppLanguage = AppLanguage.English): String =
     when (this) {
-        AppFrontendMode.LiquidGlass -> "液态玻璃"
-        AppFrontendMode.LiteLiquidGlass -> "轻量液态"
-        AppFrontendMode.Legacy -> "旧版经典"
+        AppFrontendMode.LiquidGlass -> when (language) {
+            AppLanguage.English -> "Liquid Glass"
+            AppLanguage.SimplifiedChinese -> "液态玻璃"
+            AppLanguage.Arabic -> "الزجاج السائل"
+        }
+        AppFrontendMode.LiteLiquidGlass -> when (language) {
+            AppLanguage.English -> "Lite Liquid Glass"
+            AppLanguage.SimplifiedChinese -> "轻量液态"
+            AppLanguage.Arabic -> "الزجاج السائل الخفيف"
+        }
+        AppFrontendMode.Legacy -> when (language) {
+            AppLanguage.English -> "Classic"
+            AppLanguage.SimplifiedChinese -> "旧版经典"
+            AppLanguage.Arabic -> "الكلاسيكي"
+        }
     }
 
-fun SteamLanguagePreference.displayName(): String =
+fun SteamLanguagePreference.displayName(language: AppLanguage = AppLanguage.English): String =
     when (this) {
-        SteamLanguagePreference.SimplifiedChinese -> "简体中文"
+        SteamLanguagePreference.SimplifiedChinese -> when (language) {
+            AppLanguage.English -> "Simplified Chinese"
+            AppLanguage.SimplifiedChinese -> "简体中文"
+            AppLanguage.Arabic -> "الصينية المبسطة"
+        }
         SteamLanguagePreference.English -> "English"
     }
 
