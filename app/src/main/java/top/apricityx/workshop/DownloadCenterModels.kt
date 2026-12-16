@@ -283,7 +283,7 @@ fun DownloadCenterTaskUiState.localizedSummaryText(): String {
             appText("Paused", "已暂停", "متوقف مؤقتاً"),
             progress.percentText(),
             progress.bytesText(),
-            appText("Account $boundAccountName", "账号 $boundAccountName", "الحساب $boundAccountName"),
+            accountLabel,
         ).joinToString(" · ").ifBlank {
             appText("Paused · can be resumed", "已暂停，可继续下载", "متوقف مؤقتاً · يمكن استئنافه")
         }
