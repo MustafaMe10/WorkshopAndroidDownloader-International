@@ -163,7 +163,7 @@ class WorkshopViewModel(
         )
 
     private fun localizedText(english: String, chinese: String, arabic: String): String =
-        when (_uiState.value.appLanguage) {
+        when (settingsRepository.getAppLanguage()) {
             AppLanguage.English -> english
             AppLanguage.SimplifiedChinese -> chinese
             AppLanguage.Arabic -> arabic
