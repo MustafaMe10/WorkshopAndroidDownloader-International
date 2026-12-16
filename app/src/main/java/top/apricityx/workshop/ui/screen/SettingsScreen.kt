@@ -141,7 +141,7 @@ fun SettingsScreen(
             val steamAccountItems = state.steamAuthState.accountListItems()
             val selectedSteamAccount = steamAccountItems.firstOrNull { it.isActive } ?: steamAccountItems.first()
             SettingsSectionCard {
-                Text("Steam 账号", style = MaterialTheme.typography.titleLarge)
+                Text(appText("Steam accounts", "Steam 账号", "حسابات Steam"), style = MaterialTheme.typography.titleLarge)
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -152,7 +152,7 @@ fun SettingsScreen(
                         onClick = onOpenSteamLoginDialog,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("添加账号")
+                        Text(appText("Add account", "添加账号", "إضافة حساب"))
                     }
                     if (selectedSteamAccount.accountId != null) {
                         SteamAccountActionsButton(
@@ -170,7 +170,7 @@ fun SettingsScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "当前账号",
+                        text = appText("Current account", "当前账号", "الحساب الحالي"),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     SettingsChoiceDropdown(
@@ -185,7 +185,7 @@ fun SettingsScreen(
 
                     if (state.steamAuthState.accounts.isEmpty()) {
                         Text(
-                            "当前没有已保存的 Steam 账号。",
+                            appText("No Steam accounts have been saved.", "当前没有已保存的 Steam 账号。", "لا توجد حسابات Steam محفوظة。"),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -193,7 +193,7 @@ fun SettingsScreen(
 
                     if (selectedSteamAccount.accountId == null) {
                         WorkshopMessageBanner(
-                            message = "当前处于匿名浏览状态，部分需要登录、年龄确认或受可见性限制的内容可能不会显示。",
+                            message = appText("You are browsing anonymously. Some content may require sign-in, age confirmation, or account access.", "当前处于匿名浏览状态，部分需要登录、年龄确认或受可见性限制的内容可能不会显示。", "أنت تتصفح دون تسجيل الدخول. قد يتطلب بعض المحتوى تسجيل الدخول أو تأكيد العمر أو صلاحية الحساب。"),
                             tone = MessageTone.Info,
                         )
                     } else {
@@ -209,7 +209,7 @@ fun SettingsScreen(
             SettingsSectionCard {
             Text(appText("Logs", "日志", "السجلات"), style = MaterialTheme.typography.titleLarge)
             Text(
-                "如果下载器工作时出现问题，建议导出日志包并发送到邮箱：Apricityx@qq.com",
+                appText("If the downloader has a problem, export the log bundle and email it to Apricityx@qq.com.", "如果下载器工作时出现问题，建议导出日志包并发送到邮箱：Apricityx@qq.com", "إذا واجهت مشكلة في أداة التنزيل، صدّر حزمة السجلات وأرسلها إلى Apricityx@qq.com."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -233,13 +233,13 @@ fun SettingsScreen(
                     onClick = onOpenRuntimeLog,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("查看最新日志")
+                    Text(appText("View latest log", "查看最新日志", "عرض أحدث سجل"))
                 }
                 WorkshopOutlinedButton(
                     onClick = onShareRuntimeLogBundle,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("分享日志包")
+                    Text(appText("Share log bundle", "分享日志包", "مشاركة حزمة السجلات"))
                 }
             }
             WorkshopButton(
@@ -359,7 +359,7 @@ fun SettingsScreen(
 
             Text(appText("Preferred update source", "首选更新源", "مصدر التحديث المفضل"), style = MaterialTheme.typography.titleMedium)
             Text(
-                "下载 APK 时优先使用所选源；元数据检查会自动回退到其他镜像，最后使用官方 GitHub 直链。",
+                appText("The selected source is preferred for APK downloads. Metadata checks can fall back to mirrors and finally the official GitHub link.", "下载 APK 时优先使用所选源；元数据检查会自动回退到其他镜像，最后使用官方 GitHub 直链。", "يُفضّل المصدر المحدد لتنزيل APK. ويمكن لفحص البيانات الوصفية الانتقال تلقائياً إلى مرايا أخرى ثم رابط GitHub الرسمي."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -388,7 +388,7 @@ fun SettingsScreen(
                     }
                     Text(
                         text = if (state.updateCheckInProgress) {
-                            "正在检查更新…"
+                            appText("Checking for updates…", "正在检查更新…", "جارٍ التحقق من التحديثات…")
                         } else {
                             appText("Check now", "立即检查更新", "تحقق الآن")
                         },
@@ -396,7 +396,7 @@ fun SettingsScreen(
                 }
             }
 
-            Text("当前版本：${state.currentVersionText}", style = MaterialTheme.typography.bodyMedium)
+            Text(appText("Current version: ${state.currentVersionText}", "当前版本：${state.currentVersionText}", "الإصدار الحالي: ${state.currentVersionText}"), style = MaterialTheme.typography.bodyMedium)
 
             Text(appText("Latest check result", "最近检查结果", "نتيجة آخر تحقق"), style = MaterialTheme.typography.titleMedium)
             Text(
@@ -409,7 +409,7 @@ fun SettingsScreen(
             SettingsSectionCard {
             Text(appText("Download and check settings", "下载与检查设置", "إعدادات التنزيل والتحقق"), style = MaterialTheme.typography.titleLarge)
             Text(
-                "线程数越大，下载速度越快，但对手机性能影响越大。",
+                appText("More threads may improve download speed but use more phone resources.", "线程数越大，下载速度越快，但对手机性能影响越大。", "زيادة عدد الخيوط قد ترفع سرعة التنزيل لكنها تستهلك موارد أكبر من الهاتف。"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -423,9 +423,9 @@ fun SettingsScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text("允许带 Steam 登录态的 HTTP 请求", style = MaterialTheme.typography.bodyLarge)
+                    Text(appText("Allow HTTP requests with a Steam session", "允许带 Steam 登录态的 HTTP 请求", "السماح بطلبات HTTP مع جلسة Steam"), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "应用已全局放开明文 HTTP 以兼容部分工坊 CDN。关闭时会拦截绑定 Steam 账号的 HTTP 请求；开启存在登录态经明文链路泄露的风险。",
+                        appText("Cleartext HTTP is enabled for compatibility with some Workshop CDNs. When disabled, HTTP requests using a Steam account are blocked. Enabling it may expose session data over an unencrypted connection.", "应用已全局放开明文 HTTP 以兼容部分工坊 CDN。关闭时会拦截绑定 Steam 账号的 HTTP 请求；开启存在登录态经明文链路泄露的风险。", "تم السماح بـ HTTP غير المشفر للتوافق مع بعض خوادم Workshop. عند تعطيله تُحظر الطلبات المرتبطة بحساب Steam. قد يؤدي تفعيله إلى كشف بيانات الجلسة عبر اتصال غير مشفر."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -445,9 +445,9 @@ fun SettingsScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text("实验性创意工坊直连", style = MaterialTheme.typography.bodyLarge)
+                    Text(appText("Experimental direct Workshop access", "实验性创意工坊直连", "اتصال مباشر تجريبي بـ Workshop"), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "按一些 Steam 社区转发规则访问创意工坊，以实现无需加速器裸连创意工坊的体验。",
+                        appText("Uses selected Steam community routing rules to try accessing Workshop without an accelerator.", "按一些 Steam 社区转发规则访问创意工坊，以实现无需加速器裸连创意工坊的体验。", "يستخدم قواعد توجيه من مجتمع Steam لمحاولة الوصول إلى Workshop دون برنامج تسريع."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -467,9 +467,9 @@ fun SettingsScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text("自动重命名模组文件", style = MaterialTheme.typography.bodyLarge)
+                    Text(appText("Automatically rename mod files", "自动重命名模组文件", "إعادة تسمية ملفات المودات تلقائياً"), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "开启后，之后下载的单文件模组会自动将导出的文件名改为模组名，并保留原文件扩展名。若未解析到模组名则使用原文件名。",
+                        appText("When enabled, newly downloaded single-file mods are exported using the mod title while keeping the original extension. If the title cannot be detected, the original filename is kept.", "开启后，之后下载的单文件模组会自动将导出的文件名改为模组名，并保留原文件扩展名。若未解析到模组名则使用原文件名。", "عند التفعيل، تُصدّر ملفات المودات الجديدة باسم المود مع الاحتفاظ بالامتداد الأصلي. إذا تعذّر تحديد الاسم، فسيُستخدم اسم الملف الأصلي。"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -481,7 +481,7 @@ fun SettingsScreen(
             }
 
             SettingsDiscreteSlider(
-                title = "单任务线程数",
+                title = appText("Threads per task", "单任务线程数", "الخيوط لكل مهمة"),
                 value = sliderSettingValue(
                     input = state.downloadThreadCountInput,
                     savedValue = state.savedDownloadThreadCount,
@@ -497,7 +497,7 @@ fun SettingsScreen(
             )
 
             SettingsDiscreteSlider(
-                title = "同时下载任务数",
+                title = appText("Concurrent download tasks", "同时下载任务数", "مهام التنزيل المتزامنة"),
                 value = sliderSettingValue(
                     input = state.concurrentDownloadTaskCountInput,
                     savedValue = state.savedConcurrentDownloadTaskCount,
@@ -513,7 +513,7 @@ fun SettingsScreen(
             )
 
             SettingsDiscreteSlider(
-                title = "模组更新并发检查数",
+                title = appText("Concurrent mod update checks", "模组更新并发检查数", "عمليات التحقق المتزامنة من تحديثات المودات"),
                 value = sliderSettingValue(
                     input = state.modUpdateConcurrentCheckCountInput,
                     savedValue = state.savedModUpdateConcurrentCheckCount,
@@ -538,7 +538,7 @@ fun SettingsScreen(
 
             SettingsSectionCard {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("关于", style = MaterialTheme.typography.titleLarge)
+                Text(appText("About", "关于", "حول التطبيق"), style = MaterialTheme.typography.titleLarge)
                 Text(
                     "开发者",
                     style = MaterialTheme.typography.bodyMedium,
