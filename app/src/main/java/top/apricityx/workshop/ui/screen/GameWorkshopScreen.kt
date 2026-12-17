@@ -178,6 +178,7 @@ fun GameWorkshopScreen(
 
                 WorkshopBrowseSortControls(
                     state = state,
+                    appLanguage = appLanguage,
                     onSortOptionSelected = onSortOptionSelected,
                     onTimeWindowSelected = onTimeWindowSelected,
                 )
@@ -376,6 +377,7 @@ private fun DirectPublishedIdDownloadDialog(
 @Composable
 private fun WorkshopBrowseSortControls(
     state: GameWorkshopUiState,
+    appLanguage: AppLanguage,
     onSortOptionSelected: (WorkshopBrowseSortOption) -> Unit,
     onTimeWindowSelected: (WorkshopBrowseTimeWindow) -> Unit,
 ) {
@@ -412,7 +414,7 @@ private fun WorkshopBrowseSortControls(
             ) {
                 WorkshopBrowseTimeWindow.entries.forEach { option ->
                     WorkshopBrowseSelectionChip(
-                        label = option.displayName(),
+                        label = option.displayName(appLanguage),
                         selected = option == state.selectedTimeWindow,
                         onClick = { onTimeWindowSelected(option) },
                     )
