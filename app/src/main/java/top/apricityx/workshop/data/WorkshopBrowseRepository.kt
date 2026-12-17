@@ -29,7 +29,7 @@ class WorkshopBrowseRepository(
     private val json: Json = Json { ignoreUnknownKeys = true },
     private val baseUrl: HttpUrl = "https://steamcommunity.com/".toHttpUrl(),
     private val detailBaseUrl: HttpUrl = "https://api.steampowered.com/".toHttpUrl(),
-    private val languagePreferenceProvider: () -> SteamLanguagePreference = { SteamLanguagePreference.SimplifiedChinese },
+    private val languagePreferenceProvider: () -> SteamLanguagePreference = { SteamLanguagePreference.English },
 ) {
     suspend fun browseGameWorkshop(
         appId: UInt,
