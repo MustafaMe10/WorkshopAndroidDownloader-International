@@ -57,7 +57,6 @@ jobs:
 
       - name: Build signed release APK
         env:
-          RELEASE_STORE_FILE: ${{ env.RELEASE_STORE_FILE }}
           RELEASE_STORE_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
           RELEASE_KEY_ALIAS: workshop-release
           RELEASE_KEY_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
