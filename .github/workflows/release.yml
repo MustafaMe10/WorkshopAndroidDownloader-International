@@ -17,7 +17,6 @@ jobs:
   build-release:
     name: Build signed release APK
     runs-on: ubuntu-latest
-    environment: release-signing
     env:
       USE_ALIYUN_MIRROR: "false"
     steps:
@@ -36,19 +35,21 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Decode release keystore
+      - name: Decrypt release keystore
         shell: bash
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ENCRYPTION_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ]; then
-            echo "Missing ANDROID_KEYSTORE_BASE64 secret in environment release-signing." >&2
+          if [ -z "${KEY_ENCRYPTION_PASSWORD:-}" ]; then
+            echo "Missing repository secret KEY_ENCRYPTION_PASSWORD." >&2
             exit 1
           fi
-
           keystore_path="$RUNNER_TEMP/release-signing.jks"
-          printf "%s" "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in signing/release-keystore.jks.enc \
+            -out "$keystore_path" \
+            -pass env:KEY_ENCRYPTION_PASSWORD
           echo "RELEASE_STORE_FILE=$keystore_path" >> "$GITHUB_ENV"
 
       - name: Run Android lint
@@ -57,9 +58,9 @@ jobs:
       - name: Build signed release APK
         env:
           RELEASE_STORE_FILE: ${{ env.RELEASE_STORE_FILE }}
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
+          RELEASE_KEY_ALIAS: workshop-release
+          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
         run: ./gradlew -Dorg.gradle.java.home="$JAVA_HOME" :app:assembleRelease --stacktrace
 
       - name: Upload release artifacts
