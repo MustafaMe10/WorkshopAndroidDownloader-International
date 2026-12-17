@@ -1,0 +1,63 @@
+name: Create release signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: create-release-signing-key
+  cancel-in-progress: false
+
+jobs:
+  create-key:
+    name: Create and store encrypted signing key
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v5
+        with:
+          ref: feature/app-language-en-zh-ar
+
+      - name: Create encrypted keystore
+        env:
+          KEY_ENCRYPTION_PASSWORD: ${{ secrets.KEY_ENCRYPTION_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${KEY_ENCRYPTION_PASSWORD:-}" ]; then
+            echo "Missing repository secret KEY_ENCRYPTION_PASSWORD." >&2
+            exit 1
+          fi
+          if [ -f signing/release-keystore.jks.enc ]; then
+            echo "An encrypted release keystore already exists. Refusing to replace it." >&2
+            exit 1
+          fi
+
+          mkdir -p signing
+          keystore="$RUNNER_TEMP/workshop-release.jks"
+          keytool -genkeypair -v \
+            -keystore "$keystore" \
+            -storetype JKS \
+            -storepass "$KEY_ENCRYPTION_PASSWORD" \
+            -keypass "$KEY_ENCRYPTION_PASSWORD" \
+            -alias workshop-release \
+            -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Workshop Android Downloader, OU=Release, O=WorkshopAndroidDownloader, C=US"
+
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 \
+            -in "$keystore" \
+            -out signing/release-keystore.jks.enc \
+            -pass env:KEY_ENCRYPTION_PASSWORD
+          rm -f "$keystore"
+
+      - name: Commit encrypted keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signing/release-keystore.jks.enc
+          git commit -m "Add encrypted release signing keystore"
+          git push origin HEAD:feature/app-language-en-zh-ar
