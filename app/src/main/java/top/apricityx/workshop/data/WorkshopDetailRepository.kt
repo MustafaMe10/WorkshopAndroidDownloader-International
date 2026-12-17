@@ -21,7 +21,7 @@ class WorkshopDetailRepository(
     private val json: Json = Json { ignoreUnknownKeys = true },
     private val baseUrl: HttpUrl = "https://api.steampowered.com/".toHttpUrl(),
     private val communityBaseUrl: HttpUrl = "https://steamcommunity.com/".toHttpUrl(),
-    private val languagePreferenceProvider: () -> SteamLanguagePreference = { SteamLanguagePreference.SimplifiedChinese },
+    private val languagePreferenceProvider: () -> SteamLanguagePreference = { SteamLanguagePreference.English },
 ) {
     suspend fun loadWorkshopItemDetail(
         item: WorkshopBrowseItem,
