@@ -100,7 +100,7 @@ enum class SteamLanguagePreference(
 
     companion object {
         fun fromStorageValue(value: String): SteamLanguagePreference =
-            entries.firstOrNull { it.storageValue == value } ?: SimplifiedChinese
+            entries.firstOrNull { it.storageValue == value } ?: English
     }
 }
 
